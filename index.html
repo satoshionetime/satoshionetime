@@ -490,11 +490,11 @@ const I18N = {
  "intro.s1":["拍小票，自动识别","レシートを撮って読み取り","Snap a receipt"],
  "intro.d1":["金额、日期、店名、分类自动填好，你核对一下就行。","金額・日付・店名・カテゴリを自動入力。確認するだけ。","Total, date, shop and category are filled in for you to check."],
  "intro.s2":["円・元・$ 混着记","円・元・$ をそのまま記録","Mix yen, yuan and dollars"],
- "intro.d2":["按当天汇率自动换算，旧账不会变","その日のレートで換算、過去の記録は変わりません","Converted at the day's rate; old entries never shift"],
+ "intro.d2":["按记账时的汇率自动换算，之后汇率变了，旧账也不变。","記録したときのレートで換算します。あとでレートが変わっても過去の記録は変わりません。","Converted at the rate when you log it. Old entries never shift."],
  "intro.s3":["固定支出自动记","固定費は自動で記録","Bills log themselves"],
  "intro.d3":["房租、话费、订阅，在「计划」里设一次就好。","家賃・通信費・サブスクは「計画」で一度設定するだけ。","Set rent, phone and subscriptions once under Plan."],
  "est.t":["现在汇，能到账多少","いま送ると、いくら届く？","What would arrive right now"],
- "est.sub":["记过真实到账的渠道，按你自己的记录算；其他是参考费率，汇之前请看 App 里的实际金额。","実際の着金を記録した方法は、その実績から計算します。それ以外は参考値なので、送金前にアプリで確認してください。","Channels you've logged use your own results. The rest are reference fees, so check the app's quote before sending."],
+ "est.sub":["记过真实到账的渠道，按你自己的记录算。其他是参考费率，会变，所以不排名次，汇之前请看 App 里的实际金额。","実際の着金を記録した方法は、その実績から計算します。それ以外は変わることのある参考値なので順位は付けていません。送金前にアプリで確認してください。","Channels you've logged use your own results. The rest are reference fees that change, so they aren't ranked. Check the app's quote before you send."],
  "est.less":["比最优少到账 {0}","最良より {0} 少ない","{0} less than the best"],
  "est.adj":["调整各渠道的费率","手数料を調整する","Adjust each channel's fees"],
  "est.feeL":["固定费 円","固定 円","Fixed ¥"],
@@ -524,10 +524,10 @@ const I18N = {
  "plan.once":["{0}年{1}月","{0}年{1}月","{1}/{0}"],
  "plan.perMonth":["每月存 {0}","毎月 {0}","{0}/mo"],
  "tax.t":["住民税估算 · 工作第二年必看","住民税の試算・社会人2年目は要注意","Resident tax estimate — key in your 2nd year"],
- "tax.sub":["住民税按上一年收入算，第二年 6 月起才开始扣，很多人工资突然少一截。输入去年（或今年）年收入，粗略估算：","住民税は前年の所得で決まり、2年目の6月から天引き開始。年収を入れるとざっくり試算します：","Resident tax is based on last year's income and starts from June of your 2nd year. Enter your annual income for a rough estimate:"],
- "tax.income":["税前年收入（額面）","年収（額面）","Gross annual income"],
+ "tax.sub":["住民税按上一年的收入算，第二年 6 月起才开始扣，很多人工资会突然少一截。填 {0} 年的税前年收入，估算 {1} 年 6 月起要交多少。","住民税は前年の所得で決まり、翌年6月から天引きが始まります。{0}年の年収を入れると、{1}年6月からの税額を試算します。","Resident tax is based on the previous year's income and starts the following June. Enter your {0} income to estimate what you'll pay from June {1}."],
+ "tax.income":["{0} 年税前年收入（額面）","{0}年の年収（額面）","Gross income in {0}"],
  "tax.res":["一年约 {0}，每月约 {1}","年間 約 {0}・毎月 約 {1}","About {0} a year, {1} a month"],
- "tax.note":["粗略估算：按给与所得控除、社保约 15%、基础控除 43 万、税率 10% + 均等割 5,000 円计算，没算扶养、iDeCo、ふるさと納税等。以区役所寄来的通知为准。","概算です（給与所得控除・社会保険料約15%・基礎控除43万円・税率10%＋均等割5,000円）。扶養・iDeCo・ふるさと納税などは未反映。正確な額は通知書で確認してください。","Rough estimate (employment deduction, ~15% social insurance, ¥430k basic deduction, 10% + ¥5,000 per-capita). Ignores dependents, iDeCo, furusato nozei. Your city's notice is final."],
+ "tax.note":["粗略估算：按给与所得控除（{0} 年收入最低 {1}）、社保约 15%、基础控除 43 万、税率 10% + 均等割 5,000 円计算，没算扶养、iDeCo、ふるさと納税等。以区役所寄来的通知为准。","概算です（給与所得控除は{0}年分の最低 {1}、社会保険料約15％、基礎控除43万円、税率10％＋均等割5,000円）。扶養・iDeCo・ふるさと納税などは未反映。正確な額は通知書で確認してください。","Rough estimate (employment income deduction, at least {1} for {0}; ~15% social insurance, ¥430k basic deduction, 10% + ¥5,000 per-capita). Ignores dependents, iDeCo, furusato nozei. Your city's notice is final."],
  "tax.addPlan":["加入「未来大额支出」","「大きな出費」に追加","Add to big expenses"],
  "rule.new":["新的固定收支","固定収支を追加","New recurring item"],
  "rule.edit":["编辑固定收支","固定収支を編集","Edit recurring item"],
@@ -543,7 +543,7 @@ const I18N = {
  "plan.year":["年份","年","Year"],
  "fixed.logged":["固定收支已自动记 {0} 笔","固定収支を{0}件自動記録しました","Logged {0} recurring item(s)"],
  "med.t":["医疗费控除","医療費控除","Medical expense deduction"],
- "med.sub":["{0} 年医疗费合计。一年超过 10 万円（收入低于 200 万的人是收入的 5%），可以在确定申告时退一部分税。收据要保存 5 年。","{0}年の医療費合計。年10万円（所得200万円未満なら所得の5%）を超えると確定申告で控除。領収書は5年保管。","Medical costs in {0}. Above ¥100,000 a year (or 5% of income under ¥2m) you can claim a refund in your tax return. Keep receipts 5 years."],
+ "med.sub":["{0} 年医疗费合计。一年超过 10 万日元的部分，可以在确定申告时申报，退一部分税。「総所得金額等」低于 200 万日元的人，门槛是它的 5%（它不是税前年收入，是扣完给与所得控除等之后的金额）。收据要保存 5 年。","{0}年の医療費合計。年10万円を超えた分は確定申告で控除できます。総所得金額等が200万円未満の人は、その5％を超えた分が対象です（年収ではなく、給与所得控除などを引いた後の金額）。領収書は5年保管。","Medical costs in {0}. You can deduct what's above ¥100,000 a year in your tax return. If your total income (総所得金額等, after the employment income deduction, not gross salary) is under ¥2 million, the line is 5% of it instead. Keep receipts 5 years."],
  "med.left":["还差 {0} 达到 10 万円","10万円まであと {0}","{0} to go until ¥100,000"],
  "med.over":["已超过 10 万円，可申报约 {0}","10万円超え：控除対象 約 {0}","Over ¥100,000: about {0} deductible"],
  "med.export":["导出医疗费明细","医療費の明細を書き出す","Export medical list"],
@@ -581,10 +581,10 @@ const I18N = {
  "set.install":["添加到主屏幕，像 App 一样用","ホーム画面に追加してアプリのように","Add to Home Screen"],
  "set.installSub":["iPhone：用 Safari 打开，点「分享」→「添加到主屏幕」。安卓：Chrome 右上角菜单 →「安装应用」。","iPhone：Safari で開き「共有」→「ホーム画面に追加」。Android：Chrome のメニュー →「アプリをインストール」。","iPhone: open in Safari, then Share → Add to Home Screen. Android: Chrome menu → Install app."],
  "fb.t":["意见反馈","ご意見・ご要望","Feedback"],
- "fb.sub":["哪里不好用、想要什么功能，写下来发给作者。","使いにくい点や欲しい機能を書いて、作者に送ってください。","Tell the author what's awkward or missing."],
+ "fb.sub":["哪里不好用、想要什么功能，写下来复制，发给介绍你用这个记账本的人。","使いにくい点や欲しい機能を書いてコピーし、このアプリを紹介してくれた人に送ってください。","Write what's awkward or missing, copy it, and send it to whoever shared this app with you."],
  "fb.ph":["比如：分类太多了 / 想要每月报表 / 拍小票不准……","例：カテゴリが多すぎる／月次レポートが欲しい…","e.g. too many categories / want a monthly report…"],
- "fb.copy":["发给作者","作者に送る","Send to the author"],
- "fb.copied":["已复制，粘贴发给作者","コピーしました。貼り付けて送ってください","Copied. Paste it to the author"],
+ "fb.copy":["复制反馈","内容をコピー","Copy feedback"],
+ "fb.copied":["已复制，可以粘贴发送了","コピーしました。貼り付けて送れます","Copied. Paste it into a message"],
  "fb.copiedSel":["已选中文字，请长按复制","テキストを選択しました。長押しでコピーしてください","Text selected — long-press to copy"],
  "h.todayOver":["今天多花了","今日の使いすぎ","Over today by"],
  "h.willOver":["扣完固定支出，本月会超","固定費を引くと今月は不足","Upcoming bills put you over by"],
@@ -655,7 +655,7 @@ const I18N = {
  "st.tapCat":["点一个分类，看这个月的明细","カテゴリをタップすると今月の明細を表示","Tap a category to see this month's entries"],
  "bud.sub":["房租、话费这些固定支出也算在里面。","家賃や通信費などの固定費も含めた金額です。","Include rent and other bills in this amount."],
  "fx.sumT":["今年的实际汇率","今年の実勢レート","Your real rate this year"],
- "fx.vsDay":["和当天市场汇率比","送金日の市場レートとの差","Compared with each day's market rate"],
+ "fx.vsDay":["和记账时的市场汇率比","記録時の市場レートとの差","Compared with the market rate when logged"],
  "fx.chSub2":["每个渠道实际多花了百分之几，越低越划算","各方法の実際のコスト率。低いほどお得","What each channel really cost you. Lower is better"],
  "plan.heroNone":["把回国机票、签证更新这类大额支出加进来，就能算出每月该存多少。","帰国の航空券やビザ更新などを追加すると、毎月の積立額が分かります。","Add flights home, visa renewal and the like to see what to set aside."],
  "fx.est":["到账是估算，记得改","着金額は概算です","Estimated, update when it arrives"],
@@ -673,7 +673,9 @@ const I18N = {
  "bk.later":["以后","あとで","Later"],
  "bk.none":["还没有备份过","まだバックアップがありません","Not backed up yet"],
  "bk.last":["上次备份：{0}","前回：{0}","Last backup: {0}"],
- "scan.unsure":["金额不太确定，请对照小票改一下","金額に自信がありません。レシートと見比べてください","Not sure about the total. Please check it against the receipt"]
+ "scan.unsure":["金额不太确定，请对照小票改一下","金額に自信がありません。レシートと見比べてください","Not sure about the total. Please check it against the receipt"],
+ "set.baseDone":["每月预算已按现在的汇率换算成 {0}","月の予算を現在のレートで {0} に換算しました","Monthly budget converted to {0} at the current rate"],
+ "est.refWise":["参考费率，按 Wise 官网 2025年12月的例子估算","参考値（Wise公式サイト2025年12月の例から概算）","Reference, estimated from Wise's Dec 2025 example"]
 };
 const CATS = [ // id, glyph, zh, ja, en, kind
  ["food","食","餐饮","食費","Dining","exp"],["mart","超","超市便利店","スーパー・コンビニ","Groceries","exp"],["rent","住","房租","家賃","Rent","exp"],
@@ -870,6 +872,14 @@ function nextFixedLabel(r){const now=new Date();return t("plan.day",String(Math.
 /* Rent, bills, taxes and money sent home come out of the month's pool; only everyday spending counts against today. */
 const NOT_DAILY=new Set(["rent","util","phone","tax","family","home"]);
 const isDaily=e=>e.type==="exp"&&!e.fixed&&!NOT_DAILY.has(e.cat);
+/* The budget is an amount of money, so it moves with the currency it's shown in. The figure the person typed is kept,
+   so going back to that currency gives exactly the same number. Yearly income is always in yen and stays as it is. */
+function setBase(to){
+  const s=S.settings,from=s.base,o=s.budFrom;if(!CUR[to]||to===from)return;
+  if(s.budget>0){const src=o&&o.v>0&&CUR[o.cur]&&o.now===s.budget&&o.nowCur===from?o:{v:s.budget,cur:from};
+    s.budget=src.cur===to?src.v:Math.max(1,Math.round(src.v*rateOf(null,src.cur)/rateOf(null,to)));s.budFrom={v:src.v,cur:src.cur,now:s.budget,nowCur:to}}
+  s.base=to;const ok=saveSettings();render();if(ok&&s.budget>0)toast(t("set.baseDone",fmt(s.budget,to)));
+}
 const sumBase=l=>l.reduce((s,e)=>s+toBase(e.amt,e.cur||"JPY",e.r),0);
 function allowance(list){
   const now=new Date(),today=ymd(now);const left=lastDay(now.getFullYear(),now.getMonth())-now.getDate()+1;
@@ -890,8 +900,12 @@ function upcoming(){
   return out.sort((a,b)=>a.i-b.i);
 }
 function planTotals(){const u=upcoming();return {u,total:u.reduce((s,x)=>s+x.base,0),perMonth:u.reduce((s,x)=>s+x.base/(x.i+1),0)}}
-function estResTax(I){if(!(I>=1100000))return 0;
-  const k=I<=1900000?Math.min(I,650000):I<=3600000?I*.3+80000:I<=6600000?I*.2+440000:I<=8500000?I*.1+1100000:1950000;
+/* 2025: 650,000. 2026 and 2027: 690,000 + a temporary 50,000. From 2028: 690,000. */
+const taxMinDed=y=>y<=2025?650000:y<=2027?740000:690000;
+/* the income year behind the next June's bill */
+const taxYear=()=>{const n=new Date();return n.getMonth()<5?n.getFullYear()-1:n.getFullYear()};
+function estResTax(I,y){const min=taxMinDed(y||taxYear());if(!(I>min+450000))return 0; // no tax up to here for a single person
+  const k=Math.max(min,I<=3600000?I*.3+80000:I<=6600000?I*.2+440000:I<=8500000?I*.1+1100000:1950000);
   const taxable=Math.max(0,I-k-I*.15-430000);return Math.round(taxable*.1/100)*100+5000}
 
 /* ================= render ================= */
@@ -1078,7 +1092,7 @@ function viewStats(p){
 }
 
 const FXCH=[ // fixed fee ¥, percentage fee %, rate margin % — typical ongoing (not first-time promo) figures
- {id:"wise",fee:75,fp:1.4,mg:0,sp:["当天~1天","当日〜1日","Same day–1 day"],nt:["每次都收手续费（固定费+按比例），汇率用市场中间价","毎回手数料あり（固定＋料率）、レートは市場の仲値","Fee every time (fixed + %); uses the mid-market rate"]},
+ {id:"wise",fee:524,fp:1.288,mg:0,sp:["当天~1天","当日〜1日","Same day–1 day"],nt:["每次都收手续费（固定费+按比例），汇率用市场中间价","毎回手数料あり（固定＋料率）、レートは市場の仲値","Fee every time (fixed + %); uses the mid-market rate"]},
  {id:"panda",fee:0,fp:0,mg:1.2,sp:["几分钟~当天","数分〜当日","Minutes–same day"],nt:["首次免费；之后费用主要加在汇率里","初回無料。以降はコストの大半がレートに上乗せ","First transfer free; after that the cost is mostly in the rate"]},
  {id:"sbi",fee:748,fp:0,mg:0.8,sp:["几分钟 · 银联卡/支付宝","数分・銀聯/Alipay","Minutes · UnionPay/Alipay"],nt:["固定费 0–748 円（看金额和收款方式）+ 汇率差","手数料0〜748円（金額・受取方法による）＋為替コスト","Fixed fee ¥0–748 (by amount & payout) + rate margin"]},
  {id:"seven",fee:990,fp:0,mg:1.5,sp:["当天~数天","当日〜数日","Same day–a few days"],nt:["固定费 + 汇率差","手数料＋為替コスト","Fixed fee + rate margin"]},
@@ -1086,9 +1100,10 @@ const FXCH=[ // fixed fee ¥, percentage fee %, rate margin % — typical ongoin
 function chParams(id){const o=(S.settings.fxCh2||{})[id]||{};const d=FXCH.find(x=>x.id===id);return {fee:o.fee!=null?o.fee:d.fee,fp:o.fp!=null?o.fp:d.fp,mg:o.mg!=null?o.mg:d.mg}}
 let estAmt=100000;
 function estRows(){const ref=rates().CNY,a=estAmt;
-  const rows=FXCH.map(c=>Object.assign({c},chEst(c.id,a,ref))).sort((x,y)=>y.got-x.got);
-  return `<div class="mkt num">${esc(t("est.mkt2",ref.toFixed(2),fmt(a/ref,"CNY")))}<div class="freshrow">${freshHTML()}</div></div>`+rows.map((r,i)=>`<div class="est"><div class="l"><b>${esc(viaName(r.c.id))}</b>${i===0?`<span class="tag">${esc(t("est.top"))}</span>`:""}<small>${esc(t("est.line",fmt(Math.max(0,r.cost),"JPY"),pick(r.c.sp)))}</small><small>${esc(r.real?t("est.real",String(r.real)):t("est.ref"))}</small></div>
-    <div class="r"><b>${esc(fmt(r.got,"CNY"))}</b>${i?`<small>${esc(t("est.less",fmt(rows[0].got-r.got,"CNY")))}</small>`:""}</div></div>`).join("")}
+  /* only the person's own results are ranked; reference fees go stale, so they keep a fixed order */
+  const all=FXCH.map(c=>Object.assign({c},chEst(c.id,a,ref))),own=all.filter(r=>r.real).sort((x,y)=>y.got-x.got),rank=own.length>1;
+  return `<div class="mkt num">${esc(t("est.mkt2",ref.toFixed(2),fmt(a/ref,"CNY")))}<div class="freshrow">${freshHTML()}</div></div>`+own.concat(all.filter(r=>!r.real)).map((r,i)=>{const o=(S.settings.fxCh2||{})[r.c.id];return `<div class="est"><div class="l"><b>${esc(viaName(r.c.id))}</b>${rank&&i===0?`<span class="tag">${esc(t("est.top"))}</span>`:""}<small>${esc(t("est.line",fmt(Math.max(0,r.cost),"JPY"),pick(r.c.sp)))}</small><small>${esc(r.real?t("est.real",String(r.real)):r.c.id==="wise"&&!(o&&Object.keys(o).length)?t("est.refWise"):t("est.ref"))}</small></div>
+    <div class="r"><b>${r.real?"":"≈ "}${esc(fmt(r.got,"CNY"))}</b>${rank&&r.real&&i?`<small>${esc(t("est.less",fmt(own[0].got-r.got,"CNY")))}</small>`:""}</div></div>`}).join("")}
 function estCard(){return `<div class="card"><h3>${esc(t("est.t"))}</h3><p class="sub">${esc(t("est.sub"))}</p>
   <div class="money" style="margin-bottom:4px"><div class="l"><small>${esc(t("ed.out"))}</small><input id="estAmt" inputmode="numeric" value="${estAmt.toLocaleString("en-US")}" aria-label="${esc(t("ed.out"))}"></div><span class="curchip">円</span></div>
   <div id="estRows">${estRows()}</div>
@@ -1147,12 +1162,12 @@ function viewPlan(){
     <p class="sub">${esc(t("plan.bigSub"))}</p>
     ${total?`<div class="months" aria-hidden="true">${byM.map(v=>`<div><i class="${v?"on":""}" style="height:${v?Math.max(8,v/mx*100):0}%"></i></div>`).join("")}</div><div class="months-l" aria-hidden="true">${ms.map(d=>`<span>${d.getMonth()+1}</span>`).join("")}</div><div style="height:12px"></div>`:""}${planRows}
     <div class="presets">${PLAN_PRESETS.map((p,i)=>plans.some(x=>x.name===pick(p[0]))?"":`<button data-ppre="${i}">+ ${esc(pick(p[0]))}</button>`).join("")}</div></section>`;
-  const inc=S.settings.income||"";const tax=estResTax(+inc||0);
-  const taxCard=`<section class="card"><h3>${esc(t("tax.t"))}</h3><p class="sub">${esc(t("tax.sub"))}</p>
-    <div class="money"><div class="l"><small>${esc(t("tax.income"))}</small><input id="taxIncome" inputmode="numeric" placeholder="4,000,000" value="${inc?Number(inc).toLocaleString("en-US"):""}" aria-label="${esc(t("tax.income"))}"></div><span class="curchip">円</span></div>
+  const inc=S.settings.income||"";const tax=estResTax(+inc||0),ty=taxYear();
+  const taxCard=`<section class="card"><h3>${esc(t("tax.t"))}</h3><p class="sub">${esc(t("tax.sub",String(ty),String(ty+1)))}</p>
+    <div class="money"><div class="l"><small>${esc(t("tax.income",String(ty)))}</small><input id="taxIncome" inputmode="numeric" placeholder="4,000,000" value="${inc?Number(inc).toLocaleString("en-US"):""}" aria-label="${esc(t("tax.income",String(ty)))}"></div><span class="curchip">円</span></div>
     <p id="taxRes" style="font-weight:700;margin:12px 0 0">${tax?esc(t("tax.res",fmt(tax,"JPY"),fmt(tax/12,"JPY"))):""}</p>
     <button class="btn sm" data-act="taxAdd" style="margin-top:10px" ${tax?"":"hidden"} id="taxAddBtn">${svg("plus")}${esc(t("tax.addPlan"))}</button>
-    <p class="foot-note">${esc(t("tax.note"))}</p></section>`;
+    <p class="foot-note">${esc(t("tax.note",String(ty),fmt(taxMinDed(ty),"JPY")))}</p></section>`;
   return {hero,body:`<div class="cols"><div class="colA">${fixedCard}</div><div class="colB">${bigCard}${taxCard}</div></div>`};
 }
 
@@ -1172,7 +1187,7 @@ function bindView(){
   const ea=$("#estAmt");if(ea)ea.oninput=()=>{const v=num(ea.value);if(v>0){estAmt=v;$("#estRows").innerHTML=estRows()}};
   all("[data-ch]",x=>{x.oninput=()=>{const id=x.dataset.ch,k=x.dataset.k;const v=parseFloat(x.value);if(!(v>=0))return;
     const o=Object.assign({},(S.settings.fxCh2||{})[id]);o[k]=v;S.settings.fxCh2=Object.assign({},S.settings.fxCh2,{[id]:o});$("#estRows").innerHTML=estRows()};x.onchange=()=>saveSettings()});
-  all("[data-base]",b=>b.onclick=()=>{S.settings.base=b.dataset.base;saveSettings();render()});
+  all("[data-base]",b=>b.onclick=()=>setBase(b.dataset.base));
   all("[data-lang]",b=>b.onclick=()=>{S.settings.lang=b.dataset.lang;saveSettings();render()});
   const bi=$("#budget");if(bi)bi.onchange=()=>{const v=num(bi.value);S.settings.budget=v>0?v:0;if(saveSettings())toast(t("set.saved"));softRender()};
   [["#rCNY","CNY"],["#rUSD","USD"]].forEach(([q,k])=>{const el=$(q);if(el)el.onchange=()=>{const v=num(el.value);if(!(v>0)){toast(t("set.badRate"));el.value=S.settings.rates[k];return}S.settings.rates=Object.assign({},S.settings.rates,{[k]:v});if(saveSettings())toast(t("set.saved"))}});
@@ -1217,7 +1232,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="2.1";
+const APP_VER="2.2";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;lsStamp=raw}
