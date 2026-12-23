@@ -348,6 +348,19 @@ nav.tabs .fab span{display:none}
   .cats{grid-template-columns:repeat(6,1fr)}
   .toast{bottom:32px}
 }
+/* import */
+.sheet-sub{font-size:14px;color:var(--ink-2);margin:-8px 0 14px}
+.bh{font-size:16px;font-weight:700;margin:22px 0 4px}
+.impcard{border-top:1px solid var(--line);margin-top:20px;padding-bottom:20px} .impcard .input{margin-top:10px}
+.how{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--ink-2)} .how li{padding:4px 0}
+.err{color:var(--warn);font-size:14px;font-weight:600;margin-top:8px}
+.bsum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap} .bsum b{font-family:var(--num);font-size:34px;line-height:1.1} .bsum span{color:var(--ink-2);font-size:14px}
+.brow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);min-height:60px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 60px}
+.brow input{width:22px;height:22px;flex:none;accent-color:var(--brand);margin:0}
+.brow .mid{flex:1;min-width:0} .brow .mid b,.brow .mid span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .brow .mid b{font-weight:600} .brow .mid span{font-size:13px;color:var(--ink-3)}
+.brow .amt{font-family:var(--num);font-weight:700;font-size:17px;white-space:nowrap} .brow:has(input:not(:checked)) .amt{color:var(--ink-3)}
+.bend{padding:12px 0 16px;border-top:1px solid var(--line)}
+@media (max-width:350px){.acts{gap:6px}.acts button{font-size:13px;gap:4px;white-space:nowrap}.acts svg{width:16px;height:16px}.dateline{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -553,7 +566,7 @@ const I18N = {
  "scan.loading":["准备识别","準備中","Preparing"],
  "scan.reading2":["识别中","読み取り中","Reading"],
  "scan.netfail":["识别没成功（可能是网络问题），请手动填写","読み取れませんでした（通信の問題かも）。手入力してください","Couldn't read it (maybe a network issue). Please type it in."],
- "paste.t":["粘贴刷卡通知","カード通知を貼り付け","Paste card notices"],
+ "paste.t":["信用卡通知","カードの利用通知","Card notices"],
  "paste.sub":["复制信用卡「ご利用のお知らせ」邮件的内容，粘贴到这里。可以一次贴好几封，三井住友、楽天、JCB 的格式都认得。","カードの「ご利用のお知らせ」メールの本文を貼り付けてください。複数まとめてOK。三井住友・楽天・JCB の形式に対応しています。","Copy the text of your card's usage emails and paste it here. Several at once is fine. SMBC, Rakuten and JCB formats are recognised."],
  "paste.go":["识别并记账","読み取って記録","Read & log"],
  "paste.clip":["从剪贴板粘贴","クリップボードから貼り付け","Paste from clipboard"],
@@ -593,7 +606,39 @@ const I18N = {
  "watch.cardSub":["多数卡在下个月扣款，留够余额","多くは翌月引き落とし。残高にご注意","Usually charged next month"],
  "watch.big":["大额支出，还有 {0} 个月","大きな出費、あと{0}か月","Big expense in {0} mo"],
  "watch.big0":["大额支出，就在本月","大きな出費、今月です","Big expense this month"],
- "paste.btn":["贴刷卡通知","カード通知","Card notice"],
+ "imp.t":["导入账单","明細を取り込む","Import"],
+ "bill.t":["支付宝、微信账单","Alipay・WeChat の明細","Alipay and WeChat bills"],
+ "bill.sub":["选从 App 里导出的账单文件，只在手机上读取，不会上传。","アプリから書き出した明細ファイルを選びます。端末内で読み取り、アップロードしません。","Choose the bill file exported from the app. It's read on your device and never uploaded."],
+ "bill.pick":["选择账单文件","ファイルを選ぶ","Choose file"],
+ "bill.how":["怎么导出账单","明細の書き出し方","How to export a bill"],
+ "bill.h1":["支付宝：我的 → 账单 → 右上角「…」→ 开具交易流水证明 → 用于个人对账。","Alipay：「我的」→「账单」→ 右上の「…」→「开具交易流水证明」→「用于个人对账」。","Alipay: 我的 → 账单 → … at top right → 开具交易流水证明 → 用于个人对账."],
+ "bill.h2":["微信：我 → 服务 → 钱包 → 账单 → 右上角「…」→ 下载账单 → 用于个人对账。","WeChat：「我」→「服务」→「钱包」→「账单」→ 右上の「…」→「下载账单」→「用于个人对账」。","WeChat: 我 → 服务 → 钱包 → 账单 → … at top right → 下载账单 → 用于个人对账."],
+ "bill.h3":["收到文件后存到手机。iPhone 选「存储到“文件”」。","届いたファイルを端末に保存します。iPhone は「“ファイル”に保存」。","Save the file to your phone. On iPhone, choose Save to Files."],
+ "bill.h4":["回到这里选它。压缩包不用解压，输入密码就能读。","ここに戻って選びます。ZIP は解凍不要、パスワードを入れれば読めます。","Come back and choose it. No need to unzip, just enter the password."],
+ "bill.pw":["输入解压密码","解凍パスワード","File password"],
+ "bill.pwSub":["支付宝的密码在支付宝的通知消息里，微信的在「微信支付」服务号发来的消息里。","Alipay はアプリ内の通知、WeChat は「微信支付」からのメッセージに記載されています。","Alipay sends it as an in-app notification, WeChat in a message from 微信支付."],
+ "bill.pwBad":["密码不对，请再看一下通知消息","パスワードが違います。通知をもう一度ご確認ください","That password didn't work. Check the notification again"],
+ "bill.open":["打开","開く","Open"],
+ "bill.bad":["没认出这个文件。请选支付宝或微信「用于个人对账」的账单","読み取れませんでした。Alipay か WeChat の「用于个人对账」の明細を選んでください","Couldn't read that file. Choose a 用于个人对账 bill from Alipay or WeChat"],
+ "bill.old":["浏览器版本太旧，打不开压缩文件。请更新系统后再试","ブラウザが古いため圧縮ファイルを開けません。更新してからお試しください","This browser is too old to open compressed files. Please update it"],
+ "bill.alipay":["支付宝账单","Alipay の明細","Alipay bill"],
+ "bill.wechat":["微信账单","WeChat の明細","WeChat bill"],
+ "bill.n":["{0} 笔支出","支出 {0}件","{0} expenses"],
+ "bill.nInc":["，{0} 笔收入","、収入 {0}件",", {0} income"],
+ "bill.rate":["换算成日元时用当月的汇率，查不到就用现在的。","円換算はその月のレートを使い、取得できない場合は現在のレートを使います。","Converted to yen at each month's rate, or today's if that isn't available."],
+ "bill.ask":["请你确认","確認してください","Please check"],
+ "bill.askSub":["这些默认不记，需要的请打勾。从日本汇过去的钱也会显示成收入，别重复记。","初期設定では記録しません。必要なものだけ選んでください。日本から送ったお金も収入と表示されるため、二重記録にご注意ください。","Not logged unless you tick them. Money you sent from Japan also shows up here as income."],
+ "bill.w.inc":["收入","収入","Income"],
+ "bill.w.refund":["退款，找不到原订单","返金（元の注文なし）","Refund, order not found"],
+ "bill.w.dup":["可能已经记过","記録済みかもしれません","Maybe already logged"],
+ "bill.main":["要记的","記録するもの","To log"],
+ "bill.none":["这份账单里没有新的支出。","新しい支出はありません。","Nothing new in this bill."],
+ "bill.old2":["{0} 笔之前已经导入过。","{0}件は取り込み済みです。","{0} were imported before."],
+ "bill.skip":["{0} 笔不用记：账户互转、理财、还款、关闭或已退款的交易。","{0}件は対象外です：口座間の移動、投資、カード返済、取消・返金済みの取引。","{0} left out: moves between accounts, investments, card repayments, closed or refunded orders."],
+ "bill.badRows":["有 {0} 行没认出来，请对照原账单手动补记。","{0}行を読み取れませんでした。元の明細を見て手入力してください。","{0} lines couldn't be read. Please add them by hand."],
+ "bill.go":["记入 {0} 笔","{0}件を記録","Log {0}"],
+ "bill.saving":["正在保存…","保存中…","Saving…"],
+ "bill.done":["已导入 {0} 笔","{0}件を取り込みました","Imported {0}"],
  "paste.known":["这些之前已经记过了","すべて記録済みです","Already logged"],
  "inbox.okL":["记账：{0}","記録する：{0}","Log {0}"],
  "inbox.noL":["忽略：{0}","無視する：{0}","Ignore {0}"],
@@ -977,7 +1022,7 @@ function txHTML(p){
 function viewList(p){
   const b=S.settings.base;const list=allEntries().filter(e=>inPeriod(e,p));const tt=totals(list),bal=tt.inc-tt.exp;const any=allEntries().length;
   const three=`<div class="three"><div><small>${esc(t("kind.exp"))}</small><b>${esc(fmt(tt.exp,b))}</b></div><div><small>${esc(t("kind.inc"))}</small><b class="in">${esc(fmt(tt.inc,b))}</b></div><div><small>${esc(t("h.balance"))}</small><b class="${bal<0?"neg":""}">${esc(fmt(bal,b))}</b></div></div>`;
-  const acts=`<div class="acts"><button data-act="scan">${svg("camera")}${esc(t("act.scan"))}</button><button data-act="pasteOpen">${svg("card")}${esc(t("paste.btn"))}</button><button data-act="addFx">${svg("send")}${esc(t("act.fx"))}</button></div>`;
+  const acts=`<div class="acts"><button data-act="scan">${svg("camera")}${esc(t("act.scan"))}</button><button data-act="pasteOpen">${svg("card")}${esc(t("imp.t"))}</button><button data-act="addFx">${svg("send")}${esc(t("act.fx"))}</button></div>`;
   const A=`${three}${acts}${S.pOffset===0?inboxCard()+watchHTML(list):""}`;
   let B;
   if(!any)B=`<h2 class="sec">${esc(t("intro.t"))}</h2><ol class="steps">${[1,2,3].map(i=>`<li><span class="n">${i}</span><div><b>${esc(t("intro.s"+i))}</b><small>${esc(t("intro.d"+i))}</small></div></li>`).join("")}</ol><div class="btnrow"><button class="btn" data-act="loadDemo">${esc(t("sample.load"))}</button></div>`;
@@ -997,7 +1042,7 @@ function rowHTML(e){
   const c=catMap[e.cat]||catMap.other;const inc=e.type==="inc";
   const sub=[e.shop?catName(e.cat):"",payName(e.pay),e.note&&e.note!==e.shop?e.note:""].filter(Boolean).join(" · ");
   const conv=e.cur!==b?`<span>≈ ${esc(fmt(toBase(e.amt,e.cur,e.r),b))}</span>`:"";
-  const ic=e.src==="mail"?"card":e.fixed?"repeat":e.rcpt?"receipt":"";
+  const ic=e.src==="mail"||e.src==="bill"?"card":e.fixed?"repeat":e.rcpt?"receipt":"";
   return `<button class="row" data-edit="${esc(e.id)}"><span class="glyph" style="--c:${catColor(e.cat)}">${esc(c[1])}</span>
     <span class="mid"><b>${esc(e.shop||catName(e.cat))}</b>${sub||ic?`<span>${ic?`<span class="src">${svg(ic)}</span>`:""}${esc(sub)}</span>`:""}</span>
     <span class="amt"><b class="${inc?"in":""}">${inc?"+":""}${esc(fmt(e.amt,e.cur))}</b>${conv}</span></button>`;
@@ -1172,7 +1217,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="2.0";
+const APP_VER="2.1";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;lsStamp=raw}
@@ -1244,11 +1289,14 @@ function fileFound(found){
   return {logged,queued,known,ok:commit()};
 }
 function openPasteSheet(){
-  const root=$("#sheetRoot");
-  root.innerHTML=sheetShell(t("paste.t"),`<p style="font-size:14px;color:var(--ink-2);margin:-8px 0 14px">${esc(t("paste.sub"))}</p>
-    <textarea class="input" id="pasteBox" rows="8" placeholder="ご利用日時：2026/12/15 14:55 ローソン（買物） 680円" aria-label="${esc(t("paste.t"))}"></textarea>
-    <div class="btnrow" style="margin-bottom:16px">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn sm" id="clipBtn">${esc(t("paste.clip"))}</button>`:""}</div>
-    <div class="sheet-foot"><button class="btn primary" id="pasteGo">${esc(t("paste.go"))}</button></div>`);
+  const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
+  root.innerHTML=sheetShell(t("imp.t"),`<section><h3 class="bh" style="margin-top:0">${esc(t("bill.t"))}</h3><p class="foot-note">${esc(t("bill.sub"))}</p>
+      <div class="btnrow"><button class="btn primary" id="billBtn">${esc(t("bill.pick"))}</button></div>
+      <details><summary>${esc(t("bill.how"))}</summary><ol class="how">${["bill.h1","bill.h2","bill.h3","bill.h4"].map(k=>`<li>${esc(t(k))}</li>`).join("")}</ol></details></section>
+    <section class="impcard"><h3 class="bh">${esc(t("paste.t"))}</h3><p class="foot-note">${esc(t("paste.sub"))}</p>
+      <textarea class="input" id="pasteBox" rows="5" placeholder="ご利用日時：2026/12/15 14:55 ローソン（買物） 680円" aria-label="${esc(t("paste.t"))}"></textarea>
+      <div class="btnrow">${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn" id="clipBtn">${esc(t("paste.clip"))}</button>`:""}<button class="btn primary" id="pasteGo">${esc(t("paste.go"))}</button></div></section>`);
+  $("#billBtn").onclick=pickBill;
   root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>root.innerHTML="");
   const cb=$("#clipBtn");if(cb)cb.onclick=async()=>{try{$("#pasteBox").value=await navigator.clipboard.readText()}catch(e){$("#pasteBox").focus()}};
   $("#pasteGo").onclick=()=>{const found=parseNotice($("#pasteBox").value);if(!found.length){toast(t("paste.none"));return}
@@ -1262,6 +1310,193 @@ function inboxToEntry(id,it,cat){
 function inboxAccept(id){const it=S.mail.inbox[id];if(!it)return;const e=inboxToEntry(id,it);delete S.mail.inbox[id];if(putEntry(e))toast(t("saved"),t("undo"),()=>{removeEntry(e);S.mail.inbox[id]=it;saveMail();render()});render()}
 function inboxIgnore(id){const it=S.mail.inbox[id];if(!it)return;delete S.mail.inbox[id];saveMail();render();toast(t("inbox.ignored","1"),t("undo"),()=>{S.mail.inbox[id]=it;saveMail();render()})}
 function inboxEdit(id){const it=S.mail.inbox[id];if(!it)return;const e=inboxToEntry(id,it);openSheet(null,null,e.type,{draft:e,onSaved:()=>{delete S.mail.inbox[id];saveMail()}})}
+
+/* ================= Alipay / WeChat bill files (read on the device) ================= */
+const CRCT=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c}return T})();
+const crcStep=(c,b)=>(CRCT[(c^b)&255]^(c>>>8))>>>0;
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=crcStep(c,u[i]);return (c^0xFFFFFFFF)>>>0};
+const billErr=k=>Object.assign(new Error(k),{bill:k});
+async function inflate(u){
+  if(typeof DecompressionStream==="undefined")throw billErr("bill.old");
+  return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+}
+function zipList(u){
+  const v=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw billErr("bill.bad");
+  const out=[];let p=v.getUint32(e+16,true);
+  for(let n=v.getUint16(e+10,true);n>0;n--){
+    if(v.getUint32(p,true)!==0x02014b50)break;const nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true),cs=v.getUint32(p+20,true);
+    const st=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);
+    out.push({name:String.fromCharCode(...u.subarray(p+46,p+46+nl)),flag:v.getUint16(p+8,true),method:v.getUint16(p+10,true),time:v.getUint16(p+12,true),crc:v.getUint32(p+16,true),size:v.getUint32(p+24,true),extra:u.subarray(p+46+nl,p+46+nl+xl),data:u.subarray(st,st+cs)});
+    p+=46+nl+xl+cl;
+  }
+  return out;
+}
+/* the classic ZIP password scheme; null = wrong password */
+function zipCrypto(f,pw){
+  let a=0x12345678,b=0x23456789,c=0x34567890;const up=x=>{a=crcStep(a,x);b=(Math.imul((b+(a&255))|0,134775813)+1)|0;c=crcStep(c,b>>>24)};
+  for(const x of new TextEncoder().encode(pw))up(x);
+  const out=new Uint8Array(f.data.length);for(let i=0;i<out.length;i++){const k=(c|2)&0xFFFF;out[i]=f.data[i]^((Math.imul(k,k^1)>>>8)&255);up(out[i])}
+  return out[11]===(f.flag&8?f.time>>>8:f.crc>>>24)?out.subarray(12):null;
+}
+async function zipAES(f,x,pw){
+  const kl=8+8*x.strength,sl=kl/2,d=f.data,C=crypto.subtle;
+  const base=await C.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+  const bits=new Uint8Array(await C.deriveBits({name:"PBKDF2",hash:"SHA-1",salt:d.slice(0,sl),iterations:1000},base,(2*kl+2)*8));
+  if(bits[2*kl]!==d[sl]||bits[2*kl+1]!==d[sl+1])return null;
+  const key=await C.importKey("raw",bits.slice(0,kl),"AES-CTR",false,["encrypt"]);const src=d.slice(sl+2,d.length-10),out=new Uint8Array(src.length);
+  for(let i=0;i<src.length;){ // ZIP counts blocks little-endian, so each block needs its own call
+    const jobs=[];for(let n=0;n<512&&i<src.length;n++,i+=16){const at=i,ctr=new Uint8Array(16);new DataView(ctr.buffer).setUint32(0,at/16+1,true);jobs.push(C.encrypt({name:"AES-CTR",counter:ctr,length:32},key,src.slice(at,at+16)).then(r=>out.set(new Uint8Array(r),at)))}
+    await Promise.all(jobs);
+  }
+  return out;
+}
+async function zipRead(f,pw){
+  if(f.size>8e7)throw billErr("bill.bad");let d=f.data,m=f.method,aes=null;
+  if(f.flag&1){
+    if(pw==null)throw billErr("pw");
+    if(m===99){const v=new DataView(f.extra.buffer,f.extra.byteOffset,f.extra.byteLength);for(let p=0;p+4<=f.extra.length;p+=4+v.getUint16(p+2,true))if(v.getUint16(p,true)===0x9901){aes={strength:f.extra[p+8]};m=v.getUint16(p+9,true)}
+      if(!aes)throw billErr("bill.bad");d=await zipAES(f,aes,pw)}
+    else d=zipCrypto(f,pw);
+    if(!d)throw billErr("pwbad");
+  }
+  let out;try{out=m===8?await inflate(d):d}catch(e){throw e.bill?e:billErr(f.flag&1?"pwbad":"bill.bad")}
+  if(f.flag&1&&!aes&&crc32(out)!==f.crc)throw billErr("pwbad");
+  return out;
+}
+const utf8=u=>new TextDecoder().decode(u);
+async function xlsxRows(files){
+  const xml=async re=>{const f=files.filter(x=>re.test(x.name)).sort((a,b)=>a.name.length-b.name.length||a.name.localeCompare(b.name))[0];return f?new DOMParser().parseFromString(utf8(await zipRead(f)),"application/xml"):null};
+  const all=(n,k)=>[...n.getElementsByTagNameNS("*",k)],txt=n=>all(n,"t").filter(x=>x.parentNode.localName!=="rPh").map(x=>x.textContent).join("");
+  const ss=await xml(/^xl\/sharedStrings\.xml$/i),S0=ss?all(ss,"si").map(txt):[];const sh=await xml(/^xl\/worksheets\/[^/]+\.xml$/i);if(!sh)return [];
+  return all(sh,"row").map(r=>{const o=[];all(r,"c").forEach((c,i)=>{const ref=(c.getAttribute("r")||"").replace(/\d+/g,"");const col=ref?[...ref].reduce((a,x)=>a*26+x.charCodeAt(0)-64,0)-1:i;
+    const ty=c.getAttribute("t"),v=all(c,"v")[0];o[col]=ty==="inlineStr"?txt(c):!v?"":ty==="s"?S0[+v.textContent]||"":v.textContent});return Array.from(o,x=>x||"")});
+}
+function csvRows(s){
+  const rows=[];let row=[],c="",q=false,at=true;
+  for(let i=0;i<s.length;i++){const x=s[i];
+    if(q){if(x==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
+    else if(x==='"'&&at){q=true;at=false}
+    else if(x===","){row.push(c);c="";at=true}
+    else if(x==="\n"){row.push(c);rows.push(row);row=[];c="";at=true}
+    else{c+=x;if(!/\s/.test(x))at=false}}
+  if(c||row.length){row.push(c);rows.push(row)}return rows;
+}
+/* any of: .csv, .xlsx, or the .zip that arrives by mail → list of tables */
+async function billTables(u,pw){
+  if(u[0]===0x50&&u[1]===0x4B){
+    const z=zipList(u);if(z.some(f=>/^xl\//i.test(f.name)))return [await xlsxRows(z)];
+    const out=[];for(const f of z.filter(f=>/\.(csv|xlsx)$/i.test(f.name)))out.push(...await billTables(await zipRead(f,pw),pw));
+    if(!out.length)throw billErr("bill.bad");return out;
+  }
+  let s;try{s=new TextDecoder("utf-8",{fatal:true}).decode(u)}catch(e){s=new TextDecoder("gb18030").decode(u)}
+  return [csvRows(s.replace(/\r/g,""))];
+}
+const BILL_COL={time:/^(交易时间|付款时间|交易创建时间)$/,typ:/^(交易分类|交易类型|类型)$/,party:/^交易对方$/,item:/^(商品|商品说明|商品名称)$/,dir:/^收\/支$/,amt:/^金额/,st:/^(交易状态|当前状态)$/,id:/^(交易订单号|交易单号|交易号)$/,mno:/^(商户单号|商家订单号)$/};
+function billDate(v){
+  if(/^\d{5}(\.\d+)?$/.test(v)){const d=new Date(Math.round((+v-25569)*86400)*1000);v=d.toISOString().slice(0,16).replace("T"," ")} // Excel day number
+  const m=/^(\d{4})[-\/年](\d{1,2})[-\/月](\d{1,2})日?(?:\s+(\d{1,2}):(\d{2}))?/.exec(v);if(!m)return null;
+  const s=m[1]+"-"+pad(+m[2])+"-"+pad(+m[3]),dt=parse(s);if(isNaN(dt)||ymd(dt)!==s||dt-new Date()>2*864e5)return null;return {date:s,tm:m[4]?pad(+m[4])+":"+m[5]:""};
+}
+function billRows(table){
+  const clean=c=>String(c==null?"":c).trim();const h=table.findIndex(r=>r.some(c=>clean(c)==="收/支")&&r.some(c=>BILL_COL.amt.test(clean(c))));if(h<0)return null;
+  const head=table[h].map(clean),col={};for(const k in BILL_COL)col[k]=head.findIndex(c=>BILL_COL[k].test(c));
+  if(col.time<0||col.party<0||col.st<0)return null;
+  const kind=head.includes("当前状态")?"wechat":"alipay",rows=[];let bad=0;
+  table.slice(h+1).forEach(r=>{
+    const g=k=>col[k]<0?"":clean(r[col[k]]).replace(/^\/$/,"");if(!g("time")&&!g("amt"))return;if(/^-{3,}/.test(clean(r[0])))return;
+    const d=billDate(g("time")),amt=parseFloat(g("amt").replace(/[¥￥,\s]/g,"")),st=g("st");if(!d||!(amt>=0)||!st){bad++;return}
+    const dir=g("dir")==="支出"?"exp":g("dir")==="收入"?"inc":"";const typ=g("typ"),part=/已退款[^\d]*([\d.,]+)/.exec(st);
+    const x=Object.assign(d,{kind,dir,amt,st,typ,party:g("party"),item:g("item"),id:g("id"),mno:g("mno"),back:kind==="wechat"?(/全额退款/.test(st)?amt:part?parseFloat(part[1].replace(/,/g,"")):0):0});
+    x.refund=kind==="wechat"?dir==="inc"&&/退款/.test(typ):dir!=="exp"&&(typ==="退款"||/退款/.test(st));
+    x.dead=/关闭|失败|撤销|退还|等待付款|等待买家付款|待付款|待支付/.test(st);
+    x.mid=("b"+kind[0]+x.id+"|"+d.date+d.tm+"|"+amt).slice(0,160);rows.push(x);
+  });
+  return {kind,rows,bad};
+}
+const BILL_TYPE={餐饮美食:"food",日用百货:"daily",交通出行:"trans",充值缴费:"phone",服饰装扮:"cloth",美容美发:"cloth",医疗健康:"med",文化休闲:"fun",运动户外:"fun",教育培训:"study",酒店旅游:"home",爱车养车:"trans",住房物业:"util",家居家装:"daily",母婴亲子:"daily",宠物:"daily",数码电器:"daily",保险:"tax",亲友代付:"family"};
+const BILL_KW=[["family",/亲属卡|亲情卡|代付/],["util",/电费|水费|燃气|国家电网|物业/],["phone",/话费|中国移动|中国联通|中国电信/],["trans",/滴滴|地铁|公交|出租|打车|单车|哈啰|加油|停车|一卡通|高德/],["home",/12306|铁路|机票|航空|携程|去哪儿|飞猪|酒店|高铁/],
+  ["med",/医院|药房|药店|诊所|挂号/],["mart",/超市|便利|永辉|大润发|盒马|生鲜|水果|美宜佳|罗森/],["fun",/电影|影城|猫眼|爱奇艺|腾讯视频|优酷|哔哩|网易云|QQ音乐|游戏|KTV/i],["study",/书店|教育|培训|课程|考试/],["cloth",/服饰|鞋|美发|理发|美容|化妆|得物/],
+  ["food",/美团|饿了么|餐|饭|面馆|米线|火锅|奶茶|咖啡|蜜雪|喜茶|外卖|小吃|烧烤|食堂|饺子|麻辣|肯德基|麦当劳|星巴克/],["daily",/拼多多|淘宝|天猫|京东|唯品会|闲鱼|抖音|快递|顺丰/],["social",/红包/]];
+function billCat(x){
+  const L=S.settings.learn||{},k=nk(x.shop);if(L[k]&&catMap[L[k]])return L[k];const s=[x.party,x.item,x.typ].join(" "),kw=BILL_KW.find(r=>r[1].test(s));
+  if(x.typ==="充值缴费")return kw&&kw[0]!=="food"?kw[0]:"phone";
+  return BILL_TYPE[x.typ]||(kw&&kw[0])||guessCat(x.shop)||"other";
+}
+/* Turns bill lines into entries. Moves between own accounts, closed and fully refunded orders are left out;
+   a partial refund is taken off its order; income, loose refunds and likely duplicates wait for a tick. */
+function billPlan(rows){
+  const mine=allEntries().filter(e=>!e.demo),known=new Map(mine.filter(e=>e.mid).map(e=>[e.mid,e])),hand=mine.filter(e=>e.cur==="CNY"&&e.src!=="bill"&&e.type!=="fx"),used=new Set();
+  const items=[],seen=new Set();let skipped=0,old=0;
+  const add=(x,type,cat,amt,why)=>items.push({date:x.date,tm:x.tm,type,cat:cat||billCat(x),amt:Math.round(amt*100)/100,shop:x.shop,note:x.note,mid:x.mid,pay:x.kind,why:why||""});
+  rows=rows.filter(x=>{if(seen.has(x.mid))return false;seen.add(x.mid);
+    const it=x.item.replace(/^(收款方备注|转账备注)[:：]\s*/,"").replace(/^(二维码收款|微信转账|转账)$/,"");const hide=!x.party||/\*{2,}/.test(x.party);
+    x.shop=(hide?it||x.typ||x.party:x.party).replace(/\s+/g," ").slice(0,40);x.note=(it===x.shop?"":it).slice(0,60);return true});
+  const buys=rows.filter(x=>x.dir==="exp"&&!x.refund);
+  rows.filter(x=>x.refund).forEach(r=>{
+    if(known.has(r.mid)){old++;return}if(r.dead||!(r.amt>0)){skipped++;return}
+    const o=buys.find(b=>r.id&&b.id&&r.id.split("_")[0]===b.id)||buys.find(b=>r.mno&&b.mno===r.mno)||(r.kind==="wechat"?buys.find(b=>b.back>0&&b.party===r.party&&b.date<=r.date&&!b.told):null);
+    const had=o&&known.get(o.mid);if(o)o.told=true;
+    if(had){if(Math.abs(had.amt-o.amt)<.005)add(r,"inc","refund",r.amt);else skipped++;return} // logged before the money came back
+    if(o){if(!o.back)o.off=(o.off||0)+r.amt;skipped++;return}
+    add(r,"inc","refund",r.amt,"refund");
+  });
+  rows.filter(x=>!x.refund).forEach(x=>{
+    if(known.has(x.mid)){old++;return}const net=x.amt-x.back-(x.off||0);if(!x.dir||x.dead||net<.005){skipped++;return}
+    if(x.dir==="inc"){add(x,"inc","oinc",net,"inc");return}
+    const same=hand.find(e=>!used.has(e)&&e.type==="exp"&&Math.abs(e.amt-net)<.005&&Math.abs(parse(e.date)-parse(x.date))<=864e5);if(same)used.add(same);
+    add(x,"exp",null,net,same?"dup":"");
+  });
+  items.sort((a,b)=>(b.date+b.tm).localeCompare(a.date+a.tm));return {items,skipped,old};
+}
+/* yen rate for a past month (mid-month), so last spring's bill isn't converted at today's rate */
+async function monthRate(ym){
+  try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);const r=await fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@"+ym+"-15/v1/currencies/cny.json",{signal:c.signal});clearTimeout(tm);if(!r.ok)return null;
+    const d=(await r.json()).cny,now=rates().CNY;if(!(d.jpy>now*.6&&d.jpy<now*1.7&&d.usd>0))return null;return {CNY:+d.jpy.toFixed(4),USD:+(d.jpy/d.usd).toFixed(3)}}catch(e){return null}
+}
+async function readBill(file,pw){
+  let u;try{u=new Uint8Array(await file.arrayBuffer())}catch(e){toast(t("bill.bad"));return}
+  try{
+    const parts=(await billTables(u,pw)).map(billRows).filter(Boolean);if(!parts.length)throw billErr("bill.bad");
+    openBillSheet(parts[0].kind,parts.flatMap(p=>p.rows),parts.reduce((a,p)=>a+p.bad,0));
+  }catch(e){if(e.bill==="pw"||e.bill==="pwbad")askBillPw(file,e.bill==="pwbad");else toast(t(e.bill||"bill.bad"))}
+}
+function askBillPw(file,wrong){
+  const root=$("#sheetRoot");
+  root.innerHTML=sheetShell(t("bill.pw"),`<p class="sheet-sub">${esc(t("bill.pwSub"))}</p>
+    <div class="field"><input class="input num" id="billPw" autocomplete="off" autocapitalize="characters" aria-label="${esc(t("bill.pw"))}" ${wrong?'aria-invalid="true"':""}>${wrong?`<p class="err" role="alert">${esc(t("bill.pwBad"))}</p>`:""}</div>
+    <div class="sheet-foot"><button class="btn primary" id="billPwGo">${esc(t("bill.open"))}</button></div>`);
+  root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>root.innerHTML="");
+  const inp=$("#billPw"),go=()=>{const v=inp.value.normalize("NFKC").trim();if(!v){inp.focus();return}$("#billPwGo").disabled=true;readBill(file,v)};inp.focus();$("#billPwGo").onclick=go;inp.onkeydown=ev=>{if(ev.key==="Enter")go()};
+}
+function pickBill(){
+  const inp=document.createElement("input");inp.type="file";inp.id="billIn";inp.hidden=true;inp.accept=".zip,.csv,.xlsx,application/zip,application/x-zip-compressed,text/csv,text/comma-separated-values,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/octet-stream";
+  const was=$("#billIn");if(was)was.remove();document.body.appendChild(inp);inp.onchange=()=>{const f=inp.files&&inp.files[0];inp.remove();if(f)readBill(f)};inp.click();
+}
+function openBillSheet(kind,rows,bad){
+  const root=$("#sheetRoot"),{items,skipped,old}=billPlan(rows);const nowYm=ymOf(new Date());
+  const extra=[old?t("bill.old2",String(old)):"",skipped?t("bill.skip",String(skipped)):"",bad?t("bill.badRows",String(bad)):""].filter(Boolean).map(x=>`<p class="foot-note">${esc(x)}</p>`).join("");
+  const ym=[...new Set(items.map(i=>i.date.slice(0,7)))].filter(m=>m<nowYm),got={};const wait=Promise.all(ym.map(async m=>{got[m]=await monthRate(m)}));
+  const row=(it,i)=>`<label class="brow"><input type="checkbox" data-bi="${i}" ${it.why?"":"checked"}><span class="glyph" style="--c:${catColor(it.cat)}">${esc(catMap[it.cat][1])}</span><span class="mid"><b>${esc(it.shop||catName(it.cat))}</b><span>${esc([it.date.slice(it.date.slice(0,4)===nowYm.slice(0,4)?5:0).replace(/-/g,"/"),it.why?t("bill.w."+it.why):catName(it.cat),it.note].filter(Boolean).join(" · "))}</span></span><span class="amt">${it.type==="inc"?"+":""}${esc(fmt(it.amt,"CNY"))}</span></label>`;
+  const list=f=>items.map((it,i)=>f(it)?row(it,i):"").join("");const ask=list(it=>it.why),main=list(it=>!it.why);
+  const d=items.map(i=>i.date).sort();
+  root.innerHTML=sheetShell(t(kind==="wechat"?"bill.wechat":"bill.alipay"),(items.length?`<p class="sheet-sub num">${esc(d[0].replace(/-/g,"/")+" – "+d[d.length-1].replace(/-/g,"/"))}</p>
+    <div class="bsum" aria-live="polite"><b id="billSum"></b><span id="billN"></span></div><p class="foot-note">${esc(t("bill.rate"))}</p>
+    ${ask?`<h3 class="bh">${esc(t("bill.ask"))}</h3><p class="foot-note">${esc(t("bill.askSub"))}</p>${ask}`:""}
+    ${main?`<h3 class="bh">${esc(t("bill.main"))}</h3>${main}`:""}`:`<p class="sheet-sub">${esc(t("bill.none"))}</p>`)+`<div class="bend">${extra}</div>
+    <div class="sheet-foot"><button class="btn primary" id="billGo">${esc(t("ed.cancel"))}</button></div>`);
+  const close=()=>root.innerHTML="";root.querySelectorAll("[data-close]").forEach(x=>x.onclick=close);const go=$("#billGo");if(!items.length){go.onclick=close;return}
+  const picked=()=>[...root.querySelectorAll("[data-bi]")].filter(x=>x.checked).map(x=>items[+x.dataset.bi]);
+  const sum=()=>{const p=picked(),ex=p.filter(i=>i.type==="exp"),inc=p.length-ex.length;$("#billSum").textContent=fmt(ex.reduce((a,i)=>a+i.amt,0),"CNY");$("#billN").textContent=t("bill.n",String(ex.length))+(inc?t("bill.nInc",String(inc)):"");go.textContent=t("bill.go",String(p.length));go.disabled=!p.length};
+  sum();root.querySelectorAll("[data-bi]").forEach(x=>x.onchange=sum);
+  go.onclick=async()=>{
+    const p=picked();if(!p.length)return;go.disabled=true;go.textContent=t("bill.saving");await wait;if(!go.isConnected)return;
+    const before=JSON.stringify(S.months),ids=[],now=snapRates(),t0=Date.now();
+    p.slice().reverse().forEach((it,k)=>{const id=uidGen();ids.push([id,it.date]);stage({id,type:it.type,date:it.date,amt:it.amt,cur:"CNY",cat:it.cat,pay:it.type==="inc"?"":it.pay,shop:it.shop,note:it.note,src:"bill",mid:it.mid,tm:it.tm,ts:t0+k,r:got[it.date.slice(0,7)]||now})});
+    if(!commit()){S.months=JSON.parse(before);go.disabled=false;sum();return}
+    const last=parse(p[0].date),n=new Date();close();S.tab="list";S.f.cat=null;S.pOffset=Math.min(0,(last.getFullYear()-n.getFullYear())*12+last.getMonth()-n.getMonth());S.anim=true;render();window.scrollTo(0,0);
+    toast(t("bill.done",String(p.length)),t("undo"),()=>{ids.forEach(([id,dt])=>{const mk=mkOf(dt);if(S.months[mk]){delete S.months[mk][id];if(!Object.keys(S.months[mk]).length)delete S.months[mk]}});commit();render()});
+  };
+}
 
 /* ================= files: download, backup, restore ================= */
 /* An installed iPhone app can't "download"; the share sheet (Save to Files, AirDrop, LINE…) works there. */
