@@ -361,6 +361,23 @@ nav.tabs .fab span{display:none}
 .brow .amt{font-family:var(--num);font-weight:700;font-size:17px;white-space:nowrap} .brow:has(input:not(:checked)) .amt{color:var(--ink-3)}
 .bend{padding:12px 0 16px;border-top:1px solid var(--line)}
 @media (max-width:350px){.acts{gap:6px}.acts button{font-size:13px;gap:4px;white-space:nowrap}.acts svg{width:16px;height:16px}.dateline{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* month calendar */
+.cal{margin-top:14px} .cal h2.sec{margin:0 0 4px}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal-w{font-size:12.5px;color:var(--ink-3);text-align:center;margin-bottom:3px}
+.cal-g button{position:relative;min-height:50px;padding:4px 1px 5px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--brand) var(--h,0%),var(--panel))}
+.cal-g button span{font-size:12.5px;line-height:1.35;color:var(--ink-2);padding:0 5px;border-radius:4px}
+.cal-g button b{font-family:var(--num);font-weight:700;font-size:14px;line-height:1.2;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cal-g .now span{background:var(--sun);color:var(--sun-ink);font-weight:700}
+.cal-g .far{background:none} .cal-g .far span{color:var(--ink-3)}
+.cal-g em{position:absolute;bottom:9px;width:6px;height:6px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 1.5px var(--ink-3)} .cal-g b:not(:empty)+em{bottom:auto;top:5px;right:5px}
+.cal-g button:hover{box-shadow:inset 0 0 0 1.5px var(--panel-2)} .cal-g button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--brand)}
+.cal-day{margin-top:10px;border-bottom:1px solid var(--line)} .cal-day>.row{border-top:1px solid var(--line)}
+.cal-sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0 8px;font-weight:700} .cal-sum>b{font-family:var(--num);font-size:22px;line-height:1.2}
+.dsum{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;padding:7px 0 9px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)} .dsum b{font-family:var(--num);font-size:17px;color:var(--ink)}
+@media (max-width:959px){.hero.split>div+div{display:none}}
+@media (max-width:350px){.three b{font-size:16.5px}.three>div{padding-left:9px}.cal-g{gap:2px}.cal-g button b{font-size:12.5px}}
+.cal-sum>b.z{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -675,7 +692,12 @@ const I18N = {
  "bk.last":["上次备份：{0}","前回：{0}","Last backup: {0}"],
  "scan.unsure":["金额不太确定，请对照小票改一下","金額に自信がありません。レシートと見比べてください","Not sure about the total. Please check it against the receipt"],
  "set.baseDone":["每月预算已按现在的汇率换算成 {0}","月の予算を現在のレートで {0} に換算しました","Monthly budget converted to {0} at the current rate"],
- "est.refWise":["参考费率，按 Wise 官网 2025年12月的例子估算","参考値（Wise公式サイト2025年12月の例から概算）","Reference, estimated from Wise's Dec 2025 example"]
+ "est.refWise":["参考费率，按 Wise 官网 2025年12月的例子估算","参考値（Wise公式サイト2025年12月の例から概算）","Reference, estimated from Wise's Dec 2025 example"],
+ "cal.t":["每天花了多少","毎日の支出","What you spent each day"],
+ "cal.hint":["点一天，看当天的明细","日付をタップすると明細を表示","Tap a day to see its entries"],
+ "cal.zero":["没有支出","支出なし","Nothing spent"],
+ "cal.due":["待扣","引落予定","Bill to come"],
+ "cal.dayTotal":["当天合计","この日の合計","Day total"]
 };
 const CATS = [ // id, glyph, zh, ja, en, kind
  ["food","食","餐饮","食費","Dining","exp"],["mart","超","超市便利店","スーパー・コンビニ","Groceries","exp"],["rent","住","房租","家賃","Rent","exp"],
@@ -977,6 +999,24 @@ function stripPick(i){
   $("#stripCap").innerHTML=`<span>${esc(dayLabel(parse(d)))}</span><b class="num">${esc(pend.length?pend.join("、"):fmt(st.all[d]||0,S.settings.base))}</b>`;
 }
 
+/* month calendar: what was spent on each day, all categories included */
+function dayAmt(v){const cur=S.settings.base;return v>=1e5?shortMoney(v,cur):v>0&&v<1?"<1":Math.round(v).toLocaleString("en-US")}
+function calHTML(p,list,pend){
+  if(!list.length&&!pend.length)return "";
+  const b=S.settings.base,today=ymd(new Date()),wk=WEEK[lang()],first=lang()==="zh"?1:0; // Monday first in Chinese, Sunday first otherwise
+  const sum={},due={},ev={};let mx=1;
+  list.forEach(e=>{if(e.type==="exp"){sum[e.date]=(sum[e.date]||0)+toBase(e.amt,e.cur,e.r);if(isDaily(e))ev[e.date]=(ev[e.date]||0)+toBase(e.amt,e.cur,e.r)}});
+  for(const d in ev)mx=Math.max(mx,ev[d]); // shade against everyday days, so rent doesn't wash out the rest
+  pend.forEach(r=>{const k=p.start.slice(0,8)+pad(r.day);(due[k]=due[k]||[]).push(r)});
+  let cells="";for(let i=(p.s.getDay()-first+7)%7;i>0;i--)cells+="<i></i>";
+  for(let n=1;n<=p.e.getDate();n++){const d=p.start.slice(0,8)+pad(n),v=sum[d]||0,on=S.day===d;
+    const lab=dayLabel(parse(d))+" "+(v?fmt(v,b):t("cal.zero"))+(due[d]?" "+t("cal.due"):"");
+    cells+=`<button data-day="${d}" class="${d===today?"now":""}${d>today?" far":""}" style="--h:${v?(6+Math.min(1,v/mx)*24).toFixed(0):0}%" aria-pressed="${on}" aria-label="${esc(lab)}"><span>${n}</span><b>${v?esc(dayAmt(v)):""}</b>${due[d]?'<em></em>':""}</button>`}
+  let pick="";
+  if(S.day&&S.day>=p.start&&S.day<=p.end){const l=list.filter(e=>e.date===S.day).sort((a,c)=>(c.ts||0)-(a.ts||0)),dd=due[S.day]||[];
+    pick=`<div class="cal-day" aria-live="polite"><div class="cal-sum"><span>${esc(dayLabel(parse(S.day)))}</span><b${sum[S.day]?"":" class=\"z\""}>${esc(sum[S.day]?fmt(sum[S.day],b):t("cal.zero"))}</b></div>${l.map(rowHTML).join("")}${dd.map(r=>`<div class="kv"><span>${esc(t("cal.due")+" · "+r.name)}</span><b>${esc(fmt(r.amt,r.cur||"JPY"))}</b></div>`).join("")}</div>`}
+  return `<section class="cal"><h2 class="sec">${esc(t("cal.t"))}<small>${esc(t("cal.hint"))}</small></h2><div class="cal-g cal-w" aria-hidden="true">${[0,1,2,3,4,5,6].map(i=>`<span>${esc(wk[(i+first)%7].replace(/^周/,""))}</span>`).join("")}</div><div class="cal-g">${cells}</div>${pick}</section>`;
+}
 function heroList(p,list,tt){
   const b=S.settings.base,bud=S.settings.budget||0,cur=S.pOffset===0;const pend=cur?pendingFixed():[];
   const strip=stripHTML(p,list,pend);let main;
@@ -1028,16 +1068,18 @@ function txHTML(p){
   if(f.q.trim())list=sorted(allEntries().filter(e=>matchQ(e,f.q)));
   else list=sorted(allEntries().filter(e=>inPeriod(e,p)&&(!f.cat||e.cat===f.cat)));
   if(f.q.trim()||f.cat){const ex=list.filter(e=>e.type==="exp");sum=`<p class="fsum">${esc(list.length?t("find.res",String(list.length),fmt(sumBase(ex.length?ex:list),b)):t("find.none"))}</p>`}
+  /* several purchases on one day: add them up under the day */
+  const daySum=l=>{const ex=l.filter(e=>e.type==="exp");return ex.length>1&&!sum?`<p class="dsum"><span>${esc(t("cal.dayTotal"))}</span><b>${esc(fmt(sumBase(ex),b))}</b></p>`:""};
   const now=new Date(),ty=ymd(now),wk=WEEK[lang()];const by={};list.slice(0,300).forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
   return sum+Object.keys(by).map(d=>{const dt=parse(d);const far=f.q.trim()&&d.slice(0,7)!==ty.slice(0,7);
     const sub=far?(dt.getFullYear()!==now.getFullYear()?dt.getFullYear()+"/":"")+(dt.getMonth()+1)+(lang()==="en"?"":"月"):d===ty?t("today"):wk[dt.getDay()];
-    return `<div class="d"><div class="dt ${d===ty?"now":""}"><b>${dt.getDate()}</b><span>${esc(sub)}</span></div><div>${by[d].map(rowHTML).join("")}</div></div>`}).join("");
+    return `<div class="d"><div class="dt ${d===ty?"now":""}"><b>${dt.getDate()}</b><span>${esc(sub)}</span></div><div>${by[d].map(rowHTML).join("")}${daySum(by[d])}</div></div>`}).join("");
 }
 function viewList(p){
   const b=S.settings.base;const list=allEntries().filter(e=>inPeriod(e,p));const tt=totals(list),bal=tt.inc-tt.exp;const any=allEntries().length;
   const three=`<div class="three"><div><small>${esc(t("kind.exp"))}</small><b>${esc(fmt(tt.exp,b))}</b></div><div><small>${esc(t("kind.inc"))}</small><b class="in">${esc(fmt(tt.inc,b))}</b></div><div><small>${esc(t("h.balance"))}</small><b class="${bal<0?"neg":""}">${esc(fmt(bal,b))}</b></div></div>`;
   const acts=`<div class="acts"><button data-act="scan">${svg("camera")}${esc(t("act.scan"))}</button><button data-act="pasteOpen">${svg("card")}${esc(t("imp.t"))}</button><button data-act="addFx">${svg("send")}${esc(t("act.fx"))}</button></div>`;
-  const A=`${three}${acts}${S.pOffset===0?inboxCard()+watchHTML(list):""}`;
+  const cur0=S.pOffset===0,A=`${three}${acts}${cur0?inboxCard():""}${calHTML(p,list,cur0?pendingFixed():[])}${cur0?watchHTML(list):""}`;
   let B;
   if(!any)B=`<h2 class="sec">${esc(t("intro.t"))}</h2><ol class="steps">${[1,2,3].map(i=>`<li><span class="n">${i}</span><div><b>${esc(t("intro.s"+i))}</b><small>${esc(t("intro.d"+i))}</small></div></li>`).join("")}</ol><div class="btnrow"><button class="btn" data-act="loadDemo">${esc(t("sample.load"))}</button></div>`;
   else{const f=S.f;
@@ -1183,6 +1225,7 @@ function bindView(){
   all("#hero [data-act], #view [data-act], #notices [data-act]",b=>b.onclick=()=>actions[b.dataset.act](b));
   const st=$("#strip");if(st){const at=ev=>{const r=st.getBoundingClientRect();stripPick(Math.max(0,Math.min(S.strip.days.length-1,Math.floor((ev.clientX-r.left)/r.width*S.strip.days.length))))};
     st.onpointerdown=at;st.onpointermove=ev=>{if(ev.pointerType==="mouse"||ev.buttons)at(ev)}}
+  all("[data-day]",x=>x.onclick=()=>{const d=x.dataset.day;S.day=S.day===d?null:d;render();const y=$(`[data-day="${d}"]`);if(y)y.focus({preventScroll:true})});
   const fq=$("#findQ");if(fq)fq.oninput=()=>{S.f.q=fq.value;$("#txList").innerHTML=txHTML(period(S.pOffset))};
   const ea=$("#estAmt");if(ea)ea.oninput=()=>{const v=num(ea.value);if(v>0){estAmt=v;$("#estRows").innerHTML=estRows()}};
   all("[data-ch]",x=>{x.oninput=()=>{const id=x.dataset.ch,k=x.dataset.k;const v=parseFloat(x.value);if(!(v>=0))return;
@@ -1232,7 +1275,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="2.2";
+const APP_VER="2.3";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;lsStamp=raw}
@@ -1900,8 +1943,8 @@ document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.onclick=()=>goTab(
 $("#gearBtn").onclick=()=>goTab("settings");
 $("#navAdd").onclick=()=>openSheet(null,null);
 $("#fileIn").onchange=ev=>handleFile(ev.target.files&&ev.target.files[0]);
-$("#prevP").onclick=()=>{S.pOffset--;S.f.cat=null;render()};
-$("#nextP").onclick=()=>{if(S.pOffset<0){S.pOffset++;S.f.cat=null;render()}};
+$("#prevP").onclick=()=>{S.pOffset--;S.f.cat=null;S.day=null;render()};
+$("#nextP").onclick=()=>{if(S.pOffset<0){S.pOffset++;S.f.cat=null;S.day=null;render()}};
 boot();
 })();
 </script>
