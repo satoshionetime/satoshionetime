@@ -394,6 +394,22 @@ nav.tabs .fab span{display:none}
 .cform{display:flex;gap:14px;align-items:flex-end} .cform .field{flex:1;min-width:0} .cform>.glyph{width:46px;height:46px;font-size:21px;border-radius:10px;margin-bottom:18px}
 .cpal{display:grid;grid-template-columns:repeat(8,1fr);gap:6px} .cpal button{height:44px;border-radius:10px;background:var(--c);opacity:.9} .cpal button[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--ink)}
 #cDel .notice{margin:0 0 16px}
+/* family book */
+:root{--fam2:#9FB0FF;--fam3:#6FE3CF;--fam4:#FFA9C8}
+.hseg{display:inline-flex;background:var(--plane-soft);border-radius:10px;padding:3px;margin-top:8px} .hseg button{min-height:38px;min-width:76px;padding:0 16px;border-radius:8px;font-weight:700;font-size:14.5px;color:#fff} .hseg button[aria-pressed="true"]{background:#fff;color:var(--plane)}
+.fbar{display:flex;gap:2px;height:10px;margin:18px 0 0} .fbar i{display:block;height:100%;min-width:2px;border-radius:1px}
+.fkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--on-2)} .fkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px} .fkey b{color:#fff;font-family:var(--num);font-size:16px;margin-left:3px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.sec .linkbtn{font-size:14px;padding:10px 0 10px 12px}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;min-height:58px;border-top:1px solid var(--line)} .frow .mid{min-width:0} .frow b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis} .frow span span,.frow .amt span{font-size:13px;color:var(--ink-3)} .frow .amt{text-align:right;flex:none} .frow .amt b{font-family:var(--num);font-weight:700;font-size:18px}
+.fsettle{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;font-weight:600;font-size:15px} .fsettle:empty{padding:0;border-bottom:0}
+.famlink{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px 0;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)} .famlink svg{width:22px;height:22px;color:var(--brand);flex:none} .famlink b,.famlink small{display:block} .famlink small{font-size:13px;color:var(--ink-3)}
+.shrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;margin:2px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer} .shrow[hidden]{display:none} .shrow b,.shrow small{display:block} .shrow b{font-weight:600} .shrow small{font-size:13px;color:var(--ink-3)}
+.famsum{background:var(--panel);border-radius:10px;padding:13px 14px;margin-bottom:12px} .famsum b,.famsum span{display:block} .famsum span{font-size:13px;color:var(--ink-2)}
+.flist{margin-bottom:6px} .flist .kv{padding:8px 0;font-size:14px} .flist .kv b{font-size:16px}
+.fsend{margin-top:10px} .fsend .btn{flex:1} .fsend.ok .btn{opacity:.55}
+.fmsg{color:var(--warn);font-size:14px;font-weight:600;margin-bottom:12px} .fquit{color:var(--ink-2);margin:18px 0 6px}
+#sheetRoot .chips [data-fd]{min-height:40px}
 </style>
 </head>
 <body>
@@ -739,7 +755,71 @@ const I18N = {
  "cat.gone":["已删除「{0}」","「{0}」を削除しました","Deleted “{0}”"],
  "cat.delAsk":["有 {0} 笔记录在用这个分类，删除后会归到「{1}」。","このカテゴリの記録が{0}件あります。削除すると「{1}」に移ります。","{0} entries use this. Deleting it moves them to “{1}”."],
  "cat.delGo":["确认删除","削除する","Delete"],
- "cat.med":["医疗费控除按这个分类统计，建议只放医疗费。","医療費控除はこのカテゴリで集計します。医療費だけを入れてください。","The medical deduction is worked out from this category, so keep it to medical costs."]
+ "cat.med":["医疗费控除按这个分类统计，建议只放医疗费。","医療費控除はこのカテゴリで集計します。医療費だけを入れてください。","The medical deduction is worked out from this category, so keep it to medical costs."],
+ "fam.t":["和家人一起记账","家族と一緒につける","Share with family"],
+ "fam.linkSub":["各记各的，合在一起看","それぞれ記録して、合わせて見る","Each keeps their own, see it together"],
+ "fam.setSub":["各自用自己的手机记，共同的开销合成一本家庭账。自己的统计不受影响。","それぞれの携帯で記録し、共通の支出を家族の帳簿にまとめます。自分の集計には影響しません。","Everyone records on their own phone; shared costs go into one family book. Your own totals stay separate."],
+ "fam.intro":["各自用自己的手机记账。标为「家庭」的账，用 LINE 或微信发给对方，对方粘贴一下就合到一起，能看到一共花了多少、谁付了多少。","それぞれの携帯で記録し、「家族」の支出を LINE などで送ります。相手が貼り付けると合算され、合計と誰がいくら払ったかが分かります。","Everyone records on their own phone. Send the entries marked “family” by LINE or WeChat; once pasted, both see the total and who paid what."],
+ "fam.mine":["我的","自分","Mine"],
+ "fam.home":["家庭","家族","Family"],
+ "fam.me":["我","自分","Me"],
+ "fam.total":["{0} · 家里一共花了","{0} · 家族の支出","{0} · family spending"],
+ "fam.send":["发给家人","家族に送る","Send"],
+ "fam.paste":["粘贴对方的账","相手の分を貼る","Paste theirs"],
+ "fam.who":["谁付了多少","誰がいくら払ったか","Who paid"],
+ "fam.set":["家庭设置","家族の設定","Family settings"],
+ "fam.sentAt":["上次发出：{0}","前回送信：{0}","Last sent: {0}"],
+ "fam.unsent":["还没发给家人","まだ送っていません","Not sent yet"],
+ "fam.gotAt":["{0}收到","{0}に受け取り","Received {0}"],
+ "fam.settle":["平摊的话，{0}给{1} {2}","折半なら、{0}から{1}へ {2}","Split evenly: {0} → {1} {2}"],
+ "fam.even":["平摊的话，正好不用补","折半なら、精算は不要です","Split evenly: nothing to settle"],
+ "fam.s1":["记账时打开「家庭账」","記録するとき「家族の支出」をオン","Turn on “Family” when you add an entry"],
+ "fam.s2":["点「发给家人」，用 LINE 或微信发出去","「家族に送る」から LINE などで送る","Tap “Send” and share it by LINE or WeChat"],
+ "fam.s3":["收到对方的消息后，整条复制，点「粘贴对方的账」","相手のメッセージを全文コピーして「相手の分を貼る」","Copy their whole message and tap “Paste theirs”"],
+ "fam.list":["家庭明细","家族の明細","Family entries"],
+ "fam.none":["这个月还没有家庭账","今月の家族の支出はまだありません","No family entries this month"],
+ "fam.noneSub":["记账时打开「家庭账」，就会出现在这里","記録するとき「家族の支出」をオンにすると、ここに出ます","Turn on “Family” when adding an entry and it shows up here"],
+ "fam.name":["家人看到的你的名字","家族に表示される名前","Your name, as family sees it"],
+ "fam.namePh":["如：小雨","例：ゆき","e.g. Yuki"],
+ "fam.def":["这些分类自动算家庭账","自動で家族の支出にするカテゴリ","Always count these as family"],
+ "fam.defSub":["每一笔都可以单独改。","1件ごとに変えられます。","You can change it for each entry."],
+ "fam.now":["这个月已记的 {0} 笔也算进去","今月すでに記録した{0}件も含める","Include {0} entries already in this month"],
+ "fam.nowSub":["只包括上面选中的分类","上で選んだカテゴリだけ","Only the categories chosen above"],
+ "fam.start":["开始","はじめる","Start"],
+ "fam.ready":["家庭账本准备好了","家族の帳簿ができました","Family book is ready"],
+ "fam.needName":["先写一个名字","名前を入力してください","Enter a name"],
+ "fam.remove":["移除","外す","Remove"],
+ "fam.removed":["已移除「{0}」的账","「{0}」の分を外しました","Removed {0}'s entries"],
+ "fam.quit":["停用家庭账本","家族の帳簿をやめる","Stop using the family book"],
+ "fam.off":["已停用，自己的账都还在","停止しました。自分の記録は残っています","Stopped. Your own entries are all still here"],
+ "fam.tog":["家庭账","家族の支出","Family"],
+ "fam.togSub":["打开后，下次发给家人时会带上","オンにすると、次に送るとき含まれます","Included the next time you send"],
+ "fam.msg":["【日々账本】{0}的家庭账 {1}，共 {2} 笔。\n整条复制，在日々账本「家庭」里点「粘贴对方的账」。","【日々账本】{0}の家族の支出 {1}、{2}件。\n全文コピーして、日々账本の「家族」で「相手の分を貼る」をタップ。","[日々账本] {0}'s family entries {1}, {2} in total.\nCopy this whole message, then tap “Paste theirs” under Family."],
+ "fam.msgNew":["第一次用：打开 {0} ，点「和家人一起记账」。","はじめての方：{0} を開いて「家族と一緒につける」をタップ。","First time? Open {0} and tap “Share with family”."],
+ "fam.sendSub":["发一条消息过去，对方粘贴后就能看到。重复发也不会重复记。","メッセージを送り、相手が貼り付けると反映されます。何度送っても重複しません。","Send one message; they paste it. Sending again never creates duplicates."],
+ "fam.count":["{0} 笔，{1}","{0}件、{1}","{0} entries, {1}"],
+ "fam.see":["看看会发出哪些","送る内容を見る","See what will be sent"],
+ "fam.many":["内容较多，分成 {0} 条，请都发出去。","内容が多いので{0}通に分けました。すべて送ってください。","This is long, so it's split into {0} messages. Send them all."],
+ "fam.sendVia":["用 LINE 等发送","LINE などで送る","Send with an app"],
+ "fam.sendN":["发送第 {0} 条","{0}通目を送る","Send part {0}"],
+ "fam.copy":["复制","コピー","Copy"],
+ "fam.copyN":["复制第 {0} 条","{0}通目をコピー","Copy part {0}"],
+ "fam.sendNote":["用微信的话，点「复制」再粘贴到聊天里。消息没有加密，请只发给家人。没标成家庭的账不会发出去。","メッセージは暗号化されていません。家族だけに送ってください。家族の支出にしていない記録は含まれません。","The message isn't encrypted, so send it only to family. Entries not marked as family are never included."],
+ "fam.useCopy":["没能打开，请用「复制」","開けませんでした。「コピー」をお使いください","Couldn't open it. Use Copy instead"],
+ "fam.copied":["已复制，粘贴到聊天里发给对方","コピーしました。トークに貼って送ってください","Copied. Paste it into your chat"],
+ "fam.noCopy":["没能复制，请再试一次","コピーできませんでした。もう一度お試しください","Couldn't copy. Please try again"],
+ "fam.pasteSub":["把对方发来的消息整条复制，粘贴到下面。","相手のメッセージを全文コピーして、下に貼り付けてください。","Copy their whole message and paste it below."],
+ "fam.clip":["从剪贴板粘贴","クリップボードから貼る","Paste from clipboard"],
+ "fam.boxPh":["长按这里粘贴","長押しして貼り付け","Press and hold to paste"],
+ "fam.byHand":["长按输入框粘贴","入力欄を長押しして貼り付けてください","Press and hold the box to paste"],
+ "fam.add":["合到家庭账本","家族の帳簿に入れる","Add to family book"],
+ "fam.added":["已合入{0}的账","{0}の分を入れました","Added {0}'s entries"],
+ "fam.first":["第一次收到","はじめて受け取り","First time"],
+ "fam.cut":["内容不完整，请把整条消息重新复制一次。","内容が途中で切れています。全文をもう一度コピーしてください。","The message is cut off. Copy the whole message again."],
+ "fam.bad":["没找到家庭账的内容，请复制对方发来的整条消息。","家族の支出が見つかりません。相手のメッセージを全文コピーしてください。","No family entries found. Copy their whole message."],
+ "fam.self":["这是你自己发出去的，要贴对方发来的那条。","これは自分が送ったものです。相手から届いたものを貼ってください。","This is your own message. Paste the one they sent."],
+ "fam.older":["{0}的这条是旧的，已经有更新的了。","{0}のこのメッセージは古く、新しい内容が入っています。","This one from {0} is older than what you already have."],
+ "fam.full":["最多可以合 8 位家人。","家族は8人までです。","Up to 8 family members."]
 };
 const CATS = [ // id, glyph, zh, ja, en, kind
  ["food","食","餐饮","食費","Dining","exp"],["mart","超","超市便利店","スーパー・コンビニ","Groceries","exp"],["rent","住","房租","家賃","Rent","exp"],
@@ -797,6 +877,7 @@ const ICON = {
   search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   pen:'<path d="M5 19l1-4L16.5 4.5l3 3L9 18z"/>',
   grip:'<path d="M5 9h14M5 15h14"/>',
+  home:'<path d="M4 11.5L12 5l8 6.5M6.5 10v9h11v-9"/>',
   camera:'<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2A1 1 0 0 1 9.4 4.4h5.2a1 1 0 0 1 .8.4L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', send:'<path d="M4 12h15M13 6l6 6-6 6"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
   receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
@@ -830,11 +911,11 @@ function cleanData(j){
     const o={type,date:e.date,amt,cur:cur(e.cur),note:str(e.note,60),ts:pos(e.ts),r:{CNY:pos(obj(e.r).CNY)||24.11,USD:pos(obj(e.r).USD)||162}};
     if(type==="fx")Object.assign(o,{amt2:pos(e.amt2),cur2:cur(e.cur2||"CNY"),via:str(e.via,20)},e.est?{est:true}:{});
     else Object.assign(o,{cat:catMap[e.cat]&&catMap[e.cat][5]===type?e.cat:type==="inc"?"oinc":"other",pay:str(e.pay,20),shop:str(e.shop,40)});
-    if(e.rcpt)o.rcpt=true;if(e.demo)o.demo=true;["src","mid","fixed","tm"].forEach(k=>{if(typeof e[k]==="string"&&e[k])o[k]=e[k].slice(0,160)});
+    if(e.rcpt)o.rcpt=true;if(e.demo)o.demo=true;if(e.sh&&type==="exp")o.sh=true;["src","mid","fixed","tm"].forEach(k=>{if(typeof e[k]==="string"&&e[k])o[k]=e[k].slice(0,160)});
     const key="m"+e.date.slice(0,7);(months[key]=months[key]||{})[id]=o;
   }
   const s=obj(j.settings),d=clone(DEFAULT_SETTINGS);
-  const settings=Object.assign(d,s,{base:cur(s.base),budget:pos(s.budget),income:pos(s.income),cats,lang:LI[s.lang]!=null?s.lang:null,
+  const settings=Object.assign(d,s,{base:cur(s.base),budget:pos(s.budget),income:pos(s.income),cats,fam:cleanFam(s.fam),lang:LI[s.lang]!=null?s.lang:null,
     rates:{JPY:1,CNY:pos(obj(s.rates).CNY)||d.rates.CNY,USD:pos(obj(s.rates).USD)||d.rates.USD},learn:obj(s.learn),
     myRates:s.myRates&&pos(s.myRates.jpyPerCNY)&&pos(s.myRates.jpyPerUSD)?s.myRates:null,
     fixed:(Array.isArray(s.fixed)?s.fixed:[]).filter(r=>r&&r.id&&pos(r.amt)).map(r=>Object.assign({},r,{type:r.type==="inc"?"inc":"exp",cur:cur(r.cur),name:str(r.name,30),day:Math.min(31,Math.max(1,r.day|0||1)),cat:catMap[r.cat]?r.cat:"other",posted:Array.isArray(r.posted)?r.posted:[]})),
@@ -936,10 +1017,11 @@ function stage(e){const id=e.id;const body=Object.assign({},e);delete body.id;co
 function putEntry(e,oldDate){
   const before=JSON.stringify(S.months);
   if(oldDate&&mkOf(oldDate)!==mkOf(e.date)&&S.months[mkOf(oldDate)])delete S.months[mkOf(oldDate)][e.id];
+  famTouch((S.months[mkOf(oldDate||e.date)]||{})[e.id],e);
   if(saveMonth(stage(e)))return true;
   S.months=JSON.parse(before);return false; // not written: don't show it as if it were
 }
-function removeEntry(e){const mk=mkOf(e.date);if(S.months[mk]){delete S.months[mk][e.id];saveMonth(mk)}}
+function removeEntry(e){const mk=mkOf(e.date);if(S.months[mk]){famTouch(S.months[mk][e.id]);delete S.months[mk][e.id];saveMonth(mk)}}
 
 /* ================= recurring (fixed) items ================= */
 const ymOf=d=>ymd(d).slice(0,7);
@@ -954,7 +1036,7 @@ function runFixed(){
     for(let i=11;i>=0;i--){
       const d=new Date(now.getFullYear(),now.getMonth()-i,1),ym=ymOf(d);if(ym<r.since||r.posted.includes(ym))continue;
       const day=Math.min(r.day||1,lastDay(d.getFullYear(),d.getMonth()));if(i===0&&now.getDate()<day)continue;
-      stage({id:uidGen(),type:r.type==="inc"?"inc":"exp",date:ym+"-"+pad(day),amt:r.amt,cur:r.cur||"JPY",cat:r.cat||"other",pay:r.type==="inc"?"":(r.pay||""),shop:r.name,note:"",fixed:r.id,ts:Date.now()+n,r:snapRates()});
+      stage(famMark({id:uidGen(),type:r.type==="inc"?"inc":"exp",date:ym+"-"+pad(day),amt:r.amt,cur:r.cur||"JPY",cat:r.cat||"other",pay:r.type==="inc"?"":(r.pay||""),shop:r.name,note:"",fixed:r.id,ts:Date.now()+n,r:snapRates()}));
       r.posted=[...r.posted,ym].slice(-24);n++;
     }
   });
@@ -1143,18 +1225,23 @@ function txHTML(p){
   if(f.q.trim())list=sorted(allEntries().filter(e=>matchQ(e,f.q)));
   else list=sorted(allEntries().filter(e=>inPeriod(e,p)&&(!f.cat||e.cat===f.cat)));
   if(f.q.trim()||f.cat){const ex=list.filter(e=>e.type==="exp");sum=`<p class="fsum">${esc(list.length?t("find.res",String(list.length),fmt(sumBase(ex.length?ex:list),b)):t("find.none"))}</p>`}
+  return sum+dayGroups(list,!!f.q.trim(),!sum);
+}
+function dayGroups(list,anyMonth,sums){
+  const b=S.settings.base;
   /* several purchases on one day: add them up under the day */
-  const daySum=l=>{const ex=l.filter(e=>e.type==="exp");return ex.length>1&&!sum?`<p class="dsum"><span>${esc(t("cal.dayTotal"))}</span><b>${esc(fmt(sumBase(ex),b))}</b></p>`:""};
+  const daySum=l=>{const ex=l.filter(e=>e.type==="exp");return ex.length>1&&sums?`<p class="dsum"><span>${esc(t("cal.dayTotal"))}</span><b>${esc(fmt(sumBase(ex),b))}</b></p>`:""};
   const now=new Date(),ty=ymd(now),wk=WEEK[lang()];const by={};list.slice(0,300).forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
-  return sum+Object.keys(by).map(d=>{const dt=parse(d);const far=f.q.trim()&&d.slice(0,7)!==ty.slice(0,7);
+  return Object.keys(by).map(d=>{const dt=parse(d);const far=anyMonth&&d.slice(0,7)!==ty.slice(0,7);
     const sub=far?(dt.getFullYear()!==now.getFullYear()?dt.getFullYear()+"/":"")+(dt.getMonth()+1)+(lang()==="en"?"":"月"):d===ty?t("today"):wk[dt.getDay()];
     return `<div class="d"><div class="dt ${d===ty?"now":""}"><b>${dt.getDate()}</b><span>${esc(sub)}</span></div><div>${by[d].map(rowHTML).join("")}${daySum(by[d])}</div></div>`}).join("");
 }
 function viewList(p){
-  const b=S.settings.base;const list=allEntries().filter(e=>inPeriod(e,p));const tt=totals(list),bal=tt.inc-tt.exp;const any=allEntries().length;
+  if(fam()&&S.fv==="home")return viewFam(p);
+  const b=S.settings.base;const list=allEntries().filter(e=>inPeriod(e,p));const tt=totals(list),bal=tt.inc-tt.exp;const any=allEntries().length;const famLink=fam()?"":`<button class="famlink" data-act="famSet">${svg("home")}<span><b>${esc(t("fam.t"))}</b><small>${esc(t("fam.linkSub"))}</small></span></button>`;
   const three=`<div class="three"><div><small>${esc(t("kind.exp"))}</small><b>${esc(fmt(tt.exp,b))}</b></div><div><small>${esc(t("kind.inc"))}</small><b class="in">${esc(fmt(tt.inc,b))}</b></div><div><small>${esc(t("h.balance"))}</small><b class="${bal<0?"neg":""}">${esc(fmt(bal,b))}</b></div></div>`;
   const acts=`<div class="acts"><button data-act="scan">${svg("camera")}${esc(t("act.scan"))}</button><button data-act="pasteOpen">${svg("card")}${esc(t("imp.t"))}</button><button data-act="addFx">${svg("send")}${esc(t("act.fx"))}</button></div>`;
-  const cur0=S.pOffset===0,A=`${three}${acts}${cur0?inboxCard():""}${calHTML(p,list,cur0?pendingFixed():[])}${cur0?watchHTML(list):""}`;
+  const cur0=S.pOffset===0,A=`${three}${acts}${cur0?inboxCard():""}${calHTML(p,list,cur0?pendingFixed():[])}${cur0?watchHTML(list):""}${famLink}`;
   let B;
   if(!any)B=`<h2 class="sec">${esc(t("intro.t"))}</h2><ol class="steps">${[1,2,3].map(i=>`<li><span class="n">${i}</span><div><b>${esc(t("intro.s"+i))}</b><small>${esc(t("intro.d"+i))}</small></div></li>`).join("")}</ol><div class="btnrow"><button class="btn" data-act="loadDemo">${esc(t("sample.load"))}</button></div>`;
   else{const f=S.f;
@@ -1162,7 +1249,7 @@ function viewList(p){
     ${f.on?`<div class="find"><input class="input" id="findQ" type="search" enterkeyhint="search" autocomplete="off" value="${esc(f.q)}" placeholder="${esc(t("find.ph"))}" aria-label="${esc(t("find.btn"))}"></div>`:""}
     ${f.cat?`<button class="fchip" data-act="catClear">${esc(plainMonth(p)+" · "+catName(f.cat))}${svg("x")}</button>`:""}
     <div id="txList">${list.length||f.q||f.cat?txHTML(p):`<div class="empty"><p class="t">${esc(t("empty.t"))}</p><p>${esc(t("empty.b"))}</p></div>`}</div>`}
-  return {hero:heroList(p,list,tt),body:`<div class="cols"><div class="colA">${A}</div><div class="colB">${B}</div></div>`};
+  return {hero:famSeg()+heroList(p,list,tt),body:`<div class="cols"><div class="colA">${A}</div><div class="colB">${B}</div></div>`};
 }
 function rowHTML(e){
   const b=S.settings.base;
@@ -1170,13 +1257,14 @@ function rowHTML(e){
     const sub=[viaName(e.via),e.note,e.est?t("fx.est"):eff?eff.toFixed(2)+" 円/元":""].filter(Boolean).join(" · ");
     return `<button class="row" data-edit="${esc(e.id)}"><span class="glyph" style="--c:var(--fx)">${svg("send")}</span><span class="mid"><b>${esc(t("kind.fx"))}</b><span>${esc(sub)}</span></span>
       <span class="amt"><b>${esc(fmt(e.amt,e.cur))}</b><span class="mv">${esc(fmt(e.amt2||0,e.cur2||"CNY"))}</span></span></button>`}
-  const c=catMap[e.cat]||catMap.other;const inc=e.type==="inc";
-  const sub=[e.shop?catName(e.cat):"",payName(e.pay),e.note&&e.note!==e.shop?e.note:""].filter(Boolean).join(" · ");
+  const c=e.ci||catMap[e.cat]||catMap.other;const inc=e.type==="inc",cn=c[2+LI[lang()]]; // e.by: who paid, in the family list
+  const sub=[e.by,e.shop?cn:"",payName(e.pay),e.note&&e.note!==e.shop?e.note:""].filter(Boolean).join(" · ");
   const conv=e.cur!==b?`<span>≈ ${esc(fmt(toBase(e.amt,e.cur,e.r),b))}</span>`:"";
   const ic=e.src==="mail"||e.src==="bill"?"card":e.fixed?"repeat":e.rcpt?"receipt":"";
-  return `<button class="row" data-edit="${esc(e.id)}"><span class="glyph" style="--c:${catColor(e.cat)}">${esc(c[1])}</span>
-    <span class="mid"><b>${esc(e.shop||catName(e.cat))}</b>${sub||ic?`<span>${ic?`<span class="src">${svg(ic)}</span>`:""}${esc(sub)}</span>`:""}</span>
-    <span class="amt"><b class="${inc?"in":""}">${inc?"+":""}${esc(fmt(e.amt,e.cur))}</b>${conv}</span></button>`;
+  const tag=e.theirs?"div":"button",homeIc=e.sh&&!e.by&&fam()?`<span class="src">${svg("home")}</span>`:"";
+  return `<${tag} class="row" ${e.theirs?"":`data-edit="${esc(e.id)}"`}><span class="glyph" style="--c:${e.ci?`var(--c-${c[6]})`:catColor(e.cat)}">${esc(c[1])}</span>
+    <span class="mid"><b>${esc(e.shop||cn)}</b>${sub||ic||homeIc?`<span>${homeIc}${ic?`<span class="src">${svg(ic)}</span>`:""}${esc(sub)}</span>`:""}</span>
+    <span class="amt"><b class="${inc?"in":""}">${inc?"+":""}${esc(fmt(e.amt,e.cur))}</b>${conv}</span></${tag}>`;
 }
 
 /* ================= insights ================= */
@@ -1305,6 +1393,7 @@ function bindView(){
   const ea=$("#estAmt");if(ea)ea.oninput=()=>{const v=num(ea.value);if(v>0){estAmt=v;$("#estRows").innerHTML=estRows()}};
   all("[data-ch]",x=>{x.oninput=()=>{const id=x.dataset.ch,k=x.dataset.k;const v=parseFloat(x.value);if(!(v>=0))return;
     const o=Object.assign({},(S.settings.fxCh2||{})[id]);o[k]=v;S.settings.fxCh2=Object.assign({},S.settings.fxCh2,{[id]:o});$("#estRows").innerHTML=estRows()};x.onchange=()=>saveSettings()});
+  all("[data-fv]",b=>b.onclick=()=>{S.fv=b.dataset.fv;S.day=null;S.f={q:"",cat:null,on:false};S.anim=true;render();window.scrollTo(0,0);const y=$(`[data-fv="${S.fv}"]`);if(y)y.focus({preventScroll:true})});
   all("[data-base]",b=>b.onclick=()=>setBase(b.dataset.base));
   all("[data-lang]",b=>b.onclick=()=>{S.settings.lang=b.dataset.lang;saveSettings();render()});
   const bi=$("#budget");if(bi)bi.onchange=()=>{const v=num(bi.value);S.settings.budget=v>0?v:0;if(saveSettings())toast(t("set.saved"));softRender()};
@@ -1324,7 +1413,7 @@ function goTab(tab){S.tab=tab;S.anim=true;render();window.scrollTo(0,0);if(tab==
 const actions={
   scan(){$("#fileIn").value="";$("#fileIn").click()},
   add(){openSheet(null,null)}, addFx(){openSheet(null,null,"fx")}, pasteOpen(){openPasteSheet()},
-  budget(){openBudgetSheet()}, cats(){openCats("exp")},
+  budget(){openBudgetSheet()}, cats(){openCats("exp")}, famSet(){openFamSet()}, famSend(){openFamSend()}, famPaste(){openFamPaste()},
   resetCh(){S.settings.fxCh2={};saveSettings();render()},
   goFx(){goTab("fx")}, goPlan(){goTab("plan")},
   findToggle(){const on=!S.f.on;S.f={q:"",cat:null,on};render();if(on)$("#findQ").focus()},
@@ -1350,7 +1439,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="2.4";
+const APP_VER="2.5";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -1417,7 +1506,7 @@ function fileFound(found){
     const dup=before.some(e=>e.amt===f.amt&&Math.abs(parse(e.date)-parse(f.date))<=864e5&&(e.src!=="mail"||(nk(e.shop)===key&&e.date===f.date&&(!e.tm||!f.tm))));
     const cat=invest?"other":(guessCat(f.shop)||"other");const why=invest?"invest":f.refund?"refund":dup?"dup":"";
     if(why){S.mail.inbox[f.mid]={date:f.date,shop:f.shop,amt:f.amt,cat,why,tm:f.tm};queued++;return}
-    stage({id:uidGen(),type:"exp",date:f.date,amt:f.amt,cur:"JPY",cat,pay:"credit",shop:f.shop,note:"",src:"mail",mid:f.mid,tm:f.tm,ts:Date.now()+k,r:snapRates()});logged++;
+    stage(famMark({id:uidGen(),type:"exp",date:f.date,amt:f.amt,cur:"JPY",cat,pay:"credit",shop:f.shop,note:"",src:"mail",mid:f.mid,tm:f.tm,ts:Date.now()+k,r:snapRates()}));logged++;
   });
   return {logged,queued,known,ok:commit()};
 }
@@ -1432,13 +1521,14 @@ function openPasteSheet(){
   $("#billBtn").onclick=pickBill;
   root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>root.innerHTML="");
   const cb=$("#clipBtn");if(cb)cb.onclick=async()=>{try{$("#pasteBox").value=await navigator.clipboard.readText()}catch(e){$("#pasteBox").focus()}};
-  $("#pasteGo").onclick=()=>{const found=parseNotice($("#pasteBox").value);if(!found.length){toast(t("paste.none"));return}
+  $("#pasteGo").onclick=()=>{if(/HIBI1[zp]\./.test($("#pasteBox").value)){openFamPaste($("#pasteBox").value);return}
+    const found=parseNotice($("#pasteBox").value);if(!found.length){toast(t("paste.none"));return}
     const r=fileFound(found);if(!r.ok)return;root.innerHTML="";S.tab="list";S.pOffset=0;S.anim=true;render();window.scrollTo(0,0);
     toast(r.logged||r.queued?t("mail.done",String(r.logged),r.queued?t("mail.doneInbox",String(r.queued)):""):t("paste.known"))};
 }
 function inboxToEntry(id,it,cat){
   const refund=it.why==="refund";
-  return {id:uidGen(),type:refund?"inc":"exp",date:it.date,amt:it.amt,cur:"JPY",cat:refund?"refund":(cat||it.cat||"other"),pay:refund?"":"credit",shop:it.shop,note:"",src:"mail",mid:id,tm:it.tm||"",ts:Date.now(),r:snapRates()};
+  return famMark({id:uidGen(),type:refund?"inc":"exp",date:it.date,amt:it.amt,cur:"JPY",cat:refund?"refund":(cat||it.cat||"other"),pay:refund?"":"credit",shop:it.shop,note:"",src:"mail",mid:id,tm:it.tm||"",ts:Date.now(),r:snapRates()});
 }
 function inboxAccept(id){const it=S.mail.inbox[id];if(!it)return;const e=inboxToEntry(id,it);delete S.mail.inbox[id];if(putEntry(e))toast(t("saved"),t("undo"),()=>{removeEntry(e);S.mail.inbox[id]=it;saveMail();render()});render()}
 function inboxIgnore(id){const it=S.mail.inbox[id];if(!it)return;delete S.mail.inbox[id];saveMail();render();toast(t("inbox.ignored","1"),t("undo"),()=>{S.mail.inbox[id]=it;saveMail();render()})}
@@ -1625,7 +1715,7 @@ function openBillSheet(kind,rows,bad){
   go.onclick=async()=>{
     const p=picked();if(!p.length)return;go.disabled=true;go.textContent=t("bill.saving");await wait;if(!go.isConnected)return;
     const before=JSON.stringify(S.months),ids=[],now=snapRates(),t0=Date.now();
-    p.slice().reverse().forEach((it,k)=>{const id=uidGen();ids.push([id,it.date]);stage({id,type:it.type,date:it.date,amt:it.amt,cur:"CNY",cat:it.cat,pay:it.type==="inc"?"":it.pay,shop:it.shop,note:it.note,src:"bill",mid:it.mid,tm:it.tm,ts:t0+k,r:got[it.date.slice(0,7)]||now})});
+    p.slice().reverse().forEach((it,k)=>{const id=uidGen();ids.push([id,it.date]);stage(famMark({id,type:it.type,date:it.date,amt:it.amt,cur:"CNY",cat:it.cat,pay:it.type==="inc"?"":it.pay,shop:it.shop,note:it.note,src:"bill",mid:it.mid,tm:it.tm,ts:t0+k,r:got[it.date.slice(0,7)]||now}))});
     if(!commit()){S.months=JSON.parse(before);go.disabled=false;sum();return}
     const last=parse(p[0].date),n=new Date();close();S.tab="list";S.f.cat=null;S.pOffset=Math.min(0,(last.getFullYear()-n.getFullYear())*12+last.getMonth()-n.getMonth());S.anim=true;render();window.scrollTo(0,0);
     toast(t("bill.done",String(p.length)),t("undo"),()=>{ids.forEach(([id,dt])=>{const mk=mkOf(dt);if(S.months[mk]){delete S.months[mk][id];if(!Object.keys(S.months[mk]).length)delete S.months[mk]}});commit();render()});
@@ -1669,6 +1759,7 @@ function viewSettings(){
       <div class="money"><div class="l"><small>${esc(curName(s.base))}</small><input id="budget" inputmode="numeric" value="${s.budget?esc(Number(s.budget).toLocaleString("en-US")):""}" placeholder="${esc(t("set.none"))}" aria-label="${esc(t("set.period"))}"></div></div></section>
     <section class="card"><h3>${esc(t("cat.set"))}</h3><p class="sub">${esc(t("cat.setSub"))}</p><div class="catprev" aria-hidden="true">${catsOf("exp").slice(0,16).map(c=>`<span class="glyph" style="--c:${catColor(c[0])}">${esc(c[1])}</span>`).join("")}</div>
       <div class="btnrow"><button class="btn sm" data-act="cats">${esc(t("cat.t"))}</button></div></section>
+    <section class="card"><h3>${esc(t("fam.t"))}</h3><p class="sub">${esc(t("fam.setSub"))}</p><div class="btnrow"><button class="btn sm" data-act="famSet">${esc(t(fam()?"fam.set":"fam.start"))}</button></div></section>
     <section class="card"><h3 style="margin-bottom:12px">${esc(t("set.lang"))}</h3>${seg("data-lang",LANGS,L)}</section>
     <section class="card"><h3 style="margin-bottom:12px">${esc(t("set.base"))}</h3>${seg("data-base",Object.keys(CUR).map(k=>[k,curName(k)]),s.base)}</section>
     <section class="card"><h3>${esc(t("set.rates"))}</h3><p class="${l?"live":"sub"}">${esc(l?t("set.live",ago(l.ts),String(l.source||"")):t("set.manual"))}</p>
@@ -1838,7 +1929,9 @@ function openSheet(existing,scan,startType,opts){
   const newest=t2=>allEntries().filter(x=>x.type===t2&&!x.demo).sort((a,b)=>(b.ts||0)-(a.ts||0))[0]||{};
   const e=existing?Object.assign({},existing):opts.draft?Object.assign({},opts.draft):{type:startType||"exp",cur:d?d.cur:"JPY",cat:d?d.cat:firstCat("exp","food"),pay:newest("exp").pay||"",date:d?d.date:ymd(new Date()),amt:d&&d.total?d.total:"",note:"",shop:d?d.merchant:""};
   const lastVia=newest("fx").via;
-  const st={type:e.type,cur:e.cur||"JPY",cat:e.cat||firstCat("exp","food"),pay:LEGACY_PAY[e.pay]||e.pay||"",via:LEGACY_VIA[e.via]||e.via||(existing?"":LEGACY_VIA[lastVia]||lastVia||"wise"),amt2Dirty:!!e.amt2&&!e.est,catPicked:!fresh||!!d};
+  const st={type:e.type,cur:e.cur||"JPY",cat:e.cat||firstCat("exp","food"),pay:LEGACY_PAY[e.pay]||e.pay||"",via:LEGACY_VIA[e.via]||e.via||(existing?"":LEGACY_VIA[lastVia]||lastVia||"wise"),amt2Dirty:!!e.amt2&&!e.est,catPicked:!fresh||!!d,sh:existing?!!e.sh:famDef(e.cat||firstCat("exp","food")),shSet:!!existing};
+  /* "family" follows the category until the switch is touched */
+  const shFollow=()=>{if(st.shSet||!fam())return;st.sh=famDef(st.cat);const x=$("#shTog");if(x)x.checked=st.sh};
   maybeRefresh();
   const freq=fresh&&!scan?frequent():[];
   const kinds=["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`);
@@ -1856,6 +1949,7 @@ function openSheet(existing,scan,startType,opts){
       ${catField("catField",kind,st.cat,"data-cat")}
       ${st.type==="exp"?`<div class="field"><label for="shop">${esc(t("ed.shop"))}</label><input class="input" id="shop" value="${esc(e.shop||"")}" maxlength="40" autocomplete="off" placeholder="${esc(t("ed.shopPh"))}"></div>
       <div class="field"><span class="lab">${esc(t("ed.pay"))}</span><div class="chips">${PAYS.map(p=>`<button data-pay="${p[0]}" aria-pressed="${st.pay===p[0]}">${esc(p[1+LI[lang()]])}</button>`).join("")}</div></div>`:""}`}
+      ${fam()&&st.type==="exp"?`<label class="shrow"><span><b>${esc(t("fam.tog"))}</b><small>${esc(t("fam.togSub"))}</small></span><input type="checkbox" class="tog" id="shTog" ${st.sh?"checked":""}></label>`:""}
       <div class="grid2">
         <div class="field"><label for="date">${esc(t("ed.date"))}</label><input class="input" type="date" id="date" value="${esc(e.date)}"></div>
         <div class="field"><label for="note">${esc(t("ed.note"))}</label><input class="input" id="note" value="${esc(e.note||"")}" placeholder="${esc(st.type==="fx"?t("ed.fxNotePh"):t("ed.notePh"))}" maxlength="60" autocomplete="off"></div>
@@ -1896,12 +1990,13 @@ function openSheet(existing,scan,startType,opts){
     root.querySelectorAll("[data-close]").forEach(x=>x.onclick=close);
     root.querySelectorAll("[data-type]").forEach(x=>x.onclick=()=>{if(st.type===x.dataset.type)return;st.type=x.dataset.type;paint()});
     root.querySelectorAll("[data-cur]").forEach(x=>x.onclick=()=>{st.cur=x.dataset.cur;press("cur",st.cur);updateConv()});
-    wireCatField("catField",st.type==="inc"?"inc":"exp","data-cat",()=>st.cat,(c,byHand)=>{st.cat=c;if(byHand)st.catPicked=true},!existing);
+    wireCatField("catField",st.type==="inc"?"inc":"exp","data-cat",()=>st.cat,(c,byHand)=>{st.cat=c;if(byHand)st.catPicked=true;shFollow()},!existing);
+    const sw=$("#shTog");if(sw)sw.onchange=()=>{st.sh=sw.checked;st.shSet=true};
     root.querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>{st.pay=st.pay===x.dataset.pay?"":x.dataset.pay;press("pay",st.pay)});
-    const sh=$("#shop");if(sh)sh.oninput=()=>{if(st.catPicked||st.type!=="exp")return;const g=guessCat(sh.value);if(g){st.cat=g;press("cat",g)}};
+    const sh=$("#shop");if(sh)sh.oninput=()=>{if(st.catPicked||st.type!=="exp")return;const g=guessCat(sh.value);if(g){st.cat=g;press("cat",g);shFollow()}};
     const vc=$("#viaChips");if(vc)vc.onclick=ev=>{const x=ev.target.closest("[data-via]");if(!x)return;st.via=st.via===x.dataset.via?"":x.dataset.via;updateConv()};
     root.querySelectorAll("[data-quick]").forEach(x=>x.onclick=()=>{const f=freq[+x.dataset.quick];if(!f)return;
-      const ne={id:uidGen(),type:"exp",date:ymd(new Date()),amt:f.amt,cur:f.cur,cat:f.cat,pay:f.pay||"",shop:f.shop||"",note:"",ts:Date.now(),r:snapRates()};
+      const ne=famMark({id:uidGen(),type:"exp",date:ymd(new Date()),amt:f.amt,cur:f.cur,cat:f.cat,pay:f.pay||"",shop:f.shop||"",note:"",ts:Date.now(),r:snapRates()});
       if(!putEntry(ne))return;close();S.pOffset=0;render();toast(t("scan.saved",ne.shop||catName(ne.cat),fmt(ne.amt,ne.cur)),t("undo"),()=>{removeEntry(ne);render()})});
     $("#amt").oninput=updateConv;
     const a2=$("#amt2");if(a2)a2.oninput=()=>{st.amt2Dirty=a2.value.trim()!=="";updateConv()};
@@ -1919,7 +2014,7 @@ function openSheet(existing,scan,startType,opts){
     if(st.type==="fx"){const g=num($("#amt2").value);if(!(g>0)){toast(t("ed.needIn"));$("#amt2").focus();return}Object.assign(out,{cur:"JPY",amt2:g,cur2:"CNY",via:st.via},st.amt2Dirty?{}:{est:true})}
     else Object.assign(out,{cur:st.cur,cat:st.cat,pay:st.type==="exp"?st.pay:"",shop:st.type==="exp"?$("#shop").value.trim():(existing&&existing.shop||"")});
     ["demo","rcpt","src","mid","fixed","tm"].forEach(k=>{const v=(existing&&existing[k])||(opts.draft&&opts.draft[k]);if(v)out[k]=v});
-    if(!existing&&scan)out.rcpt=true;
+    if(!existing&&scan)out.rcpt=true;if(out.type==="exp"&&(fam()?st.sh:e.sh))out.sh=true;
     let msg="";if(out.type==="exp"&&out.shop&&st.catPicked&&learn(out.shop,out.cat))msg=t("learned",out.shop,catName(out.cat));
     if(!putEntry(out,existing&&existing.date))return;
     if(opts.onSaved)opts.onSaved(out);
@@ -2029,6 +2124,163 @@ function openCats(kind,done){
   }
   S.catClose=()=>{$("#cList")?close():list()};
   list();
+}
+/* ================= family ledger =================
+   There is no server. Everyone keeps their own book; the entries marked as shared travel as a text message
+   (LINE, WeChat…) and the other phone puts them in a separate family book. They never mix with one's own totals.
+   A message holds all of the sender's shared entries for a range of days, so a newer one also carries edits and deletions. */
+const FAM_ON=["rent","util","mart","daily"],FAM_PART=4000,FAM_MAX=6000;
+const fam=()=>S.settings.fam||null;
+const famDef=cat=>!!fam()&&fam().def.includes(cat);
+const famMark=e=>{if(e.type==="exp"&&famDef(e.cat))e.sh=true;return e};
+const newMe=()=>"m"+Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>(x%36).toString(36)).join("");
+const FAM_ID=/^m\w{4,20}$/,FAM_DAY=/^\d{4}-\d{2}-\d{2}$/,FAM_CAT=/^(c_\w{1,24}|[a-z]{2,8})$/;
+function cleanFamCats(c){const out={};if(c&&typeof c==="object")Object.keys(c).slice(0,120).forEach(k=>{const v=c[k];if(FAM_CAT.test(k)&&Array.isArray(v)){const name=shortText(v[1],CAT_MAX);if(name)out[k]=[glyphOf(v[0])||glyphOf(name),name,CAT_COL.includes(v[2])?v[2]:"other"]}});return out}
+function cleanFamEntry(e){const ok=v=>typeof v==="number"&&isFinite(v)&&v>0;if(!e||!FAM_DAY.test(e.date)||!ok(e.amt)||e.amt>1e12)return null;const r=e.r||{};
+  return {date:e.date,amt:e.amt,cur:Object.keys(CUR).includes(e.cur)?e.cur:"JPY",cat:FAM_CAT.test(e.cat)?e.cat:"other",shop:shortText(e.shop,40),note:shortText(e.note,60),r:{CNY:ok(r.CNY)?r.CNY:24.11,USD:ok(r.USD)?r.USD:162}}}
+function cleanFam(f){
+  if(!f||typeof f!=="object"||!FAM_ID.test(f.me))return null;const mem={};
+  if(f.mem&&typeof f.mem==="object")Object.keys(f.mem).slice(0,8).forEach(id=>{const m=f.mem[id];if(!FAM_ID.test(id)||!m||!Array.isArray(m.e))return;mem[id]={name:shortText(m.name,10)||"?",got:+m.got||0,cov:(Array.isArray(m.cov)?m.cov:[]).filter(c=>Array.isArray(c)&&FAM_DAY.test(c[0])&&FAM_DAY.test(c[1])&&c[2]>0).slice(-60),cats:cleanFamCats(m.cats),e:m.e.slice(0,FAM_MAX).map(cleanFamEntry).filter(Boolean)}});
+  return {me:f.me,name:shortText(f.name,10),def:(Array.isArray(f.def)?f.def:FAM_ON).filter(c=>typeof c==="string"&&FAM_CAT.test(c)),sent:+f.sent||0,low:FAM_DAY.test(f.low)?f.low:"",high:FAM_DAY.test(f.high)?f.high:"",mem};
+}
+/* ---- message format: HIBI1z.<base64url of deflated JSON> (HIBI1p. = not compressed, for old browsers) ---- */
+const b64u=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+async function famEncode(list,from,to,ts){
+  const f=fam(),c={},rs=[],ri={};
+  const e=list.map(x=>{const own=catMap[x.cat]||catMap.other,b=CATS.find(k=>k[0]===x.cat),L=2+LI[lang()];
+    if(!b||own[L]!==b[L]||own[1]!==b[1]||own[6]!==b[0])c[own[0]]=[own[1],own[L],own[6]]; // only what the other phone can't know
+    const k=x.r.CNY+"|"+x.r.USD;if(ri[k]==null){ri[k]=rs.length;rs.push([x.r.CNY,x.r.USD])}
+    return [x.date,x.amt,x.cur,own[0],x.shop||"",x.note||"",ri[k]]});
+  const u=new TextEncoder().encode(JSON.stringify({v:1,i:f.me,n:f.name,f:from,t:to,ts,c,r:rs,e}));
+  if(typeof CompressionStream==="undefined")return "HIBI1p."+b64u(u);
+  try{return "HIBI1z."+b64u(new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()))}catch(x){return "HIBI1p."+b64u(u)}
+}
+/* Whatever is pasted is untrusted: sizes are capped and every field is checked. */
+async function famDecode(text){
+  const out=[];
+  for(const m of String(text||"").matchAll(/HIBI1([zp])\.([\w-]{8,200000})/g)){
+    try{let u=unb64u(m[2]);
+      if(m[1]==="z"){const rd=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(),ch=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;if(n>3e6){rd.cancel();throw 0}ch.push(value)}u=new Uint8Array(n);let o=0;ch.forEach(x=>{u.set(x,o);o+=x.length})}
+      const j=JSON.parse(new TextDecoder().decode(u));if(j.v!==1||!FAM_ID.test(j.i)||!FAM_DAY.test(j.f)||!FAM_DAY.test(j.t)||j.f>j.t||!Array.isArray(j.e)||!Array.isArray(j.r)||!(j.ts>0))continue;
+      const e=j.e.slice(0,FAM_MAX).map(x=>Array.isArray(x)?cleanFamEntry({date:x[0],amt:x[1],cur:x[2],cat:x[3],shop:x[4],note:x[5],r:{CNY:(j.r[x[6]]||[])[0],USD:(j.r[x[6]]||[])[1]}}):null).filter(x=>x&&x.date>=j.f&&x.date<=j.t);
+      out.push({id:j.i,name:shortText(j.n,10)||"?",from:j.f,to:j.t,ts:Math.min(j.ts,Date.now()),cats:cleanFamCats(j.c),e})}catch(x){}
+  }
+  return out;
+}
+const famMine=(from,to)=>allEntries().filter(e=>e.type==="exp"&&e.sh&&!e.demo&&e.date>=from&&e.date<=to).sort((a,b)=>a.date.localeCompare(b.date)||(a.ts||0)-(b.ts||0));
+/* remember the days whose shared entries changed, so the next message covers them however old they are */
+function famTouch(...es){const f=fam();if(f)es.forEach(e=>{if(!e||!e.sh)return;if(!f.low||e.date<f.low)f.low=e.date;if(!f.high||e.date>f.high)f.high=e.date})}
+const dayBefore=d=>{const x=parse(d);x.setDate(x.getDate()-1);return ymd(x)};
+/* long messages get cut off in chat apps, so split by day */
+async function famParts(list,from,to,ts){
+  const code=await famEncode(list,from,to,ts),days=[...new Set(list.map(e=>e.date))];
+  if(code.length<=FAM_PART||days.length<2)return [{code,list,from,to}];
+  const mid=days[days.length>>1];return [...await famParts(list.filter(e=>e.date<mid),from,dayBefore(mid),ts),...await famParts(list.filter(e=>e.date>=mid),mid,to,ts)];
+}
+function famMerge(d){
+  const f=fam(),m=f.mem[d.id]||{name:d.name,got:0,cov:[],cats:{},e:[]};
+  /* messages can arrive late or in the wrong order: a day always keeps what the newest message said about it */
+  const newer=m.cov.filter(c=>c[2]>d.ts),wins=day=>day>=d.from&&day<=d.to&&!newer.some(c=>day>=c[0]&&day<=c[1]);
+  const cats=Object.assign({},m.cats);if(!newer.length)d.e.forEach(e=>delete cats[e.cat]); // a name changed back to the original isn't in d.cats
+  f.mem[d.id]={name:newer.length?m.name:d.name,got:Date.now(),cov:m.cov.filter(c=>c[2]>d.ts||c[0]<d.from||c[1]>d.to).concat([[d.from,d.to,d.ts]]).slice(-60),
+    cats:newer.length?Object.assign({},d.cats,cats):Object.assign(cats,d.cats),e:d.e.filter(e=>wins(e.date)).concat(m.e.filter(e=>!wins(e.date))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,FAM_MAX)};
+}
+/* ---- the family view ---- */
+function famSeg(){return fam()?`<div class="hseg" role="group">${[["me","fam.mine"],["home","fam.home"]].map(([k,n])=>`<button data-fv="${k}" aria-pressed="${(S.fv||"me")===k}">${esc(t(n))}</button>`).join("")}</div>`:""}
+function famList(p){
+  const f=fam(),out=allEntries().filter(e=>e.sh&&e.type==="exp"&&!e.demo&&inPeriod(e,p)).map(e=>Object.assign({},e,{by:t("fam.me"),who:f.me}));
+  for(const id in f.mem){const m=f.mem[id];m.e.forEach((e,i)=>{if(!inPeriod(e,p))return;const c=m.cats[e.cat];out.push(Object.assign({type:"exp",id:"",ts:-i,by:m.name,who:id,theirs:true},c?{ci:[e.cat,c[0],c[1],c[1],c[1],"exp",c[2]]}:{},e))})}
+  return out;
+}
+/* who has to hand over how much for everyone to have paid the same */
+function famSettle(ps){
+  const avg=ps.reduce((s,p)=>s+p.v,0)/ps.length,owe=ps.map(p=>({n:p.name,v:avg-p.v})).filter(p=>p.v>0).sort((a,b)=>b.v-a.v),get=ps.map(p=>({n:p.name,v:p.v-avg})).filter(p=>p.v>0).sort((a,b)=>b.v-a.v),out=[];
+  while(owe.length&&get.length){const v=Math.min(owe[0].v,get[0].v);if(v>=.5)out.push([owe[0].n,get[0].n,v]);owe[0].v-=v;get[0].v-=v;if(owe[0].v<.01)owe.shift();if(get[0].v<.01)get.shift()}
+  return out;
+}
+const FAM_COL=["--on","--fam2","--fam3","--fam4"];
+function viewFam(p){
+  const f=fam(),b=S.settings.base,list=famList(p),ids=Object.keys(f.mem),tot=sumBase(list);
+  const ps=[{id:f.me,name:t("fam.me"),me:true},...ids.map(id=>({id,name:f.mem[id].name}))].map(x=>{const l=list.filter(e=>e.who===x.id);return Object.assign(x,{v:sumBase(l),n:l.length})});
+  const col=i=>`var(${FAM_COL[Math.min(i,3)]})`;
+  const hero=`${famSeg()}<div class="hero"><div class="eyebrow">${esc(t("fam.total",plainMonth(p)))}</div>${bigHTML(tot,b)}
+    ${ids.length&&tot?`<div class="fbar" aria-hidden="true">${ps.map((x,i)=>`<i style="width:${(x.v/tot*100).toFixed(1)}%;background:${col(i)}"></i>`).join("")}</div>`:""}
+    <div class="fkey">${ps.map((x,i)=>`<span><i style="background:${col(i)}"></i>${esc(x.name)} <b>${esc(fmt(x.v,b))}</b></span>`).join("")}</div></div>`;
+  const acts=`<div class="acts two"><button data-act="famSend">${svg("send")}${esc(t("fam.send"))}</button><button data-act="famPaste">${svg("card")}${esc(t("fam.paste"))}</button></div>`;
+  const settle=ids.length?famSettle(ps):[];
+  const who=`<h2 class="sec">${esc(t("fam.who"))}<span class="sp"></span><button class="linkbtn" data-act="famSet">${esc(t("fam.set"))}</button></h2>
+    ${ps.map(x=>`<div class="frow"><span class="mid"><b>${esc(x.name)}</b><span>${esc(x.me?(f.sent?t("fam.sentAt",ago(f.sent)):t("fam.unsent")):t("fam.gotAt",ago(f.mem[x.id].got)))}</span></span><span class="amt"><b>${esc(fmt(x.v,b))}</b><span>${esc(t("entries",String(x.n)))}</span></span></div>`).join("")}
+    ${ids.length?`<p class="fsettle">${settle.length?settle.map(s=>esc(t("fam.settle",s[0],s[1],fmt(b==="JPY"?Math.round(s[2]):s[2],b)))).join("<br>"):tot?esc(t("fam.even")):""}</p>`
+      :`<ol class="steps">${["fam.s1","fam.s2","fam.s3"].map((k,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(t(k))}</b></div></li>`).join("")}</ol>`}`;
+  const cats={};list.forEach(e=>{const c=e.ci||catMap[e.cat]||catMap.other,k=c[2+LI[lang()]];const o=cats[k]=cats[k]||{c,v:0};o.v+=toBase(e.amt,e.cur,e.r)});const top=Object.entries(cats).sort((a,b)=>b[1].v-a[1].v),mx=top.length?top[0][1].v:1;
+  const catHTML=top.length?`<h2 class="sec">${esc(t("st.cat"))}</h2>${top.map(([n,o])=>`<div class="cbar"><span class="glyph" style="--c:var(--c-${o.c[6]})">${esc(o.c[1])}</span><span class="n">${esc(n)}</span><span class="v">${esc(fmt(o.v,b))}</span><span class="track"><i style="--c:var(--c-${o.c[6]});width:${(o.v/mx*100).toFixed(1)}%"></i></span></div>`).join("")}`:"";
+  const sorted=list.slice().sort((a,c)=>c.date.localeCompare(a.date)||(c.ts||0)-(a.ts||0));
+  const B=`<h2 class="sec">${esc(t("fam.list"))}<small>${esc(t("entries",String(list.length)))}</small></h2>${list.length?`<div id="txList">${dayGroups(sorted,false,true)}</div>`:`<div class="empty"><p class="t">${esc(t("fam.none"))}</p><p>${esc(t("fam.noneSub"))}</p></div>`}${catHTML}`;
+  return {hero,body:`<div class="cols"><div class="colA">${acts}${who}${calHTML(p,list,[])}</div><div class="colB">${B}</div></div>`};
+}
+/* ---- sheets ---- */
+const famSheet=(title,html)=>{const r=$("#sheetRoot");if(!r.firstElementChild)backFocus=document.activeElement;r.innerHTML=sheetShell(title,html);r.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>r.innerHTML="");return r};
+const md=d=>{const x=parse(d);return (x.getMonth()+1)+"/"+x.getDate()};
+function openFamSet(raw0){
+  const f=fam(),def=new Set(f?f.def:FAM_ON),thisYm=ymOf(new Date());
+  const pickable=()=>allEntries().filter(e=>e.type==="exp"&&!e.demo&&!e.sh&&e.date.startsWith(thisYm)&&def.has(e.cat));
+  const r=famSheet(t("fam.t"),`${f?"":`<p class="sheet-sub">${esc(t("fam.intro"))}</p>`}
+    <div class="field"><label for="famName">${esc(t("fam.name"))}</label><input class="input" id="famName" maxlength="10" autocomplete="off" value="${esc(f?f.name:"")}" placeholder="${esc(t("fam.namePh"))}"></div>
+    <div class="field"><span class="lab">${esc(t("fam.def"))}</span><div class="chips">${catsOf("exp").map(c=>`<button data-fd="${esc(c[0])}" aria-pressed="${def.has(c[0])}">${esc(catName(c[0]))}</button>`).join("")}</div><p class="cnote" style="margin:0">${esc(t("fam.defSub"))}</p></div>
+    <label class="shrow" id="famNowRow"><span><b id="famNowT"></b><small>${esc(t("fam.nowSub"))}</small></span><input type="checkbox" class="tog" id="famNow" ${f?"":"checked"}></label>
+    ${f?Object.keys(f.mem).map(id=>`<div class="frow"><span class="mid"><b>${esc(f.mem[id].name)}</b><span>${esc(t("entries",String(f.mem[id].e.length)))}</span></span><button class="ctxt" data-frm="${esc(id)}">${esc(t("fam.remove"))}</button></div>`).join("")+`<button class="btn block fquit" id="famQuit">${esc(t("fam.quit"))}</button>`:""}
+    <div class="sheet-foot"><button class="btn primary" id="famGo">${esc(t(f?"ed.save":"fam.start"))}</button></div>`);
+  const now=()=>{const n=pickable().length;$("#famNowRow").hidden=!n;$("#famNowT").textContent=t("fam.now",String(n))};now();
+  r.querySelectorAll("[data-fd]").forEach(x=>x.onclick=()=>{const k=x.dataset.fd;def.has(k)?def.delete(k):def.add(k);x.setAttribute("aria-pressed",def.has(k));now()});
+  const undoTo=(old,msg)=>{if(!saveSettings()){S.settings.fam=old;return}r.innerHTML="";render();toast(msg,t("undo"),()=>{S.settings.fam=old;saveSettings();render()})};
+  r.querySelectorAll("[data-frm]").forEach(x=>x.onclick=()=>{const old=clone(f),n=f.mem[x.dataset.frm].name;delete f.mem[x.dataset.frm];undoTo(old,t("fam.removed",n))});
+  if($("#famQuit"))$("#famQuit").onclick=()=>{const old=clone(f);S.settings.fam=null;S.settings.famMe=f.me;S.fv="me";undoTo(old,t("fam.off"))};
+  const nm=$("#famName");if(!f)nm.focus({preventScroll:true});
+  const go=()=>{const name=shortText(nm.value,10);if(!name){toast(t("fam.needName"));nm.focus();return}
+    const hit=!$("#famNowRow").hidden&&$("#famNow").checked?pickable():[],old=S.settings.fam;S.settings.fam=Object.assign({me:FAM_ID.test(S.settings.famMe)?S.settings.famMe:newMe(),sent:0,low:"",high:"",mem:{}},f||{},{name,def:[...def]});
+    hit.forEach(e=>{S.months[mkOf(e.date)][e.id].sh=true});
+    if(!commit()){S.settings.fam=old;hit.forEach(e=>{delete S.months[mkOf(e.date)][e.id].sh});return}
+    r.innerHTML="";if(!f){S.fv="home";S.tab="list";S.pOffset=0;S.anim=true;window.scrollTo(0,0)}render();if(raw0)openFamPaste(raw0);else toast(t(f?"set.saved":"fam.ready"))};
+  $("#famGo").onclick=go;nm.onkeydown=ev=>{if(ev.key==="Enter"&&!ev.isComposing)go()};
+}
+async function openFamSend(){
+  const f=fam(),n=new Date();let from=ymd(new Date(n.getFullYear(),n.getMonth()-1,1));if(f.sent){const s=ymOf(new Date(f.sent))+"-01";if(s<from)from=s}if(f.low&&f.low<from)from=f.low; // nothing falls in a gap
+  const last=famMine(from,"9999-12-31").pop(),to=[ymd(n),f.high,last?last.date:""].sort().pop(),list=famMine(from,to);
+  if(!list.length&&!f.sent){famSheet(t("fam.send"),`<div class="empty"><p class="t">${esc(t("fam.none"))}</p><p>${esc(t("fam.noneSub"))}</p></div>`);return}
+  const parts=await famParts(list,from,to,Date.now()),url=location.origin+location.pathname;
+  const text=i=>{const p=parts[i];return t("fam.msg",f.name,md(p.from)+"–"+md(p.to),String(p.list.length))+(f.sent?"":"\n"+t("fam.msgNew",url))+"\n\n"+p.code};
+  const can=!!navigator.share,many=parts.length>1;
+  const r=famSheet(t("fam.send"),`<p class="sheet-sub">${esc(t("fam.sendSub"))}</p>
+    <div class="famsum"><b>${esc(t("fam.count",String(list.length),fmt(sumBase(list),S.settings.base)))}</b><span>${esc(md(from)+"–"+md(to))}</span></div>
+    <details class="flist"><summary>${esc(t("fam.see"))}</summary>${list.slice().reverse().map(e=>`<div class="kv"><span>${esc(md(e.date)+" "+(e.shop||catName(e.cat))+(e.note?" · "+e.note:""))}</span><b>${esc(fmt(e.amt,e.cur))}</b></div>`).join("")}</details>
+    ${many?`<p class="cnote">${esc(t("fam.many",String(parts.length)))}</p>`:""}
+    ${parts.map((p,i)=>`<div class="btnrow fsend">${can?`<button class="btn primary" data-fsh="${i}">${esc(many?t("fam.sendN",String(i+1)):t("fam.sendVia"))}</button>`:""}<button class="btn ${can?"":"primary"}" data-fcp="${i}">${esc(can||!many?t("fam.copy"):t("fam.copyN",String(i+1)))}</button></div>`).join("")}
+    <p class="foot-note">${esc(t("fam.sendNote"))}</p>`);
+  const outs=new Set(),done=i=>{outs.add(i);r.querySelectorAll(".fsend")[i].classList.add("ok");if(outs.size<parts.length)return;f.sent=Date.now();f.low=f.high="";saveSettings();render()}; // sent once every part is out
+  r.querySelectorAll("[data-fsh]").forEach(x=>x.onclick=async()=>{try{await navigator.share({text:text(+x.dataset.fsh)});done(+x.dataset.fsh);if(!many)r.innerHTML=""}catch(e){if(e&&e.name!=="AbortError")toast(t("fam.useCopy"))}});
+  r.querySelectorAll("[data-fcp]").forEach(x=>x.onclick=async()=>{const s=text(+x.dataset.fcp);let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const a=document.createElement("textarea");a.value=s;x.after(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
+    if(ok){done(+x.dataset.fcp);toast(t("fam.copied"))}else toast(t("fam.noCopy"))});
+}
+function openFamPaste(raw0){
+  const f=fam();if(!f){openFamSet(raw0);return}
+  const r=famSheet(t("fam.paste"),`<p class="sheet-sub">${esc(t("fam.pasteSub"))}</p>
+    ${navigator.clipboard&&navigator.clipboard.readText?`<button class="btn block" id="famClip">${esc(t("fam.clip"))}</button>`:""}
+    <div class="field" style="margin-top:12px"><textarea class="input" id="famBox" rows="4" placeholder="${esc(t("fam.boxPh"))}" aria-label="${esc(t("fam.paste"))}"></textarea></div><div id="famPrev" aria-live="polite"></div>
+    <div class="sheet-foot"><button class="btn primary" id="famAdd" disabled>${esc(t("fam.add"))}</button></div>`);
+  let got=[],run=0;const box=$("#famBox"),add=$("#famAdd");
+  const look=async()=>{const me=++run,raw=box.value,ds=await famDecode(raw);if(me!==run||!box.isConnected)return;got=[];
+    if(!raw.trim()){$("#famPrev").innerHTML="";add.disabled=true;return}
+    const msg=s=>`<p class="fmsg">${esc(s)}</p>`;
+    $("#famPrev").innerHTML=!ds.length?msg(t(typeof DecompressionStream==="undefined"?"bill.old":/HIBI\d/.test(raw)?"fam.cut":"fam.bad")):ds.map(d=>{const m=f.mem[d.id];
+      if(d.id===f.me)return msg(t("fam.self"));if(m&&m.cov.some(c=>c[2]>d.ts&&c[0]<=d.from&&c[1]>=d.to))return msg(t("fam.older",d.name));if(!m&&Object.keys(f.mem).length>=8)return msg(t("fam.full"));got.push(d);
+      return `<div class="famsum"><b>${esc(d.name)} · ${esc(t("fam.count",String(d.e.length),fmt(sumBase(d.e),S.settings.base)))}</b><span>${esc(md(d.from)+"–"+md(d.to)+(m?"":" · "+t("fam.first")))}</span></div>`}).join("");
+    add.disabled=!got.length};
+  box.oninput=look;if(typeof raw0==="string"){box.value=raw0;look()}
+  if($("#famClip"))$("#famClip").onclick=async()=>{try{box.value=await navigator.clipboard.readText();look()}catch(e){box.focus();toast(t("fam.byHand"))}};
+  add.onclick=()=>{if(!got.length)return;const old=clone(f);got.forEach(famMerge);if(!saveSettings()){S.settings.fam=old;return}
+    const last=got.flatMap(d=>d.e).map(e=>e.date).sort().pop();r.innerHTML="";S.tab="list";S.fv="home";S.anim=true;if(last)jumpTo({date:last});render();window.scrollTo(0,0);
+    toast(t("fam.added",got[0].name),t("undo"),()=>{S.settings.fam=old;saveSettings();render()})};
 }
 function openRuleSheet(rule,preset){
   const r=rule?Object.assign({},rule):Object.assign({id:uidGen(),name:"",type:"exp",amt:"",cur:"JPY",cat:"rent",pay:"",day:27,on:true},preset||{});
