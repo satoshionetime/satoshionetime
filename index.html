@@ -378,6 +378,22 @@ nav.tabs .fab span{display:none}
 @media (max-width:959px){.hero.split>div+div{display:none}}
 @media (max-width:350px){.three b{font-size:16.5px}.three>div{padding-left:9px}.cal-g{gap:2px}.cal-g button b{font-size:12.5px}}
 .cal-sum>b.z{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--ink-3)}
+/* category editor */
+#catRoot .scrim{z-index:23} #catRoot .sheet{z-index:24}
+.labrow{display:flex;justify-content:space-between;align-items:center;min-height:32px;margin:-6px 0 -4px} .labrow .linkbtn{padding:9px 0 9px 14px;font-size:14px}
+.btn.block svg{margin-left:-4px}
+.catprev{display:flex;flex-wrap:wrap;gap:6px}
+.cideas{margin-top:14px} .cideas>span,.cnote{display:block;font-size:13px;color:var(--ink-3)} .cideas .chips{margin-top:7px}
+.cnote{margin:16px 0 6px}
+.crow{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line);background:var(--bg)} #cList{border-bottom:1px solid var(--line);margin-bottom:18px}
+.cmain{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:9px 0;min-height:56px;text-align:left} .cmain b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cmain>svg{width:15px;height:15px;color:var(--ink-3);flex:none}
+.ctxt{min-height:44px;padding:0 10px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.cgrip{touch-action:none;cursor:grab;width:44px;height:48px;display:grid;place-items:center;color:var(--ink-3);margin-right:-10px;user-select:none;-webkit-user-select:none} .cgrip svg{width:22px;height:22px}
+.crow.drag{position:relative;z-index:1;background:var(--panel);box-shadow:0 0 0 2px var(--brand);border-radius:8px;border-top-color:transparent} .crow.drag .cgrip{cursor:grabbing}
+.crow.off .glyph,.crow.off b{opacity:.55} .coff{font-size:15px;font-weight:700;margin:4px 0 8px} .coff small{font-weight:400;font-size:13px;color:var(--ink-3);margin-left:8px} .crow.off:last-of-type{margin-bottom:18px}
+.cform{display:flex;gap:14px;align-items:flex-end} .cform .field{flex:1;min-width:0} .cform>.glyph{width:46px;height:46px;font-size:21px;border-radius:10px;margin-bottom:18px}
+.cpal{display:grid;grid-template-columns:repeat(8,1fr);gap:6px} .cpal button{height:44px;border-radius:10px;background:var(--c);opacity:.9} .cpal button[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--ink)}
+#cDel .notice{margin:0 0 16px}
 </style>
 </head>
 <body>
@@ -400,7 +416,7 @@ nav.tabs .fab span{display:none}
   <button data-tab="fx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg><span data-i="tab.fx">汇款</span></button>
 </div></nav>
 <input type="file" id="fileIn" accept="image/*" hidden>
-<div id="sheetRoot"></div><div id="busyRoot"></div><div id="toastRoot"></div>
+<div id="sheetRoot"></div><div id="catRoot"></div><div id="busyRoot"></div><div id="toastRoot"></div>
 <script>
 (function(){
 "use strict";
@@ -697,7 +713,33 @@ const I18N = {
  "cal.hint":["点一天，看当天的明细","日付をタップすると明細を表示","Tap a day to see its entries"],
  "cal.zero":["没有支出","支出なし","Nothing spent"],
  "cal.due":["待扣","引落予定","Bill to come"],
- "cal.dayTotal":["当天合计","この日の合計","Day total"]
+ "cal.dayTotal":["当天合计","この日の合計","Day total"],
+ "cat.edit":["编辑分类","編集","Edit"],
+ "cat.t":["编辑分类","カテゴリを編集","Edit categories"],
+ "cat.set":["分类","カテゴリ","Categories"],
+ "cat.setSub":["可以新建、改名、换图标和颜色、排序，用不到的可以隐藏。","追加、名前・アイコン・色の変更、並べ替えができます。使わないものは隠せます。","Add, rename, recolor and reorder. Hide the ones you don't use."],
+ "cat.new":["新建分类","新しいカテゴリ","New category"],
+ "cat.one":["修改分类","カテゴリを変更","Change category"],
+ "cat.ideas":["点一下就加上","タップで追加","Tap to add"],
+ "cat.sub":["点名称可以修改，按住右边的横线拖动排序。","名前をタップで変更、右の線をドラッグで並べ替え。","Tap a name to change it. Drag the lines to reorder."],
+ "cat.hide":["隐藏","隠す","Hide"],
+ "cat.show":["显示","表示","Show"],
+ "cat.hidden":["已隐藏","非表示","Hidden"],
+ "cat.hiddenSub":["记账时不出现，以前的记录不变","入力時に出ません。過去の記録はそのまま","Not offered for new entries. Past entries stay"],
+ "cat.move":["排序：{0}","並べ替え：{0}","Reorder {0}"],
+ "cat.name":["名称","名前","Name"],
+ "cat.namePh":["如：宠物","例：ペット","e.g. Pets"],
+ "cat.glyph":["图标（一个字或一个表情，可不填）","アイコン（1文字か絵文字、省略可）","Icon (one letter or emoji, optional)"],
+ "cat.color":["颜色","色","Color"],
+ "cat.need":["先写一个名称","名前を入力してください","Enter a name"],
+ "cat.dup":["已经有「{0}」了","「{0}」はもうあります","“{0}” already exists"],
+ "cat.added":["已加上「{0}」","「{0}」を追加しました","Added “{0}”"],
+ "cat.reset":["恢复原样","元に戻す","Reset"],
+ "cat.done":["完成","完了","Done"],
+ "cat.gone":["已删除「{0}」","「{0}」を削除しました","Deleted “{0}”"],
+ "cat.delAsk":["有 {0} 笔记录在用这个分类，删除后会归到「{1}」。","このカテゴリの記録が{0}件あります。削除すると「{1}」に移ります。","{0} entries use this. Deleting it moves them to “{1}”."],
+ "cat.delGo":["确认删除","削除する","Delete"],
+ "cat.med":["医疗费控除按这个分类统计，建议只放医疗费。","医療費控除はこのカテゴリで集計します。医療費だけを入れてください。","The medical deduction is worked out from this category, so keep it to medical costs."]
 };
 const CATS = [ // id, glyph, zh, ja, en, kind
  ["food","食","餐饮","食費","Dining","exp"],["mart","超","超市便利店","スーパー・コンビニ","Groceries","exp"],["rent","住","房租","家賃","Rent","exp"],
@@ -719,10 +761,42 @@ const LI = {zh:0,ja:1,en:2};
 const CUR = {JPY:{dec:0},CNY:{dec:2},USD:{dec:2}};
 const CUR_NAME = {JPY:["日元","日本円","Japanese Yen"],CNY:["人民币","人民元","Chinese Yuan"],USD:["美元","米ドル","US Dollar"]};
 const FLAG_TXT = {JPY:"円",CNY:"元",USD:"$"};
-const catMap={}; CATS.forEach(c=>catMap[c[0]]=c);
+/* ================= categories: the built-in ones plus the person's own changes ================= */
+const CAT_COL=CATS.filter(c=>c[5]==="exp").map(c=>c[0]); // colours are named after the built-in categories
+const CAT_KEEP={exp:"other",inc:"oinc"}; // always there: entries land here when their category is deleted
+const CAT_MAX=12;
+const CAT_IDEAS=[["exp",["宠物","ペット","Pets"],"cloth"],["exp",["旅行","旅行","Travel"],"trans"],["exp",["孩子","子ども","Kids"],"social"],["exp",["咖啡奶茶","カフェ","Coffee"],"mart"],["exp",["数码家电","家電","Electronics"],"phone"],["exp",["汽车","車","Car"],"tax"],["exp",["礼物","プレゼント","Gifts"],"home"],["exp",["代购","代理購入","Buying for others"],"family"],
+ ["inc",["利息分红","利息・配当","Interest"],"other"],["inc",["红包礼金","お祝い金","Gift money"],"other"],["inc",["卖二手","フリマ","Second-hand"],"other"]];
+function glyphOf(s){s=String(s||"").trim();if(!s)return "";let g;try{g=[...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(s)][0].segment}catch(e){g=Array.from(s)[0]}return (g.length>16?Array.from(s)[0]:g).toUpperCase()}
+const shortText=(v,n)=>typeof v==="string"?Array.from(v.replace(/\s+/g," ").trim()).slice(0,n).join(""):"";
+/* {own:[{id,kind,name,glyph,color}], edit:{builtInId:{name,glyph,color}}, off:[id], ord:[id]} */
+function cleanCats(c){
+  const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};c=obj(c);const own=[],known=new Set(CATS.map(x=>x[0])),edit={};
+  (Array.isArray(c.own)?c.own:[]).forEach(x=>{x=obj(x);const name=shortText(x.name,CAT_MAX);if(!name||!/^c_\w{1,24}$/.test(x.id)||known.has(x.id)||own.length>=80)return;known.add(x.id);
+    own.push({id:x.id,kind:x.kind==="inc"?"inc":"exp",name,glyph:glyphOf(x.glyph)||glyphOf(name),color:CAT_COL.includes(x.color)?x.color:"other"})});
+  CATS.forEach(b=>{const x=obj(obj(c.edit)[b[0]]),name=shortText(x.name,CAT_MAX),glyph=glyphOf(x.glyph),color=CAT_COL.includes(x.color)?x.color:"";if(name||glyph||color)edit[b[0]]={name,glyph,color}});
+  const ids=a=>[...new Set((Array.isArray(a)?a:[]).filter(i=>known.has(i)))];
+  return {own,edit,off:ids(c.off).filter(i=>i!==CAT_KEEP.exp&&i!==CAT_KEEP.inc),ord:ids(c.ord)};
+}
+function catRows(c){ // same shape as CATS, plus the colour
+  const rows=[];CATS.forEach(b=>{if(b[0]===CAT_KEEP[b[5]])c.own.forEach(o=>{if(o.kind===b[5])rows.push([o.id,o.glyph,o.name,o.name,o.name,o.kind,o.color])});
+    const x=c.edit[b[0]]||{};rows.push([b[0],x.glyph||b[1],x.name||b[2],x.name||b[3],x.name||b[4],b[5],x.color||b[0]])});
+  const at=new Map(c.ord.map((id,i)=>[id,i]));return rows.map((r,i)=>[at.has(r[0])?at.get(r[0]):1e4+i,r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+}
+const catIndex=rows=>{const m={};rows.forEach(c=>m[c[0]]=c);return m};
+let catList=catRows(cleanCats()),catMap=catIndex(catList),catOffs=new Set();
+/* call whenever S.settings is replaced or its categories change */
+function syncCats(){const c=S.settings.cats||cleanCats();catList=catRows(c);catMap=catIndex(catList);catOffs=new Set(c.off)}
+const catsOf=(kind,keep)=>catList.filter(c=>c[5]===kind&&(!catOffs.has(c[0])||c[0]===keep));
+const firstCat=(kind,want)=>{const l=catsOf(kind);return l.some(c=>c[0]===want)?want:l[0][0]};
+/* a shop or bill type that contains the name of a category the person made: "瑞幸咖啡" → 咖啡 */
+function ownMatch(text){const k=nk(text);if(!k||k.length>80)return null;const c=catList.find(c=>c[5]==="exp"&&c[0].startsWith("c_")&&!catOffs.has(c[0])&&nk(c[2]).length>1&&k.includes(nk(c[2])));return c?c[0]:null}
+
 const DEFAULT_SETTINGS = {base:"JPY", rates:{JPY:1,CNY:24.11,USD:162}, budget:0, lang:null, fixed:[], plans:[], learn:{}, myRates:null, income:0};
 const ICON = {
   search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  pen:'<path d="M5 19l1-4L16.5 4.5l3 3L9 18z"/>',
+  grip:'<path d="M5 9h14M5 15h14"/>',
   camera:'<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2A1 1 0 0 1 9.4 4.4h5.2a1 1 0 0 1 .8.4L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', send:'<path d="M4 12h15M13 6l6 6-6 6"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
   receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
@@ -749,6 +823,7 @@ function lsSet(){try{lsStamp=JSON.stringify({months:S.months,settings:S.settings
 function cleanData(j){
   const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";const pos=v=>typeof v==="number"&&isFinite(v)&&v>0?v:0;const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
   const cur=v=>CUR[v]?v:"JPY";const months={};
+  const cats=cleanCats(obj(j.settings).cats),catMap=catIndex(catRows(cats)); // the categories in this data, not the ones on screen
   for(const mk in obj(j.months))for(const id in obj(j.months[mk])){
     const e=obj(j.months[mk][id]);const type=["exp","inc","fx"].includes(e.type)?e.type:null;const amt=pos(e.amt);
     if(!type||!amt||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))continue;
@@ -759,7 +834,7 @@ function cleanData(j){
     const key="m"+e.date.slice(0,7);(months[key]=months[key]||{})[id]=o;
   }
   const s=obj(j.settings),d=clone(DEFAULT_SETTINGS);
-  const settings=Object.assign(d,s,{base:cur(s.base),budget:pos(s.budget),income:pos(s.income),lang:LI[s.lang]!=null?s.lang:null,
+  const settings=Object.assign(d,s,{base:cur(s.base),budget:pos(s.budget),income:pos(s.income),cats,lang:LI[s.lang]!=null?s.lang:null,
     rates:{JPY:1,CNY:pos(obj(s.rates).CNY)||d.rates.CNY,USD:pos(obj(s.rates).USD)||d.rates.USD},learn:obj(s.learn),
     myRates:s.myRates&&pos(s.myRates.jpyPerCNY)&&pos(s.myRates.jpyPerUSD)?s.myRates:null,
     fixed:(Array.isArray(s.fixed)?s.fixed:[]).filter(r=>r&&r.id&&pos(r.amt)).map(r=>Object.assign({},r,{type:r.type==="inc"?"inc":"exp",cur:cur(r.cur),name:str(r.name,30),day:Math.min(31,Math.max(1,r.day|0||1)),cat:catMap[r.cat]?r.cat:"other",posted:Array.isArray(r.posted)?r.posted:[]})),
@@ -842,8 +917,8 @@ const RULES=[
 ].map(([c,kw])=>[c,kw.map(nk)]);
 const INVEST_RE=/証券|投信|積立|NISA|IDECO|MONEX|マネックス/;
 function guessCat(name){const k=nk(name);if(!k)return null;
-  const L=S.settings.learn||{};if(L[k]&&catMap[L[k]])return L[k];
-  for(const [c,kws] of RULES)if(kws.some(w=>w&&k.includes(w)))return c;return null}
+  const L=S.settings.learn||{};if(L[k]&&catMap[L[k]]&&!catOffs.has(L[k]))return L[k];const own=ownMatch(name);if(own)return own;
+  for(const [c,kws] of RULES)if(kws.some(w=>w&&k.includes(w)))return catOffs.has(c)?null:c;return null}
 function learn(shop,cat){const k=nk(shop);if(!k||!catMap[cat]||catMap[cat][5]!=="exp")return false;const L=Object.assign({},S.settings.learn||{});
   if(L[k]===cat)return false;if(!L[k]&&guessCat(shop)===cat)return false;L[k]=cat;const keys=Object.keys(L);if(keys.length>400)delete L[keys[0]];S.settings.learn=L;return true}
 
@@ -975,7 +1050,7 @@ function totals(list){let exp=0,inc=0,fx=0;list.forEach(e=>{const b=toBase(e.amt
 const SEKKI_D=[[1,5],[1,20],[2,4],[2,19],[3,5],[3,20],[4,4],[4,20],[5,5],[5,21],[6,5],[6,21],[7,7],[7,22],[8,7],[8,23],[9,7],[9,23],[10,8],[10,23],[11,7],[11,22],[12,7],[12,21]];
 const SEKKI=[["小寒","小寒","Minor Cold"],["大寒","大寒","Major Cold"],["立春","立春","Start of Spring"],["雨水","雨水","Rain Water"],["惊蛰","啓蟄","Insects Awaken"],["春分","春分","Spring Equinox"],["清明","清明","Clear and Bright"],["谷雨","穀雨","Grain Rain"],["立夏","立夏","Start of Summer"],["小满","小満","Grain Buds"],["芒种","芒種","Grain in Ear"],["夏至","夏至","Summer Solstice"],["小暑","小暑","Minor Heat"],["大暑","大暑","Major Heat"],["立秋","立秋","Start of Autumn"],["处暑","処暑","End of Heat"],["白露","白露","White Dew"],["秋分","秋分","Autumn Equinox"],["寒露","寒露","Cold Dew"],["霜降","霜降","Frost's Descent"],["立冬","立冬","Start of Winter"],["小雪","小雪","Minor Snow"],["大雪","大雪","Major Snow"],["冬至","冬至","Winter Solstice"]];
 function sekki(d){const md=(d.getMonth()+1)*100+d.getDate();let i=23;SEKKI_D.forEach((x,k)=>{if(md>=x[0]*100+x[1])i=k});return SEKKI[i][LI[lang()]]}
-const catColor=id=>{const c=catMap[id];if(c&&c[5]==="inc")return "var(--pos)";return `var(--c-${c?id:"other"})`};
+const catColor=id=>{const c=catMap[id];if(c&&c[5]==="inc")return "var(--pos)";return `var(--c-${c?c[6]:"other"})`};
 /* the headline number: --n is its width in ems, so long amounts shrink to fit the phone */
 function bigHTML(v,cur){
   const s=fmt(v,cur);const unit=lang()!=="en"&&cur!=="USD"?mark(cur):"";const numTxt=unit?s.slice(0,-(unit.length+1)):s;
@@ -1249,7 +1324,7 @@ function goTab(tab){S.tab=tab;S.anim=true;render();window.scrollTo(0,0);if(tab==
 const actions={
   scan(){$("#fileIn").value="";$("#fileIn").click()},
   add(){openSheet(null,null)}, addFx(){openSheet(null,null,"fx")}, pasteOpen(){openPasteSheet()},
-  budget(){openBudgetSheet()},
+  budget(){openBudgetSheet()}, cats(){openCats("exp")},
   resetCh(){S.settings.fxCh2={};saveSettings();render()},
   goFx(){goTab("fx")}, goPlan(){goTab("plan")},
   findToggle(){const on=!S.f.on;S.f={q:"",cat:null,on};render();if(on)$("#findQ").focus()},
@@ -1275,10 +1350,10 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="2.3";
+const APP_VER="2.4";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
-  let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;lsStamp=raw}
+  let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
   catch(e){try{localStorage.setItem(LS_KEY+"-rescue",raw)}catch(e2){}}
 }
 function boot(){
@@ -1475,8 +1550,9 @@ const BILL_TYPE={餐饮美食:"food",日用百货:"daily",交通出行:"trans",�
 const BILL_KW=[["family",/亲属卡|亲情卡|代付/],["util",/电费|水费|燃气|国家电网|物业/],["phone",/话费|中国移动|中国联通|中国电信/],["trans",/滴滴|地铁|公交|出租|打车|单车|哈啰|加油|停车|一卡通|高德/],["home",/12306|铁路|机票|航空|携程|去哪儿|飞猪|酒店|高铁/],
   ["med",/医院|药房|药店|诊所|挂号/],["mart",/超市|便利|永辉|大润发|盒马|生鲜|水果|美宜佳|罗森/],["fun",/电影|影城|猫眼|爱奇艺|腾讯视频|优酷|哔哩|网易云|QQ音乐|游戏|KTV/i],["study",/书店|教育|培训|课程|考试/],["cloth",/服饰|鞋|美发|理发|美容|化妆|得物/],
   ["food",/美团|饿了么|餐|饭|面馆|米线|火锅|奶茶|咖啡|蜜雪|喜茶|外卖|小吃|烧烤|食堂|饺子|麻辣|肯德基|麦当劳|星巴克/],["daily",/拼多多|淘宝|天猫|京东|唯品会|闲鱼|抖音|快递|顺丰/],["social",/红包/]];
-function billCat(x){
-  const L=S.settings.learn||{},k=nk(x.shop);if(L[k]&&catMap[L[k]])return L[k];const s=[x.party,x.item,x.typ].join(" "),kw=BILL_KW.find(r=>r[1].test(s));
+function billCat(x){const c=billCat0(x);return catOffs.has(c)?CAT_KEEP.exp:c}
+function billCat0(x){
+  const L=S.settings.learn||{},k=nk(x.shop);if(L[k]&&catMap[L[k]]&&!catOffs.has(L[k]))return L[k];const own=ownMatch([x.typ,x.party,x.item].join(" ").slice(0,60));if(own)return own;const s=[x.party,x.item,x.typ].join(" "),kw=BILL_KW.find(r=>r[1].test(s));
   if(x.typ==="充值缴费")return kw&&kw[0]!=="food"?kw[0]:"phone";
   return BILL_TYPE[x.typ]||(kw&&kw[0])||guessCat(x.shop)||"other";
 }
@@ -1579,8 +1655,8 @@ function backupImport(){
   inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;let d;
     try{const j=JSON.parse(await f.text());if(!j||j.app!=="hibi-ledger"||typeof j.months!=="object")throw 0;d=cleanData(j)}catch(e){toast(t("set.bBad"));return}
     if(allEntries().some(e=>!e.demo)&&!confirm(t("set.bConfirm")))return;
-    const old={months:S.months,settings:S.settings,mail:S.mail};Object.assign(S,d);S.settings.lastBackup=Date.now();
-    if(!commit()){Object.assign(S,old);return}
+    const old={months:S.months,settings:S.settings,mail:S.mail};Object.assign(S,d);S.settings.lastBackup=Date.now();syncCats();
+    if(!commit()){Object.assign(S,old);syncCats();return}
     S.tab="list";S.pOffset=0;S.anim=true;runFixed();render();toast(t("set.bDone",String(allEntries().length)))};
   inp.click();
 }
@@ -1591,6 +1667,8 @@ function viewSettings(){
   const days=s.lastBackup?Math.floor((Date.now()-s.lastBackup)/864e5):null;
   const A=`<section class="card"><h3>${esc(t("set.period"))}</h3><p class="sub">${esc(t("bud.sub"))}</p>
       <div class="money"><div class="l"><small>${esc(curName(s.base))}</small><input id="budget" inputmode="numeric" value="${s.budget?esc(Number(s.budget).toLocaleString("en-US")):""}" placeholder="${esc(t("set.none"))}" aria-label="${esc(t("set.period"))}"></div></div></section>
+    <section class="card"><h3>${esc(t("cat.set"))}</h3><p class="sub">${esc(t("cat.setSub"))}</p><div class="catprev" aria-hidden="true">${catsOf("exp").slice(0,16).map(c=>`<span class="glyph" style="--c:${catColor(c[0])}">${esc(c[1])}</span>`).join("")}</div>
+      <div class="btnrow"><button class="btn sm" data-act="cats">${esc(t("cat.t"))}</button></div></section>
     <section class="card"><h3 style="margin-bottom:12px">${esc(t("set.lang"))}</h3>${seg("data-lang",LANGS,L)}</section>
     <section class="card"><h3 style="margin-bottom:12px">${esc(t("set.base"))}</h3>${seg("data-base",Object.keys(CUR).map(k=>[k,curName(k)]),s.base)}</section>
     <section class="card"><h3>${esc(t("set.rates"))}</h3><p class="${l?"live":"sub"}">${esc(l?t("set.live",ago(l.ts),String(l.source||"")):t("set.manual"))}</p>
@@ -1701,7 +1779,7 @@ function fuzzyCat(text){
   const fold=x=>x.normalize("NFD").replace(/[\u3099\u309A]/g,"");const k=fold(nk(text)).slice(0,80); // バ/パ/ハ look alike to OCR
   for(const [c,kws] of RULES)for(const w0 of kws){const w=fold(w0);if(w.length<4||!/[^\x00-\x7F]/.test(w))continue;const max=Math.floor(w.length/5);
     let row=new Array(k.length+1).fill(0);for(let i=1;i<=w.length;i++){const nx=[i];for(let j=1;j<=k.length;j++)nx[j]=Math.min(row[j]+1,nx[j-1]+1,row[j-1]+(w[i-1]===k[j-1]?0:1));row=nx}
-    if(Math.min(...row)<=max)return c}
+    if(Math.min(...row)<=max)return catOffs.has(c)?null:c}
   return null;
 }
 async function readReceipt(img,stopped){
@@ -1733,10 +1811,10 @@ function sheetShell(title,inner,headHTML){return `<div class="scrim" data-close>
   <div class="sheet-head">${headHTML||`<h2>${esc(title)}</h2>`}<button class="x" data-close aria-label="${esc(t("ed.cancel"))}">${svg("x")}</button></div>${inner}</div></div>`}
 /* page behind a sheet: no scrolling, no tabbing; focus returns to where it was */
 let backFocus=null;
-new MutationObserver(()=>{const open=!!$("#sheetRoot").firstElementChild;const was=document.documentElement.classList.contains("lock");
+const layers=new MutationObserver(()=>{const top=!!$("#catRoot").firstElementChild,open=top||!!$("#sheetRoot").firstElementChild;$("#sheetRoot").inert=top;const was=document.documentElement.classList.contains("lock");
   document.documentElement.classList.toggle("lock",open);[".plane","#main","nav.tabs"].forEach(q=>{$(q).inert=open});
-  if(!open&&was){S.onRates=null;if(backFocus&&backFocus.isConnected)backFocus.focus({preventScroll:true});backFocus=null}}).observe($("#sheetRoot"),{childList:true});
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("#sheetRoot").firstElementChild)$("#sheetRoot").innerHTML=""});
+  if(!open&&was){S.onRates=null;if(backFocus&&backFocus.isConnected)backFocus.focus({preventScroll:true});backFocus=null}});["#sheetRoot","#catRoot"].forEach(q=>layers.observe($(q),{childList:true}));
+document.addEventListener("keydown",ev=>{if(ev.key!=="Escape")return;if(S.catClose){S.catClose();return}if($("#sheetRoot").firstElementChild)$("#sheetRoot").innerHTML=""});
 /* keep the sheet and its save button above the phone keyboard */
 if(window.visualViewport){const kb=()=>document.documentElement.style.setProperty("--kb",Math.max(0,Math.round(innerHeight-visualViewport.height-visualViewport.offsetTop))+"px");visualViewport.addEventListener("resize",kb);visualViewport.addEventListener("scroll",kb)}
 
@@ -1758,15 +1836,15 @@ function openSheet(existing,scan,startType,opts){
   opts=opts||{};const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
   const d=scan&&scan.draft;const fresh=!existing&&!opts.draft;
   const newest=t2=>allEntries().filter(x=>x.type===t2&&!x.demo).sort((a,b)=>(b.ts||0)-(a.ts||0))[0]||{};
-  const e=existing?Object.assign({},existing):opts.draft?Object.assign({},opts.draft):{type:startType||"exp",cur:d?d.cur:"JPY",cat:d?d.cat:"food",pay:newest("exp").pay||"",date:d?d.date:ymd(new Date()),amt:d&&d.total?d.total:"",note:"",shop:d?d.merchant:""};
+  const e=existing?Object.assign({},existing):opts.draft?Object.assign({},opts.draft):{type:startType||"exp",cur:d?d.cur:"JPY",cat:d?d.cat:firstCat("exp","food"),pay:newest("exp").pay||"",date:d?d.date:ymd(new Date()),amt:d&&d.total?d.total:"",note:"",shop:d?d.merchant:""};
   const lastVia=newest("fx").via;
-  const st={type:e.type,cur:e.cur||"JPY",cat:e.cat||"food",pay:LEGACY_PAY[e.pay]||e.pay||"",via:LEGACY_VIA[e.via]||e.via||(existing?"":LEGACY_VIA[lastVia]||lastVia||"wise"),amt2Dirty:!!e.amt2&&!e.est,catPicked:!fresh||!!d};
+  const st={type:e.type,cur:e.cur||"JPY",cat:e.cat||firstCat("exp","food"),pay:LEGACY_PAY[e.pay]||e.pay||"",via:LEGACY_VIA[e.via]||e.via||(existing?"":LEGACY_VIA[lastVia]||lastVia||"wise"),amt2Dirty:!!e.amt2&&!e.est,catPicked:!fresh||!!d};
   maybeRefresh();
   const freq=fresh&&!scan?frequent():[];
   const kinds=["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`);
   function body(){
-    const kind=st.type==="inc"?"inc":"exp";const cats=CATS.filter(c=>c[5]===kind);
-    if(st.type!=="fx"&&!cats.some(c=>c[0]===st.cat))st.cat=cats[0][0];
+    const kind=st.type==="inc"?"inc":"exp";
+    if(st.type!=="fx"&&(!catMap[st.cat]||catMap[st.cat][5]!==kind))st.cat=firstCat(kind);
     const head=`<div class="seg">${["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`).join("")}</div>`;
     return sheetShell(existing?t("ed.edit"):t("ed.new"),`
       ${scan?`<div class="scanned">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div>${d&&d.total&&!d.sure?`<b>${esc(t("scan.unsure"))}</b>`:esc(d&&d.total?t("ed.scanned"):t("ed.scannedLow"))}</div></div>`:""}
@@ -1775,7 +1853,7 @@ function openSheet(existing,scan,startType,opts){
       <div class="field"><div class="money"><div class="l"><small>${esc(t("ed.amount"))}</small><input id="amt" inputmode="decimal" placeholder="0" value="${esc(e.type!=="fx"?e.amt:"")}" autocomplete="off" aria-label="${esc(t("ed.amount"))}"></div>
         <div class="curpick">${Object.keys(CUR).map(k=>`<button data-cur="${k}" aria-pressed="${st.cur===k}" aria-label="${esc(curName(k))}">${FLAG_TXT[k]}</button>`).join("")}</div></div>
         <div class="conv num" id="conv"></div></div>
-      <div class="field"><span class="lab">${esc(t("ed.cat"))}</span><div class="cats">${cats.map(c=>`<button data-cat="${c[0]}" aria-pressed="${st.cat===c[0]}"><span class="glyph" style="--c:${catColor(c[0])}">${c[1]}</span>${esc(c[2+LI[lang()]])}</button>`).join("")}</div></div>
+      ${catField("catField",kind,st.cat,"data-cat")}
       ${st.type==="exp"?`<div class="field"><label for="shop">${esc(t("ed.shop"))}</label><input class="input" id="shop" value="${esc(e.shop||"")}" maxlength="40" autocomplete="off" placeholder="${esc(t("ed.shopPh"))}"></div>
       <div class="field"><span class="lab">${esc(t("ed.pay"))}</span><div class="chips">${PAYS.map(p=>`<button data-pay="${p[0]}" aria-pressed="${st.pay===p[0]}">${esc(p[1+LI[lang()]])}</button>`).join("")}</div></div>`:""}`}
       <div class="grid2">
@@ -1818,7 +1896,7 @@ function openSheet(existing,scan,startType,opts){
     root.querySelectorAll("[data-close]").forEach(x=>x.onclick=close);
     root.querySelectorAll("[data-type]").forEach(x=>x.onclick=()=>{if(st.type===x.dataset.type)return;st.type=x.dataset.type;paint()});
     root.querySelectorAll("[data-cur]").forEach(x=>x.onclick=()=>{st.cur=x.dataset.cur;press("cur",st.cur);updateConv()});
-    root.querySelectorAll("[data-cat]").forEach(x=>x.onclick=()=>{st.cat=x.dataset.cat;st.catPicked=true;press("cat",st.cat)});
+    wireCatField("catField",st.type==="inc"?"inc":"exp","data-cat",()=>st.cat,(c,byHand)=>{st.cat=c;if(byHand)st.catPicked=true},!existing);
     root.querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>{st.pay=st.pay===x.dataset.pay?"":x.dataset.pay;press("pay",st.pay)});
     const sh=$("#shop");if(sh)sh.oninput=()=>{if(st.catPicked||st.type!=="exp")return;const g=guessCat(sh.value);if(g){st.cat=g;press("cat",g)}};
     const vc=$("#viaChips");if(vc)vc.onclick=ev=>{const x=ev.target.closest("[data-via]");if(!x)return;st.via=st.via===x.dataset.via?"":x.dataset.via;updateConv()};
@@ -1850,16 +1928,118 @@ function openSheet(existing,scan,startType,opts){
   function close(){root.innerHTML=""}
   paint(true);
 }
+/* ================= category editor (opens above the entry sheet, which keeps what was typed) ================= */
+const catGrid=(kind,sel,attr)=>`<div class="cats">${catsOf(kind,sel).map(c=>`<button ${attr}="${esc(c[0])}" aria-pressed="${sel===c[0]}"><span class="glyph" style="--c:${catColor(c[0])}">${esc(c[1])}</span>${esc(catName(c[0]))}</button>`).join("")}</div>`;
+const catField=(id,kind,sel,attr)=>`<div class="field" id="${id}"><div class="labrow"><span class="lab">${esc(t("ed.cat"))}</span><button class="linkbtn" data-cat-edit>${svg("pen")}${esc(t("cat.edit"))}</button></div>${catGrid(kind,sel,attr)}</div>`;
+/* get/set: the category the sheet has selected */
+function wireCatField(id,kind,attr,get,set,isNew){
+  const f=$("#"+id);if(!f)return;
+  f.onclick=ev=>{const x=ev.target.closest(`[${attr}]`);
+    if(x){set(x.getAttribute(attr),true);f.querySelectorAll(`[${attr}]`).forEach(y=>y.setAttribute("aria-pressed",y===x));return}
+    if(ev.target.closest("[data-cat-edit]"))openCats(kind,made=>{
+      if(made&&catMap[made]&&catMap[made][5]===kind&&!catOffs.has(made))set(made,true);
+      else if(!catMap[get()]||(isNew&&catOffs.has(get())))set(firstCat(kind),false);
+      f.querySelector(".cats").outerHTML=catGrid(kind,get(),attr)})};
+}
+function catUse(id){let n=0;for(const mk in S.months)for(const k in S.months[mk])if(S.months[mk][k].cat===id)n++;return n}
+function openCats(kind,done){
+  const root=$("#catRoot"),from=document.activeElement;let made=null,dirty=false;
+  const cur=()=>clone(S.settings.cats||cleanCats());
+  const put=c=>{const old=S.settings.cats;S.settings.cats=cleanCats(c);if(!saveSettings()){S.settings.cats=old;return false}syncCats();dirty=true;return true};
+  const close=()=>{S.catClose=null;root.innerHTML="";if(done)done(made);if(dirty)render();const f=from&&from.isConnected?from:$("[data-act=cats]");if(f)f.focus({preventScroll:true})};
+  const nameOf=id=>catName(id);
+  const taken=(name,id)=>catList.find(c=>c[5]===kind&&c[0]!==id&&nk(c[2+LI[lang()]])===nk(name));
+  function add(name,glyph,color){const c=cur(),id="c_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    c.own.push({id,kind,name,glyph,color});if(c.ord.length){const i=c.ord.indexOf(CAT_KEEP[kind]);c.ord.splice(i<0?c.ord.length:i,0,id)}
+    if(!put(c))return null;made=id;return id}
+  function list(top){
+    const shown=catsOf(kind),off=catList.filter(c=>c[5]===kind&&catOffs.has(c[0]));const names=new Set(catList.filter(c=>c[5]===kind).map(c=>nk(nameOf(c[0]))));
+    const ideas=CAT_IDEAS.filter(i=>i[0]===kind&&!names.has(nk(pick(i[1]))));
+    const main=c=>`<button class="cmain" data-ce="${esc(c[0])}" aria-label="${esc(t("cat.one")+"："+nameOf(c[0]))}"><span class="glyph" style="--c:${catColor(c[0])}">${esc(c[1])}</span><b>${esc(nameOf(c[0]))}</b>${svg("pen")}</button>`;
+    root.innerHTML=sheetShell(t("cat.t"),`<div class="field"><div class="seg">${["exp","inc"].map(k=>`<button data-ck="${k}" aria-pressed="${kind===k}">${esc(t("kind."+k))}</button>`).join("")}</div></div>
+      <button class="btn block" data-cnew>${svg("plus")}${esc(t("cat.new"))}</button>
+      ${ideas.length?`<div class="cideas"><span>${esc(t("cat.ideas"))}</span><div class="chips">${ideas.map(i=>`<button data-ci="${CAT_IDEAS.indexOf(i)}">+ ${esc(pick(i[1]))}</button>`).join("")}</div></div>`:""}
+      <p class="cnote">${esc(t("cat.sub"))}</p>
+      <div id="cList">${shown.map(c=>`<div class="crow" data-id="${esc(c[0])}">${main(c)}${c[0]===CAT_KEEP[kind]?"":`<button class="ctxt" data-coff="${esc(c[0])}" aria-label="${esc(t("cat.hide")+"："+nameOf(c[0]))}">${esc(t("cat.hide"))}</button>`}<button class="cgrip" aria-label="${esc(t("cat.move",nameOf(c[0])))}">${svg("grip")}</button></div>`).join("")}</div>
+      ${off.length?`<h3 class="coff">${esc(t("cat.hidden"))}<small>${esc(t("cat.hiddenSub"))}</small></h3>${off.map(c=>`<div class="crow off">${main(c)}<button class="ctxt" data-con="${esc(c[0])}" aria-label="${esc(t("cat.show")+"："+nameOf(c[0]))}">${esc(t("cat.show"))}</button></div>`).join("")}`:""}
+      <div class="sheet-foot"><button class="btn primary" data-close>${esc(t("cat.done"))}</button></div>`);
+    root.querySelector(".sheet").scrollTop=top||0;
+    root.querySelectorAll("[data-close]").forEach(x=>x.onclick=close);
+    root.querySelectorAll("[data-ck]").forEach(x=>x.onclick=()=>{kind=x.dataset.ck;list()});
+    root.querySelector("[data-cnew]").onclick=()=>form(null);
+    const at=()=>root.querySelector(".sheet").scrollTop;
+    root.querySelectorAll("[data-ci]").forEach(x=>x.onclick=()=>{const i=CAT_IDEAS[+x.dataset.ci],n=pick(i[1]);if(add(n,glyphOf(n),i[2])){list(at());toast(t("cat.added",n))}});
+    root.querySelectorAll("[data-ce]").forEach(x=>x.onclick=()=>form(x.dataset.ce,at()));
+    const flip=(id,hide)=>{const c=cur();c.off=c.off.filter(i=>i!==id);if(hide)c.off.push(id);if(put(c))list(at())};
+    root.querySelectorAll("[data-coff]").forEach(x=>x.onclick=()=>flip(x.dataset.coff,true));
+    root.querySelectorAll("[data-con]").forEach(x=>x.onclick=()=>flip(x.dataset.con,false));
+    drag($("#cList"));
+  }
+  function saveOrder(){const mine=[...$("#cList").children].map(r=>r.dataset.id),rest=catList.map(c=>c[0]).filter(i=>!mine.includes(i));const c=cur();c.ord=mine.concat(rest);put(c)}
+  function drag(box){
+    let el=null,y=0,raf=0;const sheet=root.querySelector(".sheet");
+    const place=()=>{const next=[...box.children].find(r=>{if(r===el)return false;const b=r.getBoundingClientRect();return y<b.top+b.height/2})||null;if(next!==el&&next!==el.nextElementSibling)box.insertBefore(el,next)};
+    const tick=()=>{if(!el)return;const b=sheet.getBoundingClientRect(),v=y<b.top+70?-8:y>b.bottom-130?8:0;if(v){sheet.scrollTop+=v;place()}raf=requestAnimationFrame(tick)};
+    box.addEventListener("pointerdown",ev=>{const g=ev.target.closest(".cgrip");if(!g||ev.button>0)return;ev.preventDefault();el=g.closest(".crow");y=ev.clientY;el.classList.add("drag");try{box.setPointerCapture(ev.pointerId)}catch(e){}raf=requestAnimationFrame(tick)});
+    box.addEventListener("pointermove",ev=>{if(el){y=ev.clientY;place()}});
+    const end=()=>{if(!el)return;cancelAnimationFrame(raf);el.classList.remove("drag");el=null;saveOrder()};
+    box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end);
+    box.addEventListener("keydown",ev=>{const g=ev.target.closest(".cgrip");if(!g||!["ArrowUp","ArrowDown"].includes(ev.key))return;ev.preventDefault();const r=g.closest(".crow");
+      if(ev.key==="ArrowUp"&&r.previousElementSibling)box.insertBefore(r,r.previousElementSibling);if(ev.key==="ArrowDown"&&r.nextElementSibling)box.insertBefore(r.nextElementSibling,r);g.focus();saveOrder()});
+  }
+  function form(id,top){
+    const c=id?catMap[id]:null,base=id&&CATS.find(b=>b[0]===id),L=2+LI[lang()];const own=id&&!base,used=own?catUse(id):0;
+    const st={color:c?c[6]:CAT_COL[(cur().own.length*5+7)%(CAT_COL.length-1)]};const auto=c&&c[1]===glyphOf(c[L])&&!base;
+    const col=k=>kind==="inc"?"var(--pos)":`var(--c-${k})`;
+    root.innerHTML=sheetShell(t(id?"cat.one":"cat.new"),`
+      <div class="cform"><span class="glyph" id="cPrev" style="--c:${col(st.color)}"></span><div class="field"><label for="cName">${esc(t("cat.name"))}</label><input class="input" id="cName" maxlength="${CAT_MAX}" autocomplete="off" value="${esc(c?c[L]:"")}" placeholder="${esc(t("cat.namePh"))}"></div></div>
+      <div class="field"><label for="cGlyph">${esc(t("cat.glyph"))}</label><input class="input" id="cGlyph" maxlength="16" autocomplete="off" value="${esc(c&&!auto?c[1]:"")}"></div>
+      ${kind==="exp"?`<div class="field"><span class="lab">${esc(t("cat.color"))}</span><div class="cpal">${CAT_COL.map((k,i)=>`<button data-cc="${k}" style="--c:var(--c-${k})" aria-pressed="${st.color===k}" aria-label="${esc(t("cat.color")+" "+(i+1))}"></button>`).join("")}</div></div>`:""}
+      ${id==="med"?`<p class="cnote">${esc(t("cat.med"))}</p>`:""}
+      <div id="cDel"></div>
+      <div class="sheet-foot">${own?`<button class="btn danger" id="cRm">${esc(t("ed.del"))}</button>`:base&&(cur().edit[id])?`<button class="btn" id="cReset">${esc(t("cat.reset"))}</button>`:`<button class="btn" id="cBack">${esc(t("ed.cancel"))}</button>`}<button class="btn primary" id="cSave">${esc(t("ed.save"))}</button></div>`);
+    const nm=$("#cName"),gl=$("#cGlyph"),pv=$("#cPrev");const paint=()=>{const g=glyphOf(gl.value)||glyphOf(nm.value)||"";pv.textContent=g;pv.style.setProperty("--c",col(st.color));gl.placeholder=glyphOf(nm.value)};
+    paint();nm.oninput=gl.oninput=paint;if(!id)nm.focus({preventScroll:true});
+    root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>list(top));
+    root.querySelectorAll("[data-cc]").forEach(x=>x.onclick=()=>{st.color=x.dataset.cc;root.querySelectorAll("[data-cc]").forEach(y=>y.setAttribute("aria-pressed",y===x));paint()});
+    const save=()=>{const name=shortText(nm.value,CAT_MAX),glyph=glyphOf(gl.value)||glyphOf(name);if(!name){toast(t("cat.need"));nm.focus();return}
+      const same=taken(name,id);if(same){toast(t("cat.dup",nameOf(same[0])));nm.focus();return}
+      if(!id){if(!add(name,glyph,st.color))return;toast(t("cat.added",name));if(done)close();else list();return}
+      const c2=cur();if(own)Object.assign(c2.own.find(o=>o.id===id),{name,glyph,color:st.color});
+      /* a built-in keeps only what was changed, so the rest still follows the language */
+      else{const n2=name===base[L]?"":name;c2.edit[id]={name:n2,glyph:glyph===base[1]||(!gl.value.trim()&&!n2)?"":glyph,color:st.color===id||kind==="inc"?"":st.color}}
+      if(put(c2)){list(top);toast(t("set.saved"))}};
+    $("#cSave").onclick=save;[nm,gl].forEach(x=>x.onkeydown=ev=>{if(ev.key==="Enter"&&!ev.isComposing){ev.preventDefault();save()}});
+    if($("#cBack"))$("#cBack").onclick=()=>list(top);
+    if($("#cReset"))$("#cReset").onclick=()=>{const c2=cur();delete c2.edit[id];if(put(c2)){list(top);toast(t("set.saved"))}};
+    if($("#cRm"))$("#cRm").onclick=()=>{if(!used){remove(id,top);return}
+      $("#cDel").innerHTML=`<div class="notice" role="alert"><span>${esc(t("cat.delAsk",String(used),nameOf(CAT_KEEP[kind])))}</span><button class="btn danger sm" id="cRm2">${esc(t("cat.delGo"))}</button></div>`;$("#cRm2").onclick=()=>remove(id,top);$("#cRm2").scrollIntoView({block:"nearest"});$("#cRm2").focus()};
+  }
+  /* entries, monthly items and card notices move to "other"; undo puts exactly those back */
+  function remove(id,top){
+    const to=CAT_KEEP[kind],name=nameOf(id),before=S.settings.cats,L=S.settings.learn||{},hit=[],sw=(o,a,b)=>{if(o.cat===a){o.cat=b;return true}};
+    for(const mk in S.months)for(const k in S.months[mk])if(sw(S.months[mk][k],id,to))hit.push([mk,k]);
+    const rules=(S.settings.fixed||[]).filter(r=>sw(r,id,to)).map(r=>r.id),mails=Object.keys(S.mail.inbox||{}).filter(k=>sw(S.mail.inbox[k],id,to)),shops=Object.keys(L).filter(k=>L[k]===id);shops.forEach(k=>delete L[k]);
+    const back=()=>{hit.forEach(([mk,k])=>{const e=(S.months[mk]||{})[k];if(e)sw(e,to,id)});(S.settings.fixed||[]).forEach(r=>{if(rules.includes(r.id))sw(r,to,id)});mails.forEach(k=>{const m=S.mail.inbox[k];if(m)sw(m,to,id)});shops.forEach(k=>{if(S.settings.learn)S.settings.learn[k]=id})};
+    const c=clone(before);const gone=c.own.find(o=>o.id===id);c.own=c.own.filter(o=>o.id!==id);
+    if(!put(c)){back();return}
+    if(made===id)made=null;if(S.f.cat===id)S.f.cat=null;list(top);
+    toast(t("cat.gone",name),t("undo"),()=>{const c2=cur();if(!c2.own.some(o=>o.id===id))c2.own.push(gone);c2.ord=(before.ord||[]).filter(i=>i===id||c2.ord.includes(i)).concat(c2.ord.filter(i=>!(before.ord||[]).includes(i)));if(!(before.ord||[]).length)c2.ord=[];
+      S.settings.cats=cleanCats(c2);syncCats();back();saveSettings();dirty=true;if(root.firstElementChild&&$("#cList"))list();else render()});
+  }
+  S.catClose=()=>{$("#cList")?close():list()};
+  list();
+}
 function openRuleSheet(rule,preset){
   const r=rule?Object.assign({},rule):Object.assign({id:uidGen(),name:"",type:"exp",amt:"",cur:"JPY",cat:"rent",pay:"",day:27,on:true},preset||{});
   const root=$("#sheetRoot");
-  function body(){const kind=r.type==="inc"?"inc":"exp";const cats=CATS.filter(c=>c[5]===kind);if(!cats.some(c=>c[0]===r.cat))r.cat=cats[0][0];
+  function body(){const kind=r.type==="inc"?"inc":"exp";if(!catMap[r.cat]||catMap[r.cat][5]!==kind)r.cat=firstCat(kind);
     return sheetShell(rule?t("rule.edit"):t("rule.new"),`
     <div class="field"><div class="seg">${["exp","inc"].map(k=>`<button data-rt="${k}" aria-pressed="${r.type===k}">${esc(t("kind."+k))}</button>`).join("")}</div></div>
     <div class="field"><label for="rName">${esc(t("rule.name"))}</label><input class="input" id="rName" maxlength="30" value="${esc(r.name)}" placeholder="${esc(t("rule.namePh"))}"></div>
     <div class="field"><div class="money"><div class="l"><small>${esc(t("ed.amount"))}</small><input id="rAmt" inputmode="decimal" placeholder="0" value="${esc(r.amt)}"></div>
       <div class="curpick">${Object.keys(CUR).map(k=>`<button data-rc="${k}" aria-pressed="${r.cur===k}" aria-label="${esc(curName(k))}">${FLAG_TXT[k]}</button>`).join("")}</div></div></div>
-    <div class="field"><span class="lab">${esc(t("ed.cat"))}</span><div class="cats">${cats.map(c=>`<button data-rcat="${c[0]}" aria-pressed="${r.cat===c[0]}"><span class="glyph" style="--c:${catColor(c[0])}">${c[1]}</span>${esc(c[2+LI[lang()]])}</button>`).join("")}</div></div>
+    ${catField("rcatField",kind,r.cat,"data-rcat")}
     ${r.type==="exp"?`<div class="field"><span class="lab">${esc(t("ed.pay"))}</span><div class="chips">${PAYS.map(p=>`<button data-rpay="${p[0]}" aria-pressed="${r.pay===p[0]}">${esc(p[1+LI[lang()]])}</button>`).join("")}</div></div>`:""}
     <div class="field"><label for="rDay">${esc(t("rule.day"))}</label><select class="input" id="rDay">${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${+r.day===i+1?"selected":""}>${i+1}</option>`).join("")}</select></div>
         <div class="sheet-foot">${rule?`<button class="btn danger" data-del>${esc(t("ed.del"))}</button>`:""}<button class="btn primary" data-save>${esc(t("ed.save"))}</button></div>`)}
@@ -1868,7 +2048,7 @@ function openRuleSheet(rule,preset){
     root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>root.innerHTML="");
     root.querySelectorAll("[data-rt]").forEach(x=>x.onclick=()=>{keep();r.type=x.dataset.rt;paint()});
     root.querySelectorAll("[data-rc]").forEach(x=>x.onclick=()=>{r.cur=x.dataset.rc;root.querySelectorAll("[data-rc]").forEach(y=>y.setAttribute("aria-pressed",y===x))});
-    root.querySelectorAll("[data-rcat]").forEach(x=>x.onclick=()=>{r.cat=x.dataset.rcat;root.querySelectorAll("[data-rcat]").forEach(y=>y.setAttribute("aria-pressed",y===x))});
+    wireCatField("rcatField",r.type==="inc"?"inc":"exp","data-rcat",()=>r.cat,c=>{r.cat=c},!rule);
     root.querySelectorAll("[data-rpay]").forEach(x=>x.onclick=()=>{r.pay=r.pay===x.dataset.rpay?"":x.dataset.rpay;root.querySelectorAll("[data-rpay]").forEach(y=>y.setAttribute("aria-pressed",y.dataset.rpay===r.pay))});
     const del=root.querySelector("[data-del]");if(del)del.onclick=()=>{S.settings.fixed=(S.settings.fixed||[]).filter(x=>x.id!==r.id);saveSettings();root.innerHTML="";toast(t("deleted"));render()};
     root.querySelector("[data-save]").onclick=()=>{keep();const a=num(r.amt);if(!r.name.trim()){$("#rName").focus();return}if(!(a>0)){toast(t("ed.needAmt"));$("#rAmt").focus();return}
