@@ -410,6 +410,15 @@ nav.tabs .fab span{display:none}
 .fsend{margin-top:10px} .fsend .btn{flex:1} .fsend.ok .btn{opacity:.55}
 .fmsg{color:var(--warn);font-size:14px;font-weight:600;margin-bottom:12px} .fquit{color:var(--ink-2);margin:18px 0 6px}
 #sheetRoot .chips [data-fd]{min-height:40px}
+/* account */
+.pwrow{position:relative} .pwrow .input{padding-right:76px} .pwrow .ctxt{position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--brand)}
+#acForgot{min-height:44px;margin:-8px 0 6px;font-size:14px} .acmsg{display:block;margin:4px auto 10px;min-height:44px;font-size:14px;color:var(--ink-2)}
+.fmsg:empty{display:none} .fmsg .fine{color:var(--ink-2);font-weight:400}
+.input.code{font-family:var(--num);font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.invcode{font-family:var(--num);font-weight:700;font-size:min(34px,9.4vw);letter-spacing:.05em;text-align:center;background:var(--panel);border-radius:10px;padding:18px 8px;min-height:78px;display:grid;place-items:center;user-select:all;-webkit-user-select:all}
+#invNew{min-height:44px;font-size:14px} .acts.one{grid-template-columns:1fr} .fnote{border-bottom:0;background:var(--panel);border-radius:10px;padding:12px 14px;margin:16px 0 4px}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+#codeRow[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -819,7 +828,82 @@ const I18N = {
  "fam.bad":["没找到家庭账的内容，请复制对方发来的整条消息。","家族の支出が見つかりません。相手のメッセージを全文コピーしてください。","No family entries found. Copy their whole message."],
  "fam.self":["这是你自己发出去的，要贴对方发来的那条。","これは自分が送ったものです。相手から届いたものを貼ってください。","This is your own message. Paste the one they sent."],
  "fam.older":["{0}的这条是旧的，已经有更新的了。","{0}のこのメッセージは古く、新しい内容が入っています。","This one from {0} is older than what you already have."],
- "fam.full":["最多可以合 8 位家人。","家族は8人までです。","Up to 8 family members."]
+ "fam.full":["最多可以合 8 位家人。","家族は8人までです。","Up to 8 family members."],
+ "ac.t":["账号","アカウント","Account"],
+ "ac.setSub":["注册后，家庭账会在两边自动同步。","登録すると、家族の支出が自動で同期されます。","Sign up to sync the family book automatically."],
+ "ac.linkSub":["各记各的，自动合在一起","それぞれ記録、自動で合算","Each keeps their own, combined automatically"],
+ "ac.intro":["两个人各自注册、各记各的，标为「家庭」的账会自动合在一起，不用再互发消息。","それぞれ登録して記録すると、「家族」の支出が自動で合算されます。メッセージのやり取りは不要です。","Each person signs up and records on their own phone. Entries marked “family” are combined automatically."],
+ "ac.invited":["家人邀请你一起记账。注册或登录后就能加入。","家族から招待が届いています。登録またはログインすると参加できます。","You're invited to a family book. Sign up or sign in to join."],
+ "ac.up":["注册","新規登録","Sign up"],
+ "ac.in":["登录","ログイン","Sign in"],
+ "ac.upin":["注册 / 登录","登録・ログイン","Sign up / Sign in"],
+ "ac.mail":["邮箱","メールアドレス","Email"],
+ "ac.pw":["密码","パスワード","Password"],
+ "ac.pwPh":["至少 8 位","8文字以上","At least 8 characters"],
+ "ac.show":["显示","表示","Show"],
+ "ac.hide":["隐藏","隠す","Hide"],
+ "ac.forgot":["忘记密码","パスワードを忘れた","Forgot password"],
+ "ac.sent":["如果这个邮箱注册过，会收到重设密码的邮件。没看到的话，看看垃圾邮件。","登録済みのアドレスなら、再設定メールが届きます。見つからないときは迷惑メールもご確認ください。","If this email is registered, a reset link is on its way. Check your spam folder too."],
+ "ac.priv":["只上传邮箱和标为「家庭」的账。账在上传前已加密，只有家庭成员能看。其他账只留在这台手机里。","保存するのはメールアドレスと「家族」の支出だけです。支出は暗号化してから送るため、家族以外は読めません。ほかの記録はこの携帯にだけ残ります。","Only your email and entries marked “family” are uploaded. Entries are encrypted first, so only your family can read them. Everything else stays on this phone."],
+ "ac.byMsg":["不想注册？也可以用消息互发","登録せずにメッセージで送り合う","Don't want an account? Exchange by message"],
+ "ac.needPw":["请输入密码","パスワードを入力してください","Enter your password"],
+ "ac.ePw":["密码至少 8 位","パスワードは8文字以上にしてください","Use at least 8 characters"],
+ "ac.eMail":["请检查邮箱地址","メールアドレスをご確認ください","Check the email address"],
+ "ac.eExists":["这个邮箱已经注册过，请点「登录」。","このアドレスは登録済みです。「ログイン」をお選びください。","This email is already registered. Choose Sign in."],
+ "ac.eLogin":["邮箱或密码不对","メールアドレスかパスワードが違います","Wrong email or password"],
+ "ac.eMany":["次数太多，请过一会儿再试","回数が多すぎます。しばらくしてからお試しください","Too many attempts. Try again later"],
+ "ac.eNet":["连不上网络，请稍后再试","通信できません。しばらくしてからお試しください","No connection. Try again in a moment"],
+ "ac.eAgain":["请重新登录","もう一度ログインしてください","Please sign in again"],
+ "ac.eCode":["邀请码不对，或者已经用过了。请家人再发一个。","招待コードが違うか、使用済みです。新しいコードを送ってもらってください。","That code is wrong or already used. Ask for a new one."],
+ "ac.eCodeOld":["邀请码过期了，请家人再发一个。","招待コードの期限が切れています。新しいコードを送ってもらってください。","That code has expired. Ask for a new one."],
+ "ac.eJoin":["没能加入，请家人再发一个邀请码。一个家庭最多 8 人。","参加できませんでした。新しい招待コードを送ってもらってください（家族は8人まで）。","Couldn't join. Ask for a new code. A family can have up to 8 people."],
+ "ac.eOff":["这个账号已停用","このアカウントは停止されています","This account is disabled"],
+ "ac.eOther":["没有成功，请再试一次（{0}）","うまくいきませんでした。もう一度お試しください（{0}）","That didn't work. Please try again ({0})"],
+ "ac.hello":["已登录","ログインしました","Signed in"],
+ "ac.outed":["已退出登录，这台手机上的账都还在","ログアウトしました。この携帯の記録は残っています","Signed out. Everything on this phone is still here"],
+ "ac.out":["退出登录","ログアウト","Sign out"],
+ "ac.unver":["邮箱还没确认，请点邮件里的链接。","メールアドレスが未確認です。メールのリンクを開いてください。","Email not confirmed yet. Open the link in the email."],
+ "ac.resend":["重新发送","再送信","Resend"],
+ "ac.sent2":["已发送，请查看邮箱","送信しました。メールをご確認ください","Sent. Check your inbox"],
+ "ac.step2":["新建一个家庭账本，或者用家人发来的邀请码加入。","家族の帳簿を新しく作るか、届いた招待コードで参加します。","Start a new family book, or join with a code from your family."],
+ "ac.lostSub":["重设过密码后，这台手机打不开原来的家庭账。请家人重新发一个邀请码，输入后就能恢复。","パスワードを再設定したため、この携帯では家族の帳簿を開けません。家族から新しい招待コードをもらって入力すると元に戻ります。","After a password reset this phone can't open the family book. Ask a family member for a new code to restore it."],
+ "ac.new":["新建家庭账本","新しく作る","Start new"],
+ "ac.have":["我有邀请码","招待コードがある","I have a code"],
+ "ac.code":["邀请码","招待コード","Invitation code"],
+ "ac.needCode":["请输入 12 位邀请码","12文字の招待コードを入力してください","Enter the 12-character code"],
+ "ac.next":["完成","完了","Done"],
+ "ac.joined":["已加入，正在合并账目","参加しました。記録をまとめています","Joined. Combining entries"],
+ "ac.inv":["邀请家人","家族を招待","Invite family"],
+ "ac.invSub":["把邀请发给家人。对方注册后输入邀请码，两边的账就会自动合在一起。","招待を送ります。相手が登録してコードを入力すると、記録が自動で合算されます。","Send this invitation. Once they sign up and enter the code, your entries combine automatically."],
+ "ac.invNote":["7 天内有效，只能用一次。请只发给家人。","有効期限は7日、1回だけ使えます。家族だけに送ってください。","Valid for 7 days, one use. Send it only to family."],
+ "ac.invNew":["换一个新的","新しいコードにする","Get a new code"],
+ "ac.invMsg":["{0}邀请你一起记家庭账。\n1. 打开 {1}\n2. 用邮箱注册\n3. 输入邀请码 {2}（7 天内有效）","{0}から家族の帳簿への招待です。\n1. {1} を開く\n2. メールアドレスで登録\n3. 招待コード {2} を入力（7日間有効）","{0} invites you to a family book.\n1. Open {1}\n2. Sign up with your email\n3. Enter the code {2} (valid for 7 days)"],
+ "ac.s1":["把邀请发给家人","家族に招待を送る","Send the invitation"],
+ "ac.s2":["对方用自己的邮箱注册，输入邀请码","相手が自分のメールで登録し、コードを入力","They sign up with their own email and enter the code"],
+ "ac.s3":["之后记账时打开「家庭账」，两边自动更新","「家族の支出」をオンにして記録すると、自動で更新","Turn on “Family” when adding an entry; both phones update"],
+ "ac.synced":["已同步：{0}","同期済み：{0}","Synced: {0}"],
+ "ac.syncing":["正在同步","同期中","Syncing"],
+ "ac.offline":["没有网络，连上后自动同步","オフラインです。つながると同期します","Offline. Will sync when connected"],
+ "ac.later":["暂时没同步上，会自动再试","同期できませんでした。自動で再試行します","Couldn't sync. Will retry"],
+ "ac.paused":["同步已暂停","同期を停止中","Sync paused"],
+ "ac.last":["最近更新：{0}","最終更新：{0}","Last update: {0}"],
+ "ac.nothing":["还没有家庭账","家族の支出はまだありません","No family entries yet"],
+ "ac.news":["{0}新记了 {1} 笔","{0}が{1}件追加","{0} added {1}"],
+ "ac.nLogin":["登录后才会继续同步","ログインすると同期を再開します","Sign in to keep syncing"],
+ "ac.nKey":["需要家人重新发一个邀请码","家族から新しい招待コードが必要です","You need a new code from your family"],
+ "ac.nGone":["你已经不在这个家庭里了","この家族から外れています","You are no longer in this family"],
+ "ac.again":["重新加入","参加し直す","Join again"],
+ "ac.switch":["注册后自动同步，不用再发消息","登録すると自動で同期されます","Sign up to sync without messages"],
+ "ac.switchBtn":["改成自动同步","自動同期にする","Switch"],
+ "ac.leave":["退出家庭","家族から抜ける","Leave family"],
+ "ac.leaveSub":["你的账会从家人那边消失，家人的账也会从这台手机消失。你自己记的账都还在。","あなたの記録は家族側から消え、家族の記録はこの携帯から消えます。自分の記録は残ります。","Your entries disappear from their phones and theirs from yours. Everything you recorded stays here."],
+ "ac.leaveGo":["退出","抜ける","Leave"],
+ "ac.left":["已退出家庭","家族から抜けました","You left the family"],
+ "ac.del":["注销账号","アカウントを削除","Delete account"],
+ "ac.delSub":["会删除账号和你上传的家庭账，不能恢复。这台手机里的账都还在。","アカウントと送信した家族の支出を削除します。元に戻せません。この携帯の記録は残ります。","This deletes your account and everything you uploaded, and can't be undone. Entries on this phone stay."],
+ "ac.delGo":["注销","削除する","Delete"],
+ "ac.pwAgain":["请输入密码确认","確認のためパスワードを入力","Enter your password to confirm"],
+ "ac.deled":["账号已注销","アカウントを削除しました","Account deleted"]
 };
 const CATS = [ // id, glyph, zh, ja, en, kind
  ["food","食","餐饮","食費","Dining","exp"],["mart","超","超市便利店","スーパー・コンビニ","Groceries","exp"],["rent","住","房租","家賃","Rent","exp"],
@@ -899,7 +983,7 @@ const LS_KEY="hibi-ledger-v1";
 let lsStamp=null;
 function lsGet(){try{return JSON.parse(localStorage.getItem(LS_KEY)||"null")}catch(e){return null}}
 /* false = the browser refused the write; callers must say so instead of claiming the entry was saved */
-function lsSet(){try{lsStamp=JSON.stringify({months:S.months,settings:S.settings,mail:S.mail});localStorage.setItem(LS_KEY,lsStamp);return true}catch(e){return false}}
+function lsSet(){try{lsStamp=JSON.stringify({months:S.months,settings:S.settings,mail:S.mail});localStorage.setItem(LS_KEY,lsStamp);cloudSoon();return true}catch(e){return false}}
 /* Everything read from storage or a backup file goes through here, so one bad record can't break the app. */
 function cleanData(j){
   const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";const pos=v=>typeof v==="number"&&isFinite(v)&&v>0?v:0;const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
@@ -1238,7 +1322,7 @@ function dayGroups(list,anyMonth,sums){
 }
 function viewList(p){
   if(fam()&&S.fv==="home")return viewFam(p);
-  const b=S.settings.base;const list=allEntries().filter(e=>inPeriod(e,p));const tt=totals(list),bal=tt.inc-tt.exp;const any=allEntries().length;const famLink=fam()?"":`<button class="famlink" data-act="famSet">${svg("home")}<span><b>${esc(t("fam.t"))}</b><small>${esc(t("fam.linkSub"))}</small></span></button>`;
+  const b=S.settings.base;const list=allEntries().filter(e=>inPeriod(e,p));const tt=totals(list),bal=tt.inc-tt.exp;const any=allEntries().length;const famLink=fam()?"":`<button class="famlink" data-act="famSet">${svg("home")}<span><b>${esc(t("fam.t"))}</b><small>${esc(t(CLOUD?"ac.linkSub":"fam.linkSub"))}</small></span></button>`;
   const three=`<div class="three"><div><small>${esc(t("kind.exp"))}</small><b>${esc(fmt(tt.exp,b))}</b></div><div><small>${esc(t("kind.inc"))}</small><b class="in">${esc(fmt(tt.inc,b))}</b></div><div><small>${esc(t("h.balance"))}</small><b class="${bal<0?"neg":""}">${esc(fmt(bal,b))}</b></div></div>`;
   const acts=`<div class="acts"><button data-act="scan">${svg("camera")}${esc(t("act.scan"))}</button><button data-act="pasteOpen">${svg("card")}${esc(t("imp.t"))}</button><button data-act="addFx">${svg("send")}${esc(t("act.fx"))}</button></div>`;
   const cur0=S.pOffset===0,A=`${three}${acts}${cur0?inboxCard():""}${calHTML(p,list,cur0?pendingFixed():[])}${cur0?watchHTML(list):""}${famLink}`;
@@ -1413,7 +1497,7 @@ function goTab(tab){S.tab=tab;S.anim=true;render();window.scrollTo(0,0);if(tab==
 const actions={
   scan(){$("#fileIn").value="";$("#fileIn").click()},
   add(){openSheet(null,null)}, addFx(){openSheet(null,null,"fx")}, pasteOpen(){openPasteSheet()},
-  budget(){openBudgetSheet()}, cats(){openCats("exp")}, famSet(){openFamSet()}, famSend(){openFamSend()}, famPaste(){openFamPaste()},
+  budget(){openBudgetSheet()}, cats(){openCats("exp")}, famSet(){fam()?openFamSet():openAcct()}, famSend(){openFamSend()}, famPaste(){openFamPaste()},
   resetCh(){S.settings.fxCh2={};saveSettings();render()},
   goFx(){goTab("fx")}, goPlan(){goTab("plan")},
   findToggle(){const on=!S.f.on;S.f={q:"",cat:null,on};render();if(on)$("#findQ").focus()},
@@ -1439,7 +1523,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="2.5";
+const APP_VER="2.6";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -1447,7 +1531,7 @@ function loadStore(){
 }
 function boot(){
   try{loadStore()}catch(e){}
-  render();runFixed();fetchRates(false);
+  render();runFixed();fetchRates(false);cloudBoot();
   setInterval(()=>{if(!document.hidden)fetchRates(false)},15*6e4);
   let lastDayShown=ymd(new Date());
   document.addEventListener("visibilitychange",()=>{if(document.hidden)return;maybeRefresh();const d=ymd(new Date());if(d!==lastDayShown){lastDayShown=d;S.pOffset=0;runFixed();softRender()}});
@@ -1759,7 +1843,7 @@ function viewSettings(){
       <div class="money"><div class="l"><small>${esc(curName(s.base))}</small><input id="budget" inputmode="numeric" value="${s.budget?esc(Number(s.budget).toLocaleString("en-US")):""}" placeholder="${esc(t("set.none"))}" aria-label="${esc(t("set.period"))}"></div></div></section>
     <section class="card"><h3>${esc(t("cat.set"))}</h3><p class="sub">${esc(t("cat.setSub"))}</p><div class="catprev" aria-hidden="true">${catsOf("exp").slice(0,16).map(c=>`<span class="glyph" style="--c:${catColor(c[0])}">${esc(c[1])}</span>`).join("")}</div>
       <div class="btnrow"><button class="btn sm" data-act="cats">${esc(t("cat.t"))}</button></div></section>
-    <section class="card"><h3>${esc(t("fam.t"))}</h3><p class="sub">${esc(t("fam.setSub"))}</p><div class="btnrow"><button class="btn sm" data-act="famSet">${esc(t(fam()?"fam.set":"fam.start"))}</button></div></section>
+    <section class="card"><h3>${esc(t("fam.t"))}</h3><p class="sub">${esc(t("fam.setSub"))}</p><div class="btnrow"><button class="btn sm" data-act="famSet">${esc(t(fam()?"fam.set":"fam.start"))}</button></div></section>${acctCard()}
     <section class="card"><h3 style="margin-bottom:12px">${esc(t("set.lang"))}</h3>${seg("data-lang",LANGS,L)}</section>
     <section class="card"><h3 style="margin-bottom:12px">${esc(t("set.base"))}</h3>${seg("data-base",Object.keys(CUR).map(k=>[k,curName(k)]),s.base)}</section>
     <section class="card"><h3>${esc(t("set.rates"))}</h3><p class="${l?"live":"sub"}">${esc(l?t("set.live",ago(l.ts),String(l.source||"")):t("set.manual"))}</p>
@@ -2126,7 +2210,7 @@ function openCats(kind,done){
   list();
 }
 /* ================= family ledger =================
-   There is no server. Everyone keeps their own book; the entries marked as shared travel as a text message
+   Without an account there is no server. Everyone keeps their own book; the entries marked as shared travel as a text message
    (LINE, WeChat…) and the other phone puts them in a separate family book. They never mix with one's own totals.
    A message holds all of the sender's shared entries for a range of days, so a newer one also carries edits and deletions. */
 const FAM_ON=["rent","util","mart","daily"],FAM_PART=4000,FAM_MAX=6000;
@@ -2134,22 +2218,26 @@ const fam=()=>S.settings.fam||null;
 const famDef=cat=>!!fam()&&fam().def.includes(cat);
 const famMark=e=>{if(e.type==="exp"&&famDef(e.cat))e.sh=true;return e};
 const newMe=()=>"m"+Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>(x%36).toString(36)).join("");
-const FAM_ID=/^m\w{4,20}$/,FAM_DAY=/^\d{4}-\d{2}-\d{2}$/,FAM_CAT=/^(c_\w{1,24}|[a-z]{2,8})$/;
+const FAM_ID=/^m[\w-]{4,41}$/,FAM_DAY=/^\d{4}-\d{2}-\d{2}$/,FAM_CAT=/^(c_\w{1,24}|[a-z]{2,8})$/;
 function cleanFamCats(c){const out={};if(c&&typeof c==="object")Object.keys(c).slice(0,120).forEach(k=>{const v=c[k];if(FAM_CAT.test(k)&&Array.isArray(v)){const name=shortText(v[1],CAT_MAX);if(name)out[k]=[glyphOf(v[0])||glyphOf(name),name,CAT_COL.includes(v[2])?v[2]:"other"]}});return out}
 function cleanFamEntry(e){const ok=v=>typeof v==="number"&&isFinite(v)&&v>0;if(!e||!FAM_DAY.test(e.date)||!ok(e.amt)||e.amt>1e12)return null;const r=e.r||{};
   return {date:e.date,amt:e.amt,cur:Object.keys(CUR).includes(e.cur)?e.cur:"JPY",cat:FAM_CAT.test(e.cat)?e.cat:"other",shop:shortText(e.shop,40),note:shortText(e.note,60),r:{CNY:ok(r.CNY)?r.CNY:24.11,USD:ok(r.USD)?r.USD:162}}}
 function cleanFam(f){
   if(!f||typeof f!=="object"||!FAM_ID.test(f.me))return null;const mem={};
-  if(f.mem&&typeof f.mem==="object")Object.keys(f.mem).slice(0,8).forEach(id=>{const m=f.mem[id];if(!FAM_ID.test(id)||!m||!Array.isArray(m.e))return;mem[id]={name:shortText(m.name,10)||"?",got:+m.got||0,cov:(Array.isArray(m.cov)?m.cov:[]).filter(c=>Array.isArray(c)&&FAM_DAY.test(c[0])&&FAM_DAY.test(c[1])&&c[2]>0).slice(-60),cats:cleanFamCats(m.cats),e:m.e.slice(0,FAM_MAX).map(cleanFamEntry).filter(Boolean)}});
-  return {me:f.me,name:shortText(f.name,10),def:(Array.isArray(f.def)?f.def:FAM_ON).filter(c=>typeof c==="string"&&FAM_CAT.test(c)),sent:+f.sent||0,low:FAM_DAY.test(f.low)?f.low:"",high:FAM_DAY.test(f.high)?f.high:"",mem};
+  if(f.mem&&typeof f.mem==="object")Object.keys(f.mem).slice(0,8).forEach(id=>{const m=f.mem[id];if(!FAM_ID.test(id)||!m||!Array.isArray(m.e))return;mem[id]={name:shortText(m.name,10)||"?",got:+m.got||0,cov:(Array.isArray(m.cov)?m.cov:[]).filter(c=>Array.isArray(c)&&FAM_DAY.test(c[0])&&FAM_DAY.test(c[1])&&c[2]>0).slice(-60),cats:cleanFamCats(m.cats),e:m.e.slice(0,FAM_MAX).map(e=>{const o=cleanFamEntry(e);if(o&&typeof e.i==="string"&&/^[\w-]{1,80}$/.test(e.i))o.i=e.i;return o}).filter(Boolean)};if(m.cl===true)mem[id].cl=true});
+  /* online family: which one, how far it has been read, what has been sent */
+  const c=f.c&&/^[\da-f]{32}$/.test(f.c.fid)&&/^[\w-]{6,40}$/.test(f.c.uid)?{fid:f.c.fid,uid:f.c.uid,cur:Array.isArray(f.c.cur)&&!isNaN(Date.parse(f.c.cur[0]))&&typeof f.c.cur[1]==="string"?f.c.cur.slice(0,2):null}:null;
+  const strs=o=>{const out={};if(o&&typeof o==="object")Object.keys(o).forEach(k=>{if(/^[\w-]{1,60}$/.test(k)&&typeof o[k]==="string")out[k]=o[k].slice(0,12)});return out};
+  return {me:f.me,name:shortText(f.name,10),def:(Array.isArray(f.def)?f.def:FAM_ON).filter(c=>typeof c==="string"&&FAM_CAT.test(c)),sent:+f.sent||0,low:FAM_DAY.test(f.low)?f.low:"",high:FAM_DAY.test(f.high)?f.high:"",mem,c,up:strs(f.up),cs:strs(f.cs)};
 }
 /* ---- message format: HIBI1z.<base64url of deflated JSON> (HIBI1p. = not compressed, for old browsers) ---- */
 const b64u=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 const unb64u=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+/* how a category looks here, when the other phone can't know it */
+function famCi(id){const own=catMap[id]||catMap.other,b=CATS.find(k=>k[0]===id),L=2+LI[lang()];return !b||own[L]!==b[L]||own[1]!==b[1]||own[6]!==b[0]?[own[1],own[L],own[6]]:null}
 async function famEncode(list,from,to,ts){
   const f=fam(),c={},rs=[],ri={};
-  const e=list.map(x=>{const own=catMap[x.cat]||catMap.other,b=CATS.find(k=>k[0]===x.cat),L=2+LI[lang()];
-    if(!b||own[L]!==b[L]||own[1]!==b[1]||own[6]!==b[0])c[own[0]]=[own[1],own[L],own[6]]; // only what the other phone can't know
+  const e=list.map(x=>{const own=catMap[x.cat]||catMap.other,ci=famCi(x.cat);if(ci)c[own[0]]=ci;
     const k=x.r.CNY+"|"+x.r.USD;if(ri[k]==null){ri[k]=rs.length;rs.push([x.r.CNY,x.r.USD])}
     return [x.date,x.amt,x.cur,own[0],x.shop||"",x.note||"",ri[k]]});
   const u=new TextEncoder().encode(JSON.stringify({v:1,i:f.me,n:f.name,f:from,t:to,ts,c,r:rs,e}));
@@ -2207,12 +2295,15 @@ function viewFam(p){
   const hero=`${famSeg()}<div class="hero"><div class="eyebrow">${esc(t("fam.total",plainMonth(p)))}</div>${bigHTML(tot,b)}
     ${ids.length&&tot?`<div class="fbar" aria-hidden="true">${ps.map((x,i)=>`<i style="width:${(x.v/tot*100).toFixed(1)}%;background:${col(i)}"></i>`).join("")}</div>`:""}
     <div class="fkey">${ps.map((x,i)=>`<span><i style="background:${col(i)}"></i>${esc(x.name)} <b>${esc(fmt(x.v,b))}</b></span>`).join("")}</div></div>`;
-  const acts=`<div class="acts two"><button data-act="famSend">${svg("send")}${esc(t("fam.send"))}</button><button data-act="famPaste">${svg("card")}${esc(t("fam.paste"))}</button></div>`;
+  const cl=famC(),bad=cl?!signedIn()||AC.uid!==cl.uid?"LOGIN":["KEY","GONE","LOGIN"].includes(syncErr)?syncErr:"":"";
+  const note=(txt,btn,act)=>`<div class="notice fnote"><span>${esc(t(txt))}</span><button data-act="${act}">${esc(t(btn))}</button></div>`;
+  const acts=cl?(bad==="LOGIN"?note("ac.nLogin","ac.in","acIn"):bad==="KEY"?note("ac.nKey","ac.have","acKey"):bad==="GONE"?note("ac.nGone","ac.again","acGone"):"")+(ids.length||bad?"":`<div class="acts one"><button data-act="acInvite">${svg("send")}${esc(t("ac.inv"))}</button></div>`)
+    :(CLOUD?note("ac.switch","ac.switchBtn","acSwitch"):"")+`<div class="acts two"><button data-act="famSend">${svg("send")}${esc(t("fam.send"))}</button><button data-act="famPaste">${svg("card")}${esc(t("fam.paste"))}</button></div>`;
   const settle=ids.length?famSettle(ps):[];
   const who=`<h2 class="sec">${esc(t("fam.who"))}<span class="sp"></span><button class="linkbtn" data-act="famSet">${esc(t("fam.set"))}</button></h2>
-    ${ps.map(x=>`<div class="frow"><span class="mid"><b>${esc(x.name)}</b><span>${esc(x.me?(f.sent?t("fam.sentAt",ago(f.sent)):t("fam.unsent")):t("fam.gotAt",ago(f.mem[x.id].got)))}</span></span><span class="amt"><b>${esc(fmt(x.v,b))}</b><span>${esc(t("entries",String(x.n)))}</span></span></div>`).join("")}
+    ${ps.map(x=>`<div class="frow"><span class="mid"><b>${esc(x.name)}</b><span>${x.me&&cl?`<span id="syncLine">${bad?esc(t("ac.paused")):syncText()}</span>`:esc(x.me?(f.sent?t("fam.sentAt",ago(f.sent)):t("fam.unsent")):f.mem[x.id].cl?(f.mem[x.id].got?t("ac.last",ago(f.mem[x.id].got)):t("ac.nothing")):t("fam.gotAt",ago(f.mem[x.id].got)))}</span></span><span class="amt"><b>${esc(fmt(x.v,b))}</b><span>${esc(t("entries",String(x.n)))}</span></span></div>`).join("")}
     ${ids.length?`<p class="fsettle">${settle.length?settle.map(s=>esc(t("fam.settle",s[0],s[1],fmt(b==="JPY"?Math.round(s[2]):s[2],b)))).join("<br>"):tot?esc(t("fam.even")):""}</p>`
-      :`<ol class="steps">${["fam.s1","fam.s2","fam.s3"].map((k,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(t(k))}</b></div></li>`).join("")}</ol>`}`;
+      :`<ol class="steps">${(cl?["ac.s1","ac.s2","ac.s3"]:["fam.s1","fam.s2","fam.s3"]).map((k,i)=>`<li><span class="n">${i+1}</span><div><b>${esc(t(k))}</b></div></li>`).join("")}</ol>`}`;
   const cats={};list.forEach(e=>{const c=e.ci||catMap[e.cat]||catMap.other,k=c[2+LI[lang()]];const o=cats[k]=cats[k]||{c,v:0};o.v+=toBase(e.amt,e.cur,e.r)});const top=Object.entries(cats).sort((a,b)=>b[1].v-a[1].v),mx=top.length?top[0][1].v:1;
   const catHTML=top.length?`<h2 class="sec">${esc(t("st.cat"))}</h2>${top.map(([n,o])=>`<div class="cbar"><span class="glyph" style="--c:var(--c-${o.c[6]})">${esc(o.c[1])}</span><span class="n">${esc(n)}</span><span class="v">${esc(fmt(o.v,b))}</span><span class="track"><i style="--c:var(--c-${o.c[6]});width:${(o.v/mx*100).toFixed(1)}%"></i></span></div>`).join("")}`:"";
   const sorted=list.slice().sort((a,c)=>c.date.localeCompare(a.date)||(c.ts||0)-(a.ts||0));
@@ -2222,15 +2313,20 @@ function viewFam(p){
 /* ---- sheets ---- */
 const famSheet=(title,html)=>{const r=$("#sheetRoot");if(!r.firstElementChild)backFocus=document.activeElement;r.innerHTML=sheetShell(title,html);r.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>r.innerHTML="");return r};
 const md=d=>{const x=parse(d);return (x.getMonth()+1)+"/"+x.getDate()};
-function openFamSet(raw0){
-  const f=fam(),def=new Set(f?f.def:FAM_ON),thisYm=ymOf(new Date());
+function openFamSet(raw0,cl){
+  if(!cl&&!raw0&&CLOUD&&!fam()&&signedIn()){famStep();return}
+  const f=fam(),on=famC(),def=new Set(f?f.def:FAM_ON),thisYm=ymOf(new Date());
   const pickable=()=>allEntries().filter(e=>e.type==="exp"&&!e.demo&&!e.sh&&e.date.startsWith(thisYm)&&def.has(e.cat));
-  const r=famSheet(t("fam.t"),`${f?"":`<p class="sheet-sub">${esc(t("fam.intro"))}</p>`}
+  const r=famSheet(t(f&&!cl?"fam.set":"fam.t"),`${cl?`<p class="sheet-sub">${esc(t(cl.lost?"ac.lostSub":"ac.step2"))}</p><div class="field"><div class="seg">${[[false,"ac.new"],[true,"ac.have"]].map(([k,n])=>`<button data-cj="${k}" aria-pressed="${cl.join===k}">${esc(t(n))}</button>`).join("")}</div></div>
+      <div class="field" id="codeRow"${cl.join?"":" hidden"}><label for="famCode">${esc(t("ac.code"))}</label><input class="input code" id="famCode" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(cl.code?codeShow(cl.code):"")}" placeholder="XXXX-XXXX-XXXX"></div>`:f?"":`<p class="sheet-sub">${esc(t("fam.intro"))}</p>`}
     <div class="field"><label for="famName">${esc(t("fam.name"))}</label><input class="input" id="famName" maxlength="10" autocomplete="off" value="${esc(f?f.name:"")}" placeholder="${esc(t("fam.namePh"))}"></div>
     <div class="field"><span class="lab">${esc(t("fam.def"))}</span><div class="chips">${catsOf("exp").map(c=>`<button data-fd="${esc(c[0])}" aria-pressed="${def.has(c[0])}">${esc(catName(c[0]))}</button>`).join("")}</div><p class="cnote" style="margin:0">${esc(t("fam.defSub"))}</p></div>
     <label class="shrow" id="famNowRow"><span><b id="famNowT"></b><small>${esc(t("fam.nowSub"))}</small></span><input type="checkbox" class="tog" id="famNow" ${f?"":"checked"}></label>
-    ${f?Object.keys(f.mem).map(id=>`<div class="frow"><span class="mid"><b>${esc(f.mem[id].name)}</b><span>${esc(t("entries",String(f.mem[id].e.length)))}</span></span><button class="ctxt" data-frm="${esc(id)}">${esc(t("fam.remove"))}</button></div>`).join("")+`<button class="btn block fquit" id="famQuit">${esc(t("fam.quit"))}</button>`:""}
-    <div class="sheet-foot"><button class="btn primary" id="famGo">${esc(t(f?"ed.save":"fam.start"))}</button></div>`);
+    ${on&&!cl?`<div class="fbtns"><button class="btn" data-act2="acInvite">${esc(t("ac.inv"))}</button><button class="btn" data-act2="acLeave">${esc(t("ac.leave"))}</button></div>`:""}
+    ${f&&!on&&!cl?Object.keys(f.mem).map(id=>`<div class="frow"><span class="mid"><b>${esc(f.mem[id].name)}</b><span>${esc(t("entries",String(f.mem[id].e.length)))}</span></span><button class="ctxt" data-frm="${esc(id)}">${esc(t("fam.remove"))}</button></div>`).join("")+`<button class="btn block fquit" id="famQuit">${esc(t("fam.quit"))}</button>`:""}
+    <p class="fmsg" id="acErr" role="alert"></p><div class="sheet-foot"><button class="btn primary" id="famGo">${esc(t(cl?"ac.next":f?"ed.save":"fam.start"))}</button></div>`);
+  r.querySelectorAll("[data-act2]").forEach(x=>x.onclick=()=>acActs[x.dataset.act2]());
+  r.querySelectorAll("[data-cj]").forEach(x=>x.onclick=()=>{cl.join=x.dataset.cj==="true";r.querySelectorAll("[data-cj]").forEach(y=>y.setAttribute("aria-pressed",y===x));$("#codeRow").hidden=!cl.join;if(cl.join)$("#famCode").focus()});
   const now=()=>{const n=pickable().length;$("#famNowRow").hidden=!n;$("#famNowT").textContent=t("fam.now",String(n))};now();
   r.querySelectorAll("[data-fd]").forEach(x=>x.onclick=()=>{const k=x.dataset.fd;def.has(k)?def.delete(k):def.add(k);x.setAttribute("aria-pressed",def.has(k));now()});
   const undoTo=(old,msg)=>{if(!saveSettings()){S.settings.fam=old;return}r.innerHTML="";render();toast(msg,t("undo"),()=>{S.settings.fam=old;saveSettings();render()})};
@@ -2238,12 +2334,17 @@ function openFamSet(raw0){
   if($("#famQuit"))$("#famQuit").onclick=()=>{const old=clone(f);S.settings.fam=null;S.settings.famMe=f.me;S.fv="me";undoTo(old,t("fam.off"))};
   const nm=$("#famName");if(!f)nm.focus({preventScroll:true});
   const go=()=>{const name=shortText(nm.value,10);if(!name){toast(t("fam.needName"));nm.focus();return}
-    const hit=!$("#famNowRow").hidden&&$("#famNow").checked?pickable():[],old=S.settings.fam;S.settings.fam=Object.assign({me:FAM_ID.test(S.settings.famMe)?S.settings.famMe:newMe(),sent:0,low:"",high:"",mem:{}},f||{},{name,def:[...def]});
+    if(!cl){finish(name);return}
+    const code=cl.join?codeOf($("#famCode").value):"";if(cl.join&&!code){$("#acErr").textContent=t("ac.needCode");$("#famCode").focus();return}
+    busy($("#famGo"),$("#acErr"),async()=>{const had=AC.fid;let fid;if(cl.join){fid=await cloudJoin(code,name);if(had===fid)await cloudRename(name)}else{if(had)await cloudLeave();fid=await cloudCreate(name)}S.join="";finish(name,{fid,uid:AC.uid,cur:null})})};
+  const finish=(name,c)=>{const base=c&&f&&f.c?{me:f.me,mem:{}}:f||{};
+    const hit=!$("#famNowRow").hidden&&$("#famNow").checked?pickable():[],old=S.settings.fam;S.settings.fam=Object.assign({me:FAM_ID.test(S.settings.famMe)?S.settings.famMe:newMe(),sent:0,low:"",high:"",mem:{},c:null,up:{},cs:{}},base,{name,def:[...def]},c?{c,up:{},cs:{}}:{});
     hit.forEach(e=>{S.months[mkOf(e.date)][e.id].sh=true});
     if(!commit()){S.settings.fam=old;hit.forEach(e=>{delete S.months[mkOf(e.date)][e.id].sh});return}
-    r.innerHTML="";if(!f){S.fv="home";S.tab="list";S.pOffset=0;S.anim=true;window.scrollTo(0,0)}render();if(raw0)openFamPaste(raw0);else toast(t(f?"set.saved":"fam.ready"))};
+    r.innerHTML="";if(!f||c){S.fv="home";S.tab="list";S.pOffset=0;S.anim=true;window.scrollTo(0,0)}render();if(on&&!c&&f.name!==name)cloudRename(name).catch(e=>toast(errText(e)));if(c){famSync();if(cl.join)toast(t("ac.joined"));else openInvite()}else if(raw0)openFamPaste(raw0);else toast(t(f?"set.saved":"fam.ready"))};
   $("#famGo").onclick=go;nm.onkeydown=ev=>{if(ev.key==="Enter"&&!ev.isComposing)go()};
 }
+async function copyText(s,near){try{await navigator.clipboard.writeText(s);return true}catch(e){const a=document.createElement("textarea");a.value=s;near.after(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
 async function openFamSend(){
   const f=fam(),n=new Date();let from=ymd(new Date(n.getFullYear(),n.getMonth()-1,1));if(f.sent){const s=ymOf(new Date(f.sent))+"-01";if(s<from)from=s}if(f.low&&f.low<from)from=f.low; // nothing falls in a gap
   const last=famMine(from,"9999-12-31").pop(),to=[ymd(n),f.high,last?last.date:""].sort().pop(),list=famMine(from,to);
@@ -2259,7 +2360,7 @@ async function openFamSend(){
     <p class="foot-note">${esc(t("fam.sendNote"))}</p>`);
   const outs=new Set(),done=i=>{outs.add(i);r.querySelectorAll(".fsend")[i].classList.add("ok");if(outs.size<parts.length)return;f.sent=Date.now();f.low=f.high="";saveSettings();render()}; // sent once every part is out
   r.querySelectorAll("[data-fsh]").forEach(x=>x.onclick=async()=>{try{await navigator.share({text:text(+x.dataset.fsh)});done(+x.dataset.fsh);if(!many)r.innerHTML=""}catch(e){if(e&&e.name!=="AbortError")toast(t("fam.useCopy"))}});
-  r.querySelectorAll("[data-fcp]").forEach(x=>x.onclick=async()=>{const s=text(+x.dataset.fcp);let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const a=document.createElement("textarea");a.value=s;x.after(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
+  r.querySelectorAll("[data-fcp]").forEach(x=>x.onclick=async()=>{const s=text(+x.dataset.fcp);const ok=await copyText(s,x);
     if(ok){done(+x.dataset.fcp);toast(t("fam.copied"))}else toast(t("fam.noCopy"))});
 }
 function openFamPaste(raw0){
@@ -2282,6 +2383,272 @@ function openFamPaste(raw0){
     const last=got.flatMap(d=>d.e).map(e=>e.date).sort().pop();r.innerHTML="";S.tab="list";S.fv="home";S.anim=true;if(last)jumpTo({date:last});render();window.scrollTo(0,0);
     toast(t("fam.added",got[0].name),t("undo"),()=>{S.settings.fam=old;saveSettings();render()})};
 }
+/* ================= account: e-mail sign-in and automatic family sync =================
+   Only entries marked as family leave the phone, and they are locked (AES-GCM) before they do.
+   Keys: every account has a random key, stored online locked with the password; every family has a random key,
+   stored online locked with each member's account key. An invitation carries the family key locked with its code.
+   Whoever runs the database sees e-mail addresses and locked text, not the entries.
+   After a password reset on a new phone the account key can't be opened any more: a new invitation brings the family key back. */
+const CLOUD=/*CLOUD*/null;
+const AC_KEY="hibi-acct-v1",FID=/^[\da-f]{32}$/,EID=/^[\w-]{1,60}$/,CODE_ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+let AC=null,syncBusy=null,syncAgain=false,syncAt=0,syncErr="",cloudT=0,tokBusy=null;
+const loadAC=()=>{try{const a=JSON.parse(localStorage.getItem(AC_KEY));AC=a&&typeof a==="object"&&a.uid?a:null}catch(e){AC=null}};
+const saveAC=()=>{try{AC?localStorage.setItem(AC_KEY,JSON.stringify(AC)):localStorage.removeItem(AC_KEY)}catch(e){}};
+const signedIn=()=>!!(CLOUD&&AC&&AC.rt);
+const famC=()=>CLOUD&&fam()&&fam().c||null; // the online family this phone belongs to
+const cErr=code=>Object.assign(new Error(code),{code});
+async function http(url,opt){
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);let r,j;
+  try{r=await fetch(url,Object.assign({cache:"no-store",signal:ac.signal},opt));j=await r.json().catch(()=>({}))}catch(e){throw cErr("NET")}finally{clearTimeout(tm)}
+  if(r.ok)return j;const e=(Array.isArray(j)?j[0]||{}:j).error||{};
+  throw cErr(/^[A-Z_]{4,}/.test(e.message||"")?e.message.split(/[ :]/)[0]:e.status||"HTTP"+r.status);
+}
+const idCall=(fn,body)=>http(CLOUD.id+"/accounts:"+fn+"?key="+CLOUD.key,{method:"POST",headers:{"Content-Type":"application/json","X-Firebase-Locale":{zh:"zh-CN",ja:"ja",en:"en"}[lang()]},body:JSON.stringify(body)});
+async function token(force){
+  if(!signedIn())throw cErr("LOGIN");if(!force&&AC.tok&&AC.exp>Date.now()+3e5)return AC.tok;
+  return tokBusy||(tokBusy=(async()=>{const uid=AC.uid;try{
+      const j=await http(CLOUD.sts+"/token?key="+CLOUD.key,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(AC.rt)});
+      if(!signedIn()||AC.uid!==uid)throw cErr("LOGIN");Object.assign(AC,{tok:j.id_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000});saveAC();return AC.tok;
+    }catch(e){if(AC&&/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|INVALID_GRANT/.test(e.code)){AC.rt=AC.tok="";saveAC();throw cErr("LOGIN")}throw e}finally{tokBusy=null}})());
+}
+const fsPath=()=>"projects/"+CLOUD.project+"/databases/(default)/documents";
+async function fsCall(method,path,body){
+  const go=async f=>http(CLOUD.fs+"/"+fsPath()+path,{method,headers:{Authorization:"Bearer "+await token(f),"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  try{return await go(false)}catch(e){if(e.code!=="UNAUTHENTICATED")throw e;return go(true)}
+}
+const fsGet=async p=>{try{return (await fsCall("GET","/"+p)).fields||{}}catch(e){if(e.code==="NOT_FOUND")return null;throw e}};
+const fsCommit=writes=>fsCall("POST",":commit",{writes});
+const sv=s=>({stringValue:s}),str1=f=>f&&f.stringValue||"",fsName=p=>fsPath()+"/"+p,path1=u=>"`"+u+"`";
+/* ---- keys ---- */
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n)),utf=s=>new TextEncoder().encode(s),hex=u=>Array.from(u,x=>x.toString(16).padStart(2,"0")).join("");
+const aesKeys={},aes=raw=>aesKeys[raw]=aesKeys[raw]||crypto.subtle.importKey("raw",unb64u(raw),"AES-GCM",false,["encrypt","decrypt"]);
+async function seal(raw,data,about){const iv=rnd(12),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:utf(about)},await aes(raw),data)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64u(o)}
+async function unseal(raw,s,about){const u=unb64u(s);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12),additionalData:utf(about)},await aes(raw),u.subarray(12)))}
+async function stretch(secret,salt,iterations,len){return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations},await crypto.subtle.importKey("raw",utf(secret),"PBKDF2",false,["deriveBits"]),len*8))}
+const pwKey=async(pw,salt)=>b64u(await stretch(pw,unb64u(salt),600000,32));
+async function lockUser(pw){AC.salt=b64u(rnd(16));AC.key=await seal(await pwKey(pw,AC.salt),unb64u(AC.u),"user:"+AC.uid)}
+async function userWrite(fid){const k=fid&&AC.k&&AC.k[fid];return {update:{name:fsName("users/"+AC.uid),fields:{fid:sv(fid||""),salt:sv(AC.salt),key:sv(AC.key),fk:sv(k?await seal(AC.u,unb64u(k),"fam:"+fid):"")}}}}
+/* ---- sign up / in / out ---- */
+const setAC=(j,email,old)=>{AC={uid:j.localId,email,rt:j.refreshToken,tok:j.idToken,exp:Date.now()+(+j.expiresIn||3600)*1000,ver:false,k:old&&old.uid===j.localId&&old.k||{},u:old&&old.uid===j.localId&&old.u||"",fid:""}};
+async function signUp(email,pw){
+  const j=await idCall("signUp",{email,password:pw,returnSecureToken:true});setAC(j,email,null);AC.u=b64u(rnd(32));await lockUser(pw);saveAC();
+  idCall("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{});
+  await fsCommit([await userWrite("")]);
+}
+async function signIn(email,pw){
+  const j=await idCall("signInWithPassword",{email,password:pw,returnSecureToken:true}),old=AC;setAC(j,email,old);
+  try{
+    const d=await fsGet("users/"+AC.uid);let opened=false;
+    if(d){AC.salt=str1(d.salt);AC.key=str1(d.key);AC.fid=FID.test(str1(d.fid))?str1(d.fid):"";
+      try{AC.u=b64u(await unseal(await pwKey(pw,AC.salt),AC.key,"user:"+AC.uid));opened=true;if(AC.fid&&str1(d.fk))AC.k[AC.fid]=b64u(await unseal(AC.u,str1(d.fk),"fam:"+AC.fid))}catch(e){}}
+    /* new account, or the password was reset: lock the key this phone still has (or a new one) with the new password */
+    if(!opened){if(!AC.u)AC.u=b64u(rnd(32));await lockUser(pw);await fsCommit([await userWrite(AC.fid)])}
+  }catch(e){AC=old;throw e}
+  saveAC();
+}
+function signOut(){if(AC){AC={uid:AC.uid,email:AC.email,u:AC.u,k:AC.k,rt:""};saveAC()}syncErr="";syncAt=0} // the key stays, so a forgotten password can be replaced on this phone
+/* ---- family ---- */
+const myCard=name=>seal(AC.k[AC.fid],utf(JSON.stringify({n:name,m:fam()?fam().me:""})),"name:"+AC.uid);
+async function cloudCreate(name){
+  const fid=hex(rnd(16));AC.k[fid]=b64u(rnd(32));const was=AC.fid;AC.fid=fid;
+  try{await fsCommit([{update:{name:fsName("fams/"+fid),fields:{uids:{arrayValue:{values:[sv(AC.uid)]}},names:{mapValue:{fields:{[AC.uid]:sv(await myCard(name))}}},last:sv("")}},currentDocument:{exists:false}},await userWrite(fid)])}
+  catch(e){AC.fid=was;delete AC.k[fid];throw e}
+  saveAC();return fid;
+}
+const codeOf=text=>{const m=String(text||"").match(new RegExp(`(?:^|[^A-Za-z\\d])([${CODE_ABC}]{4})-([${CODE_ABC}]{4})-([${CODE_ABC}]{4})(?![A-Za-z\\d])`));if(m)return m[1]+m[2]+m[3];
+  const s=String(text||"").toUpperCase().replace(/[^A-Z\d]/g,"");return s.length===12&&[...s].every(c=>CODE_ABC.includes(c))?s:""};
+const codeShow=c=>c.match(/.{4}/g).join("-");
+async function codeKeys(code){const b=await stretch(code,utf("hibi-invite"),200000,48);return {id:hex(b.subarray(0,16)),key:b64u(b.subarray(16))}}
+async function cloudInvite(again){
+  const c=famC(),now=Date.now();if(AC.inv&&AC.inv.fid===c.fid&&!again&&AC.inv.exp>now+864e5)return AC.inv;
+  let code="";while(code.length<12){const x=rnd(1)[0];if(x<248)code+=CODE_ABC[x%31]}
+  const {id,key}=await codeKeys(code),exp=now+7*864e5,w=[{update:{name:fsName("inv/"+id),fields:{fid:sv(c.fid),by:sv(AC.uid),key:sv(await seal(key,unb64u(AC.k[c.fid]),"inv:"+c.fid)),exp:{timestampValue:new Date(exp).toISOString()}}},currentDocument:{exists:false}}];
+  if(AC.inv)await fsCommit([{delete:fsName("inv/"+AC.inv.id)}]).catch(()=>{});
+  await fsCommit(w);AC.inv={code,id,exp,fid:c.fid};saveAC();return AC.inv;
+}
+async function cloudJoin(code,name){
+  const {id,key}=await codeKeys(code),d=await fsGet("inv/"+id);if(!d)throw cErr("CODE");if(Date.parse(d.exp&&d.exp.timestampValue)<Date.now())throw cErr("CODE_OLD");
+  const fid=str1(d.fid);if(!FID.test(fid))throw cErr("CODE");let k;try{k=b64u(await unseal(key,str1(d.key),"inv:"+fid))}catch(e){throw cErr("CODE")}
+  const was=AC.fid;if(was&&was!==fid)await cloudLeave();
+  AC.k[fid]=k;AC.fid=fid;
+  try{const del={delete:fsName("inv/"+id)},me=await userWrite(fid);
+    if(was===fid)await fsCommit([me,del]); // already a member, only the key was missing
+    else await fsCommit([{update:{name:fsName("fams/"+fid),fields:{names:{mapValue:{fields:{[AC.uid]:sv(await myCard(name))}}},last:sv(id)}},updateMask:{fieldPaths:["names."+path1(AC.uid),"last"]},updateTransforms:[{fieldPath:"uids",appendMissingElements:{values:[sv(AC.uid)]}}],currentDocument:{exists:true}},del,me]);
+  }catch(e){AC.fid=was===fid?was:"";if(was!==fid)delete AC.k[fid];throw e.code==="PERMISSION_DENIED"?cErr("JOIN"):e}
+  saveAC();return fid;
+}
+/* takes one's own entries back, then leaves */
+async function cloudLeave(){
+  const fid=AC.fid;if(!fid)return;let f=null;try{f=await fsGet("fams/"+fid)}catch(e){if(e.code!=="PERMISSION_DENIED")throw e}
+  if(f){
+    for(;;){const r=await fsCall("POST","/fams/"+fid+":runQuery",{structuredQuery:{select:{fields:[{fieldPath:"__name__"}]},from:[{collectionId:"e"}],where:{fieldFilter:{field:{fieldPath:"u"},op:"EQUAL",value:sv(AC.uid)}},limit:300}});
+      const ds=r.filter(x=>x.document).map(x=>({delete:x.document.name}));if(ds.length)await fsCommit(ds);if(ds.length<300)break}
+    const n=((f.uids||{}).arrayValue||{}).values||[];if(AC.inv)await fsCommit([{delete:fsName("inv/"+AC.inv.id)}]).catch(()=>{});
+    const solo=n.length<2,me=(AC.fid="",await userWrite(""));AC.fid=fid;
+    await fsCommit([solo?{delete:fsName("fams/"+fid)}:{update:{name:fsName("fams/"+fid),fields:{}},updateMask:{fieldPaths:["names."+path1(AC.uid)]},updateTransforms:[{fieldPath:"uids",removeAllFromArray:{values:[sv(AC.uid)]}}],currentDocument:{exists:true}},me]);
+  }else{AC.fid="";await fsCommit([await userWrite("")])}
+  AC.fid="";delete AC.k[fid];AC.inv=null;saveAC();
+}
+async function cloudRename(name){await fsCommit([{update:{name:fsName("fams/"+AC.fid),fields:{names:{mapValue:{fields:{[AC.uid]:sv(await myCard(name))}}}}},updateMask:{fieldPaths:["names."+path1(AC.uid)]},currentDocument:{exists:true}}])}
+/* ---- sync ----
+   Sending compares what is marked as family now with what was sent before (f.up), so every way of changing an entry is covered.
+   Receiving asks only for what changed since the last time (f.c.cur). */
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(36)};
+const core1=e=>[e.date,e.amt,e.cur,e.cat,e.shop||"",e.note||"",e.r.CNY,e.r.USD,e.pay||"",e.ts||0];
+const shared=()=>allEntries().filter(e=>e.type==="exp"&&e.sh&&!e.demo&&EID.test(e.id));
+const docId=id=>AC.uid.slice(0,6)+"_"+id;
+function cloudDiff(){
+  const f=fam(),put=[],del=[],now=new Set(),cs={};
+  shared().forEach(e=>{now.add(e.id);const ci=famCi(e.cat);if(cs[e.cat]===undefined)cs[e.cat]=ci?hash(JSON.stringify(ci)):"";const h=hash(JSON.stringify(core1(e)));
+    if(f.up[e.id]!==h||(f.cs[e.cat]||"")!==cs[e.cat])put.push({id:e.id,h,p:[1,...core1(e),ci||0]})});
+  for(const id in f.up)if(!now.has(id))del.push(id);
+  return {put,del,cs};
+}
+function cloudSoon(){if(!famC()||!signedIn())return;clearTimeout(cloudT);cloudT=setTimeout(()=>{const f=fam();if(!famC())return;const d=cloudDiff();if(d.put.length||d.del.length)famSync()},900)}
+function famSync(){if(!famC()||!signedIn())return Promise.resolve();if(syncBusy){syncAgain=true;return syncBusy}
+  return syncBusy=(async()=>{const was=syncErr;try{await syncOnce();if(syncErr!=="")syncErr="";syncAt=Date.now()}catch(e){syncErr=e.code||"ERR"}
+    syncBusy=null;if(syncAgain){syncAgain=false;if(!syncErr)return famSync()}if(was!==syncErr||S.tab==="list"&&S.fv==="home")cloudPaint()})()}
+const cloudPaint=()=>{const el=$("#syncLine");if(el&&!syncErr)el.innerHTML=syncText();else if(famC()&&S.tab==="list")softRender()};
+async function syncOnce(){
+  const c0=famC(),fid=c0.fid,uid=c0.uid;if(AC.uid!==uid)throw cErr("LOGIN");const K=AC.k&&AC.k[fid];if(!K)throw cErr("KEY");
+  const still=()=>{const c=famC();if(!c||c.fid!==fid||!signedIn()||AC.uid!==uid)throw cErr("STOP");return fam()};
+  /* who is in the family */
+  let d;try{d=await fsGet("fams/"+fid)}catch(e){throw e.code==="PERMISSION_DENIED"?cErr("GONE"):e}if(!d)throw cErr("GONE");
+  const names=((d.names||{}).mapValue||{}).fields||{},ids=(((d.uids||{}).arrayValue||{}).values||[]).map(str1).filter(u=>u!==uid&&/^[\w-]{6,40}$/.test(u)),cards={};
+  for(const u of ids){try{cards[u]=JSON.parse(new TextDecoder().decode(await unseal(K,str1(names[u]),"name:"+u)))}catch(e){cards[u]={}}}
+  let f=still(),dirty=false;
+  ids.forEach(u=>{const k="m"+u,n=shortText(cards[u].n,10)||"?";if(!f.mem[k]){f.mem[k]={name:n,got:0,cov:[],cats:{},e:[],cl:true};dirty=true;if(AC.inv){AC.inv=null;saveAC()}}else if(f.mem[k].name!==n){f.mem[k].name=n;dirty=true}
+    const old=cards[u].m;if(typeof old==="string"&&FAM_ID.test(old)&&old!==k&&f.mem[old]){delete f.mem[old];dirty=true}}); // what they sent as messages before now arrives by itself
+  Object.keys(f.mem).forEach(k=>{if(f.mem[k].cl&&!ids.includes(k.slice(1))){delete f.mem[k];dirty=true}});
+  /* receive */
+  const first=!f.c.cur,news={};
+  for(;;){
+    f=still();const cur=f.c.cur;let from=cur;if(cur&&Date.now()-Date.parse(cur[0])<9e4)from=[new Date(Date.parse(cur[0])-1e4).toISOString(),""]; // look back a little: writes at the same moment can show up late
+    const page=[];let at=from;
+    for(;;){const q={from:[{collectionId:"e"}],orderBy:[{field:{fieldPath:"t"}},{field:{fieldPath:"__name__"}}],limit:300};
+      if(at)q.startAt={before:false,values:[{timestampValue:at[0]},{referenceValue:fsName("fams/"+fid+"/e/"+(at[1]||"0"))}]};
+      const r=(await fsCall("POST","/fams/"+fid+":runQuery",{structuredQuery:q})).filter(x=>x.document);
+      for(const x of r){const g=x.document.fields||{},id=x.document.name.split("/").pop(),o={id,u:str1(g.u),t:g.t&&g.t.timestampValue||"",x:!!(g.x&&g.x.booleanValue),d:str1(g.d),p:null};
+        if(!o.x)try{o.p=JSON.parse(new TextDecoder().decode(await unseal(K,o.d,fid+"/"+id)))}catch(e){}page.push(o)}
+      if(r.length<300)break;const l=page[page.length-1];at=[l.t,l.id]}
+    f=still();const same=page.length&&cur&&page[page.length-1].t===cur[0]&&page[page.length-1].id===cur[1];
+    if(page.length&&!same){if(cloudApply(f,page,uid,news))dirty=true;const l=page[page.length-1];f.c.cur=[l.t,l.id];dirty=true}
+    break;
+  }
+  if(dirty){syncCats();if(!lsSet())throw cErr("FULL");softRender();const n=Object.keys(news);if(!first&&n.length)toast(n.map(k=>t("ac.news",f.mem[k]?f.mem[k].name:"?",String(news[k]))).join(" · "))}
+  /* send */
+  const df=cloudDiff();const jobs=[...df.put,...df.del.map(id=>({id,gone:!allEntries().some(e=>e.id===id)}))];
+  for(let i=0;i<jobs.length;i+=100){const part=jobs.slice(i,i+100),w=[];
+    for(const j of part)w.push({update:{name:fsName("fams/"+fid+"/e/"+docId(j.id)),fields:{u:sv(uid),x:{booleanValue:!j.p},d:sv(j.p?await seal(K,utf(JSON.stringify(j.p)),fid+"/"+docId(j.id)):j.gone?"gone":"kept")}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}]});
+    await fsCommit(w);f=still();part.forEach(j=>{if(j.p)f.up[j.id]=j.h;else delete f.up[j.id]})}
+  if(jobs.length){f=still();f.cs=df.cs;f.sent=Date.now();if(!lsSet())throw cErr("FULL")}
+}
+/* what arrives is checked like any pasted message */
+function cloudApply(f,docs,uid,news){
+  let ch=false;const old=new Map(allEntries().map(e=>[e.id,e]));
+  docs.forEach(o=>{
+    const p=o.p,ok=Array.isArray(p)&&p[0]===1,e=ok?cleanFamEntry({date:p[1],amt:p[2],cur:p[3],cat:p[4],shop:p[5],note:p[6],r:{CNY:p[7],USD:p[8]}}):null;
+    const ci=ok&&Array.isArray(p[11])&&e?cleanFamCats({[e.cat]:p[11]})[e.cat]:null;
+    if(o.u===uid){ // written by this account, maybe on another phone
+      const id=o.id.slice(7),me=old.get(id);if(!EID.test(id))return;
+      const clean=me?me.sh&&f.up[id]===hash(JSON.stringify(core1(me))):!f.up[id];if(!clean)return; // changed here and not sent yet: this phone's version goes out next
+      if(o.x){if(!me)return;if(o.d==="gone")delete S.months[mkOf(me.date)][id];else delete S.months[mkOf(me.date)][id].sh;delete f.up[id];old.delete(id);ch=true;return}
+      if(!e)return;
+      if(ci&&e.cat.startsWith("c_")&&!catMap[e.cat]){const c=clone(S.settings.cats||cleanCats());c.own.push({id:e.cat,kind:"exp",glyph:ci[0],name:ci[1],color:ci[2]});S.settings.cats=cleanCats(c);syncCats();f.cs[e.cat]=hash(JSON.stringify(famCi(e.cat)||0))}
+      if(!catMap[e.cat])e.cat="other";
+      const now=Object.assign({pay:"",ts:0},me||{},e,{id,type:"exp",sh:true,pay:shortText(p[9],20),ts:+p[10]||0});
+      if(!me||JSON.stringify(core1(now))!==JSON.stringify(core1(me))){if(me)delete S.months[mkOf(me.date)][id];stage(now);old.set(id,now);ch=true}
+      f.up[id]=hash(JSON.stringify(core1(now)));return;
+    }
+    const k="m"+o.u,m=f.mem[k];if(!m)return;const had=m.e.findIndex(x=>x.i===o.id),was=had>=0?m.e[had]:null;
+    if(o.x||!e){if(was){m.e.splice(had,1);ch=true}return}
+    e.i=o.id;if(ci)m.cats[e.cat]=ci;else delete m.cats[e.cat];
+    if(was)m.e[had]=e;else{m.e.push(e);news[k]=(news[k]||0)+1}m.got=Math.max(m.got||0,Date.parse(o.t)||0);ch=true;
+  });
+  for(const k in f.mem)if(f.mem[k].cl)f.mem[k].e.sort((a,b)=>b.date.localeCompare(a.date)).splice(FAM_MAX);
+  return ch;
+}
+function cloudBoot(){
+  if(!CLOUD)return;loadAC();
+  window.addEventListener("storage",e=>{if(e.key===AC_KEY){loadAC();cloudPaint()}});
+  setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)famSync()},30000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)famSync();else if(famC()&&signedIn()){const d=cloudDiff();if(d.put.length||d.del.length)famSync()}});
+  window.addEventListener("online",()=>famSync());famSync();
+  const m=location.hash.match(/^#join=([\w-]+)$/);if(m){history.replaceState(null,"",location.pathname);S.join=codeOf(m[1]);if(S.join&&!famC())openAcct()}
+}
+/* ---- screens ---- */
+const syncText=()=>esc(syncErr==="NET"?t("ac.offline"):syncErr==="FULL"?t("err.quota"):syncErr&&syncErr!=="STOP"?t("ac.later"):syncAt?t("ac.synced",ago(syncAt)):t("ac.syncing"));
+function errText(e){const c=e&&e.code||"",m={EMAIL_EXISTS:"ac.eExists",INVALID_LOGIN_CREDENTIALS:"ac.eLogin",INVALID_PASSWORD:"ac.eLogin",EMAIL_NOT_FOUND:"ac.eLogin",INVALID_EMAIL:"ac.eMail",WEAK_PASSWORD:"ac.ePw",TOO_MANY_ATTEMPTS_TRY_LATER:"ac.eMany",RESOURCE_EXHAUSTED:"ac.eMany",QUOTA_EXCEEDED:"ac.eMany",NET:"ac.eNet",LOGIN:"ac.eAgain",CODE:"ac.eCode",CODE_OLD:"ac.eCodeOld",JOIN:"ac.eJoin",USER_DISABLED:"ac.eOff",FULL:"err.quota"};return m[c]?t(m[c]):t("ac.eOther",c||"?")}
+/* runs a button's job once, shows what went wrong next to it */
+async function busy(btn,box,job){if(btn.disabled)return;const txt=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spin sm"></span>`+txt;box.textContent="";try{await job()}catch(e){if(box.isConnected)box.textContent=errText(e)}finally{if(btn.isConnected){btn.disabled=false;btn.innerHTML=txt}}}
+const errBox='<p class="fmsg" id="acErr" role="alert"></p>';
+/* first screen of the family book, or the next step for whoever is already signed in */
+function openAcct(mode){
+  if(!CLOUD){openFamSet();return}
+  if(signedIn()&&!mode){famStep();return}
+  let inn=mode?mode==="in":!!AC;const mail=AC&&AC.email||"";
+  const paint=keep=>{const r=famSheet(t("fam.t"),`<p class="sheet-sub">${esc(t(S.join?"ac.invited":"ac.intro"))}</p>
+    <div class="field"><div class="seg">${[[false,"ac.up"],[true,"ac.in"]].map(([k,n])=>`<button type="button" data-ain="${k}" aria-pressed="${inn===k}">${esc(t(n))}</button>`).join("")}</div></div>
+    <form id="acForm" novalidate><div class="field"><label for="acMail">${esc(t("ac.mail"))}</label><input class="input" id="acMail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" value="${esc(keep||mail)}" placeholder="name@example.com"></div>
+    <div class="field"><label for="acPw">${esc(t("ac.pw"))}</label><div class="pwrow"><input class="input" id="acPw" type="password" autocomplete="${inn?"current-password":"new-password"}" maxlength="100"${inn?"":` placeholder="${esc(t("ac.pwPh"))}"`}><button type="button" class="ctxt" id="acEye" aria-pressed="false">${esc(t("ac.show"))}</button></div></div>
+    ${inn?`<button type="button" class="linkbtn" id="acForgot">${esc(t("ac.forgot"))}</button>`:`<p class="cnote" style="margin:0 0 14px">${esc(t("ac.priv"))}</p>`}
+    ${errBox}<div class="sheet-foot"><button class="btn primary" id="acGo">${esc(t(inn?"ac.in":"ac.up"))}</button></div></form>
+    ${fam()||S.join?"":`<button type="button" class="linkbtn acmsg" id="acMsg">${esc(t("ac.byMsg"))}</button>`}`);
+    const m=$("#acMail"),p=$("#acPw"),box=$("#acErr");if(!m.value)m.focus({preventScroll:true});
+    r.querySelectorAll("[data-ain]").forEach(x=>x.onclick=()=>{inn=x.dataset.ain==="true";paint(m.value)});
+    $("#acEye").onclick=ev=>{const on=p.type==="password";p.type=on?"text":"password";ev.currentTarget.setAttribute("aria-pressed",on);ev.currentTarget.textContent=t(on?"ac.hide":"ac.show")};
+    if($("#acMsg"))$("#acMsg").onclick=()=>openFamSet();
+    const okMail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
+    if($("#acForgot"))$("#acForgot").onclick=ev=>{if(!okMail()){box.textContent=t("ac.eMail");m.focus();return}busy(ev.currentTarget,box,async()=>{try{await idCall("sendOobCode",{requestType:"PASSWORD_RESET",email:m.value.trim()})}catch(e){if(e.code!=="EMAIL_NOT_FOUND")throw e}box.innerHTML=`<span class="fine">${esc(t("ac.sent"))}</span>`})};
+    $("#acForm").onsubmit=ev=>{ev.preventDefault();const mv=m.value.trim();if(!okMail()){box.textContent=t("ac.eMail");m.focus();return}if(p.value.length<(inn?1:8)){box.textContent=t(inn?"ac.needPw":"ac.ePw");p.focus();return}
+      busy($("#acGo"),box,async()=>{await (inn?signIn:signUp)(mv,p.value);if(mode==="in"&&!S.join&&!AC.fid&&!fam()){$("#sheetRoot").innerHTML="";render();toast(t("ac.hello"))}else famStep()})};
+  };paint();
+}
+/* signed in: continue with the family this account is in, or start / join one */
+function famStep(){
+  const f=fam();
+  if(AC.fid&&AC.k[AC.fid]&&!S.join){
+    if(!f||!f.c||f.c.fid!==AC.fid||f.c.uid!==AC.uid){S.settings.fam=cleanFam(Object.assign({def:FAM_ON,name:"",me:FAM_ID.test(S.settings.famMe)?S.settings.famMe:newMe()},f&&(!f.c||f.c.uid===AC.uid)?f:{},{c:{fid:AC.fid,uid:AC.uid,cur:null},up:{},cs:{}}));
+      saveSettings();S.fv="home";S.tab="list";S.pOffset=0}
+    $("#sheetRoot").innerHTML="";S.anim=true;render();window.scrollTo(0,0);toast(t("ac.hello"));myName();famSync();return}
+  if(f&&f.c&&f.c.uid!==AC.uid)S.settings.fam=null; // another person's family was on this phone
+  openFamSet(null,{join:!!S.join||!!AC.fid,lost:!!AC.fid&&!AC.k[AC.fid],code:S.join||""});
+}
+/* on a new phone: one's own name comes back from the family */
+async function myName(){if(!famC()||fam().name)return;try{const d=await fsGet("fams/"+AC.fid),s=str1((((d||{}).names||{}).mapValue||{fields:{}}).fields[AC.uid]);const j=JSON.parse(new TextDecoder().decode(await unseal(AC.k[AC.fid],s,"name:"+AC.uid)));const f=fam();if(f&&!f.name){f.name=shortText(j.n,10);if(FAM_ID.test(j.m))f.me=j.m;saveSettings()}}catch(e){}}
+async function openInvite(again){
+  const r=famSheet(t("ac.inv"),`<p class="sheet-sub">${esc(t("ac.invSub"))}</p><div class="invcode" id="invCode"><span class="spin"></span></div>${errBox}
+    <div class="btnrow fsend">${navigator.share?`<button class="btn primary" id="invShare" disabled>${esc(t("fam.sendVia"))}</button>`:""}<button class="btn ${navigator.share?"":"primary"}" id="invCopy" disabled>${esc(t("fam.copy"))}</button></div>
+    <p class="foot-note">${esc(t("ac.invNote"))}</p><button class="linkbtn" id="invNew" hidden>${esc(t("ac.invNew"))}</button>`);
+  let v;try{v=await cloudInvite(again)}catch(e){if($("#invCode")){$("#invCode").remove();$("#acErr").textContent=errText(e)}return}
+  if(!$("#invCode"))return;const code=codeShow(v.code),text=t("ac.invMsg",fam().name||"?",location.origin+location.pathname+"?openExternalBrowser=1#join="+code,code);
+  $("#invCode").textContent=code;$("#invNew").hidden=false;$("#invNew").onclick=()=>openInvite(true);
+  const sh=$("#invShare"),cp=$("#invCopy");cp.disabled=false;cp.onclick=async()=>toast(t(await copyText(text,cp)?"fam.copied":"fam.noCopy"));
+  if(sh){sh.disabled=false;sh.onclick=async()=>{try{await navigator.share({text})}catch(e){if(e&&e.name!=="AbortError")toast(t("fam.useCopy"))}}}
+}
+function openLeave(del){
+  const r=famSheet(t(del?"ac.del":"ac.leave"),`<p class="sheet-sub">${esc(t(del?"ac.delSub":"ac.leaveSub"))}</p>${del?`<div class="field"><label for="acPw">${esc(t("ac.pwAgain"))}</label><input class="input" id="acPw" type="password" autocomplete="current-password" maxlength="100"></div>`:""}${errBox}
+    <div class="sheet-foot"><button class="btn" data-close>${esc(t("ed.cancel"))}</button><button class="btn danger" id="acYes">${esc(t(del?"ac.delGo":"ac.leaveGo"))}</button></div>`);
+  $("#acYes").onclick=()=>busy($("#acYes"),$("#acErr"),async()=>{
+    if(del){const pw=$("#acPw").value;if(!pw){$("#acErr").textContent=t("ac.needPw");return}const j=await idCall("signInWithPassword",{email:AC.email,password:pw,returnSecureToken:true});Object.assign(AC,{tok:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000})}
+    await cloudLeave();
+    if(del){await fsCommit([{delete:fsName("users/"+AC.uid)}]);await idCall("delete",{idToken:await token()});AC=null;saveAC()}
+    if(fam()&&fam().c){S.settings.famMe=fam().me;S.settings.fam=null}S.fv="me";saveSettings();r.innerHTML="";render();toast(t(del?"ac.deled":"ac.left"))});
+}
+function acctCard(){
+  if(!CLOUD)return "";const on=signedIn();
+  return `<section class="card"><h3>${esc(t("ac.t"))}</h3><p class="sub">${esc(on?AC.email:t("ac.setSub"))}</p>${on&&!AC.ver?`<p class="sub" id="acVer">${esc(t("ac.unver"))} <button class="linkbtn" data-act="acVerify">${esc(t("ac.resend"))}</button></p>`:""}
+    <div class="btnrow">${on?`<button class="btn sm" data-act="acOut">${esc(t("ac.out"))}</button><button class="btn sm" data-act="acDel">${esc(t("ac.del"))}</button>`:`<button class="btn sm" data-act="acIn">${esc(t("ac.upin"))}</button>`}</div></section>`;
+}
+const acActs={
+  acIn(){openAcct(AC?"in":undefined)},acOut(){signOut();render();toast(t("ac.outed"))},acDel(){openLeave(true)},acInvite(){openInvite()},acLeave(){openLeave(false)},
+  acKey(){openFamSet(null,{join:true,lost:true,code:""})},acSwitch(){openAcct()},
+  acGone(){AC.fid="";saveAC();S.settings.famMe=fam().me;S.settings.fam=null;syncErr="";saveSettings();render();openFamSet(null,{join:true,code:""})},
+  acSync(){syncErr="";famSync();cloudPaint()},
+  async acVerify(b){b.disabled=true;try{await idCall("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:await token()});toast(t("ac.sent2"))}catch(e){toast(errText(e))}b.disabled=false}
+};
+Object.assign(actions,acActs);
+async function checkVerified(){if(!signedIn()||AC.ver||Date.now()-(AC.vAt||0)<2e4)return;AC.vAt=Date.now();try{const j=await idCall("lookup",{idToken:await token()});if(j.users&&j.users[0]&&j.users[0].emailVerified){AC.ver=true;saveAC();const x=$("#acVer");if(x)x.remove()}}catch(e){}}
 function openRuleSheet(rule,preset){
   const r=rule?Object.assign({},rule):Object.assign({id:uidGen(),name:"",type:"exp",amt:"",cur:"JPY",cat:"rent",pay:"",day:27,on:true},preset||{});
   const root=$("#sheetRoot");

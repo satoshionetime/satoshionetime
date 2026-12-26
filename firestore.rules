@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function famPath(f) { return /databases/$(db)/documents/fams/$(f); }
+    function invPath(c) { return /databases/$(db)/documents/inv/$(c); }
+    function member(f) { return request.auth != null && me() in get(famPath(f)).data.uids; }
+
+    // one's own account: which family, and the locked keys
+    match /users/{u} {
+      allow get, delete: if request.auth != null && me() == u;
+      allow create, update: if request.auth != null && me() == u
+        && request.resource.data.keys().hasOnly(['fid', 'salt', 'key', 'fk'])
+        && request.resource.data.fid is string && request.resource.data.fid.size() <= 40
+        && request.resource.data.salt is string && request.resource.data.salt.size() <= 60
+        && request.resource.data.key is string && request.resource.data.key.size() <= 200
+        && request.resource.data.fk is string && request.resource.data.fk.size() <= 200;
+    }
+
+    // an invitation: its id is worked out from the code, used once, gone after a week
+    match /inv/{c} {
+      allow get: if request.auth != null;
+      allow create: if member(request.resource.data.fid)
+        && request.resource.data.keys().hasOnly(['fid', 'by', 'key', 'exp'])
+        && request.resource.data.by == me()
+        && request.resource.data.key is string && request.resource.data.key.size() <= 200
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp < request.time + duration.value(8, 'd');
+      allow delete: if request.auth != null && (resource.data.by == me()
+        || me() in getAfter(famPath(resource.data.fid)).data.uids);
+    }
+
+    match /fams/{f} {
+      function shape() {
+        let n = request.resource.data;
+        return n.keys().hasOnly(['uids', 'names', 'last']) && n.uids is list && n.uids.size() <= 8
+          && n.names is map && n.names.size() <= 8;
+      }
+      function onlyMyName() {
+        return request.resource.data.names.diff(resource.data.names).affectedKeys().hasOnly([me()])
+          && (!(me() in request.resource.data.names)
+            || (request.resource.data.names[me()] is string && request.resource.data.names[me()].size() <= 200));
+      }
+      function joins() {
+        let n = request.resource.data;
+        return !(me() in resource.data.uids) && n.uids == resource.data.uids.concat([me()])
+          && n.last is string && n.last.size() == 32
+          && get(invPath(n.last)).data.fid == f
+          && get(invPath(n.last)).data.exp > request.time
+          && !existsAfter(invPath(n.last));
+      }
+      function leaves() {
+        return me() in resource.data.uids && request.resource.data.uids == resource.data.uids.removeAll([me()]);
+      }
+      function renames() {
+        return me() in resource.data.uids && request.resource.data.uids == resource.data.uids;
+      }
+      allow get: if request.auth != null && me() in resource.data.uids;
+      allow create: if request.auth != null && shape() && request.resource.data.uids == [me()]
+        && request.resource.data.names.keys().hasOnly([me()]);
+      allow update: if request.auth != null && shape() && onlyMyName() && (joins() || leaves() || renames());
+      allow delete: if request.auth != null && resource.data.uids == [me()];
+
+      // entries: locked text, readable by the family, changed only by whoever wrote them
+      match /e/{id} {
+        function entry() {
+          let n = request.resource.data;
+          return n.keys().hasOnly(['u', 't', 'd', 'x']) && n.u == me() && n.t == request.time
+            && n.d is string && n.d.size() <= 4000 && n.x is bool;
+        }
+        allow read: if member(f);
+        allow create: if member(f) && entry();
+        allow update: if member(f) && resource.data.u == me() && entry();
+        allow delete: if member(f) && resource.data.u == me();
+      }
+    }
+  }
+}
